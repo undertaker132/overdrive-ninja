@@ -1657,3 +1657,23 @@ textarea, input[type="text"], .edcode { background: rgba(4, 7, 20, .8); border: 
 .rscard123 { margin-top: 6px; }
 .assist123 { margin-top: 8px; padding: 8px 10px; border: 1px solid rgba(0,242,254,.35); border-radius: 10px; display: grid; gap: 6px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .wipe123 { display: none; } }
+
+/* v124: hammer and duo cards */
+#pkList .perk.ham124 { border-color: #7df9ff !important; background: linear-gradient(160deg, rgba(0,60,80,.55), rgba(8,12,30,.9)); box-shadow: 0 0 18px rgba(125,249,255,.35); }
+#pkList .perk.ham124 .rar { color: #7df9ff !important; }
+#pkList .perk.duo124 { border-color: #ff2bd6 !important; background: linear-gradient(160deg, rgba(90,0,70,.55), rgba(8,12,30,.9)); box-shadow: 0 0 22px rgba(255,43,214,.4); }
+#pkList .perk.duo124 .rar { color: #ff2bd6 !important; }
+
+/* v125: neon fog */
+.fog125 { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .55; background: radial-gradient(60% 40% at 20% 30%, rgba(196,91,255,.22), transparent 70%), radial-gradient(50% 35% at 80% 60%, rgba(0,242,254,.18), transparent 70%), linear-gradient(180deg, rgba(40,20,70,.35), transparent 45%); animation: fog125 14s ease-in-out infinite alternate; }
+@keyframes fog125 { from { background-position: 0 0, 0 0, 0 0; transform: translateX(-2%); } to { transform: translateX(2%); } }
+@media (prefers-reduced-motion: reduce) { .fog125 { animation: none; } }
+
+/* v125: boss phases */
+.phase125 { --pc: #ff0844; position: fixed; inset: 0; z-index: 9; pointer-events: none; display: grid; place-items: center; }
+.phase125 b { font: 900 clamp(34px, 10vw, 84px)/1 system-ui, sans-serif; letter-spacing: .12em; color: #fff; text-shadow: 0 0 22px var(--pc), 0 0 4px #000, 3px 3px 0 var(--pc); animation: ph125 1.5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes ph125 { 0% { opacity: 0; transform: scale(1.8); letter-spacing: .5em; } 15% { opacity: 1; transform: scale(1); letter-spacing: .12em; } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(.95); } }
+.bossvig125 { --pc: #ff0844; position: fixed; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 90px -20px var(--pc); opacity: .0; transition: opacity .8s ease, box-shadow .8s ease; }
+.bossvig125[data-ph="2"] { opacity: .45; } .bossvig125[data-ph="3"] { opacity: .7; box-shadow: inset 0 0 130px -10px var(--pc); animation: vig125 1.6s ease-in-out infinite; }
+@keyframes vig125 { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .phase125 b, .bossvig125 { animation: none; } }

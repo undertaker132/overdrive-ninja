@@ -5724,14 +5724,14 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
       try { Flow.startArcade('endless'); } catch (e) { errs.push('start: ' + e.message); continue; }
       const bt = setInterval(bot, 80); await wait(2500); // (models load, the intro card passes)
       const dts = []; let last = 0, live = true; const tick = t => { if (last) dts.push(t - last); last = t; if (live) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-      let calls = 0, tris = 0, n = 0, threeD = 0, chaseOn = 0; const t0 = performance.now();
+      let calls = 0, tris = 0, n = 0, threeD = 0, chaseOn = 0; const t0 = performance.now(); try { window.HookCost125 && window.HookCost125.start(); } catch (e) { }
       let rr0 = null; try { if (R3.rn) { R3.rn.info.autoReset = false; rr0 = R3.render; R3.render = function () { R3.rn.info.reset(); return rr0.apply(R3, arguments); }; } } catch (e) { } // (count every pass of a frame, not only the last)
       while (performance.now() - t0 < SECS * 1000) { await wait(500); try { if (R3.on && R3.rn) { calls += R3.rn.info.render.calls; tris += R3.rn.info.render.triangles; n++; } if (W3D.live) threeD++; if (window.ChaseCam108 && window.ChaseCam108.on()) chaseOn++; } catch (e) { } say('Self-test: ' + name + ' — ' + Math.ceil(SECS - (performance.now() - t0) / 1000) + ' s'); }
-      live = false; const img = await shot(); clearInterval(bt); try { if (rr0) { R3.render = rr0; R3.rn.info.autoReset = true; } } catch (e) { }
+      live = false; let hooks = null; try { hooks = window.HookCost125 ? window.HookCost125.stop() : null; } catch (e) { } const img = await shot(); clearInterval(bt); try { if (rr0) { R3.render = rr0; R3.rn.info.autoReset = true; } } catch (e) { }
       const sorted = dts.slice().sort((a, b) => a - b), avg = dts.reduce((a, b) => a + b, 0) / Math.max(1, dts.length), p99 = sorted[Math.floor(sorted.length * .99)] || 0;
       const half = Math.floor(dts.length / 2), fpsOf = a => a.length ? +(1000 / (a.reduce((x, y) => x + y, 0) / a.length)).toFixed(1) : 0;
       rep.phases.push({ name, fpsFirst: fpsOf(dts.slice(0, half)), fpsLast: fpsOf(dts.slice(half)), frames: dts.length, fps: +(1000 / avg).toFixed(1), low1: +(1000 / Math.max(1, p99)).toFixed(1), over20ms: dts.filter(d => d > 20).length, over33ms: dts.filter(d => d > 33).length, worstMs: Math.round(sorted[sorted.length - 1] || 0),
-        quality: typeof Q !== 'undefined' ? Q.lvl : null, r3: typeof R3 !== 'undefined' && R3.q, calls: n ? Math.round(calls / n) : 0, tris: n ? Math.round(tris / n) : 0, threeDOn: threeD, chaseOn, res: typeof R3 !== 'undefined' && R3.pr0, img });
+        quality: typeof Q !== 'undefined' ? Q.lvl : null, r3: typeof R3 !== 'undefined' && R3.q, calls: n ? Math.round(calls / n) : 0, tris: n ? Math.round(tris / n) : 0, hooks, threeDOn: threeD, chaseOn, res: typeof R3 !== 'undefined' && R3.pr0, img });
     }
     try { rep.controls = await controlsCheck(); } catch (e) { errs.push('controls: ' + e.message); }
     if (!QUICK) { try { rep.checks = await fullCheck(errs); } catch (e) { errs.push('full check: ' + e.message); } }
@@ -6258,5 +6258,636 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
     } catch (e) { errLog(e); }
     return r;
   };
-  window.Combat123 = { attacking, cap, used: () => used, card: cardFrom, hold };
+  // a new run (live or a replay) starts with clean counters: a value left by the run before must never decide a step
+  function reset() { tick = -1; used = 0; lastKill = -9; killSeed = -1; }
+  window.Combat123 = { attacking, cap, used: () => used, card: cardFrom, hold, reset };
+})();
+
+/* --- MODULE 33: v124.0 ARSENAL — alterattacks, hammers that change the blade, counters with a style, bodies that fall --- */
+(function () {
+  'use strict';
+  // Simulation (live play and replays recorded on 124 or newer; older replays keep their rules through simV):
+  //  · ALTERATTACK: swapping blades right after a hit (0.5 s) or a perfect parry (0.7 s) unleashes the incoming blade's
+  //    own attack: a cut line, a quake, a flurry, a lance, a reaping arc, an uppercut, a volley or a gale (by family)
+  //  · HAMMERS: upgrade cards that change how any blade behaves (at most two per run), and three new duos
+  //  · COUNTERS: a perfect parry answers with the hero's archetype: titan quake, shadow cut, astral shards, iai arc
+  //  · the hit-stop table: hit 25 ms, crit 50 ms, kill 70 ms, perfect parry 70 ms, alterattack 70 ms (bosses keep theirs)
+  // Drawing and menus only:
+  //  · enemies killed in 3D fall as bodies: thrown along the blow, tumbling, bouncing once on the roof, then gone
+  //  · weapon mastery shows on the 3D blade: a plasma aura (level 2), runes (level 3), a longer, brighter blade (level 4)
+  //  · a mouse release is buffered 150 ms (touch keeps 220 ms); equipping a new blade makes the old one your second blade
+  const T = {
+    "ALTERATTACK": ["מתקפת החלפה", "هجوم التبديل", "АЛЬТЕР-АТАКА"],
+    "PARRY ALTERATTACK": ["מתקפת החלפה אחרי הדיפה", "هجوم تبديل بعد الصد", "АЛЬТЕР-АТАКА ПОСЛЕ ПАРИРОВАНИЯ"],
+    "IAI FLASH": ["הבזק איאי", "وميض إياي", "ВСПЫШКА ИАЙ"], "QUAKE": ["רעידה", "زلزال", "ЗЕМЛЕТРЯСЕНИЕ"], "FLURRY": ["מטח מכות", "وابل", "ШКВАЛ"],
+    "LANCE": ["דקירה", "طعنة", "КОПЬЁ"], "REAPING ARC": ["קשת הקציר", "قوس الحصاد", "ДУГА ЖНЕЦА"], "METEOR UPPERCUT": ["אפרקאט מטאור", "ضربة النيزك", "МЕТЕОР-АППЕРКОТ"],
+    "VOLLEY": ["מטח", "رشقة", "ЗАЛП"], "GALE": ["סערה", "عاصفة", "ШТОРМ"],
+    "TITAN COUNTER": ["נגד טיטאן", "رد التيتان", "КОНТР ТИТАНА"], "SHADOW COUNTER": ["נגד צל", "رد الظل", "КОНТР ТЕНИ"], "ASTRAL COUNTER": ["נגד אסטרלי", "رد نجمي", "АСТРАЛЬНЫЙ КОНТР"], "IAI COUNTER": ["נגד איאי", "رد إياي", "КОНТР ИАЙ"],
+    "HAMMER": ["פטיש", "مطرقة", "МОЛОТ"], "DUO": ["צמד", "ثنائي", "ДУЭТ"],
+    "TWIN ARC": ["קשת כפולה", "قوس مزدوج", "ДВОЙНАЯ ДУГА"], "Every dash hit also cuts the enemies behind you": ["כל פגיעת דאש חותכת גם את האויבים מאחוריך", "كل ضربة اندفاع تقطع أيضًا الأعداء خلفك", "Каждый удар рывком режет и врагов за спиной"],
+    "WAKE OF STEEL": ["שובל פלדה", "أثر الفولاذ", "СТАЛЬНОЙ СЛЕД"], "Every dash leaves a blade wake that cuts a moment later": ["כל דאש משאיר שובל להב שחותך רגע אחר כך", "كل اندفاع يترك أثر نصل يقطع بعد لحظة", "Каждый рывок оставляет след клинка, который режет мгновение спустя"],
+    "ORBIT BLADES": ["להבים במסלול", "نصال مدارية", "ОРБИТАЛЬНЫЕ КЛИНКИ"], "Two blades circle you and cut what they touch": ["שני להבים מקיפים אותך וחותכים את מה שהם נוגעים בו", "نصلان يدوران حولك ويقطعان ما يلمسانه", "Два клинка кружат вокруг и режут всё, чего касаются"],
+    "PHASE EDGE": ["להב פאזה", "نصل الطور", "ФАЗОВЫЙ КЛИНОК"], "Your dash goes through enemies instead of bouncing off": ["הדאש עובר דרך אויבים במקום להיהדף", "اندفاعك يمر عبر الأعداء بدل الارتداد", "Рывок проходит сквозь врагов вместо отскока"],
+    "CRESCENT WAVE": ["גל סהר", "موجة الهلال", "ВОЛНА ПОЛУМЕСЯЦА"], "Every third hit throws a crescent wave forward": ["כל פגיעה שלישית זורקת גל סהר קדימה", "كل ضربة ثالثة تطلق موجة هلال للأمام", "Каждый третий удар бросает вперёд волну-полумесяц"],
+    "IMPACT": ["הלם", "صدمة", "УДАР"], "Every kill bursts and hurts the enemies around it": ["כל חיסול מתפוצץ ופוגע באויבים סביבו", "كل قتل ينفجر ويصيب الأعداء حوله", "Каждое убийство взрывается и ранит врагов вокруг"],
+    "ALTER MASTER": ["אמן ההחלפה", "سيد التبديل", "МАСТЕР ПОДМЕНЫ"], "Alterattacks deal double damage; weapon swap cooldown halved": ["מתקפות החלפה עושות נזק כפול; זמן ההמתנה להחלפת נשק בחצי", "هجمات التبديل تضاعف الضرر؛ وتهدئة تبديل السلاح بالنصف", "Альтер-атаки наносят двойной урон; перезарядка смены оружия вдвое короче"],
+    "RIPOSTE": ["ריפוסט", "رد مضاد", "РИПОСТ"], "A perfect parry fires your blade's alterattack": ["הדיפה מושלמת משגרת את מתקפת ההחלפה של הלהב שלך", "الصد المثالي يطلق هجوم التبديل لنصلك", "Идеальное парирование запускает альтер-атаку клинка"],
+    "BLADE CYCLONE": ["ציקלון להבים", "إعصار النصال", "ЦИКЛОН КЛИНКОВ"], "Orbit blades fire crescent waves outward": ["הלהבים במסלול יורים גלי סהר החוצה", "النصال المدارية تطلق موجات هلال للخارج", "Орбитальные клинки пускают волны наружу"],
+    "SHATTER STEP": ["צעד מנפץ", "خطوة التحطيم", "РАЗБИВАЮЩИЙ ШАГ"], "Blade wakes hit 50% harder and burst like Impact": ["שובלי הלהב פוגעים חזק יותר ב־50% ומתפוצצים כמו הלם", "آثار النصل أقوى بنسبة 50% وتنفجر كالصدمة", "След клинка бьёт на 50% сильнее и взрывается как Удар"],
+    "PERFECT FORM": ["צורה מושלמת", "الهيئة المثالية", "СОВЕРШЕННАЯ ФОРМА"], "Riposte strikes twice as hard and refills every dash charge": ["הריפוסט פוגע כפליים וממלא את כל מטעני הדאש", "الرد المضاد يضرب بضعف القوة ويعيد كل شحنات الاندفاع", "Рипост бьёт вдвое сильнее и восполняет все заряды рывка"],
+    "SECOND BLADE: {0} · swap with F, Tab, the mouse wheel or SWAP": ["להב שני: {0} · החלפה ב־F, ב־Tab, בגלגלת או בכפתור החלפה", "النصل الثاني: {0} · بدّل بـ F أو Tab أو عجلة الفأرة أو زر التبديل", "Второй клинок: {0} · смена: F, Tab, колесо мыши или кнопка SWAP"],
+    "Swap blades right after a hit or a perfect parry: ALTERATTACK": ["החלף להבים מיד אחרי פגיעה או הדיפה מושלמת: מתקפת החלפה", "بدّل النصال مباشرة بعد ضربة أو صد مثالي: هجوم التبديل", "Меняй клинок сразу после удара или идеального парирования: АЛЬТЕР-АТАКА"]
+  };
+  try { for (const k in T) { HE[k] = T[k][0]; AR[k] = T[k][1]; RU[k] = T[k][2]; if (window.__DICT_AR) window.__DICT_AR[k] = T[k][1]; if (window.__DICT_RU) window.__DICT_RU[k] = T[k][2]; } } catch (e) { }
+
+  const v = () => simV(124);
+  const col = id => (typeof SW_COL !== 'undefined' && SW_COL[id]) || P.ca || '#ffffff';
+  const base = k => Math.max(.05, (P.w.dmg || 1) * (P.dmgMul || 1) * (G.dmgMod || 1) * k);
+  // ---------------- shapes: every enemy (and the boss body) inside takes the hit ----------------
+  const live = e => e.alive && !(e.al > 0) && !(e.spawnT > 0) && !(e.vis < .3) && !(e.alt > .35);
+  function inCircle(x, y, r, d, fx) {
+    let n = 0;
+    for (let i = 0; i < EN.n; i++) { const e = EN.a[i]; if (!live(e)) continue; const dx = e.x - x, dy = e.y - y, rr = r + e.r; if (dx * dx + dy * dy > rr * rr) continue; const a = Math.atan2(dy, dx); if (fx) fx(e, a); damageEnemy(e, d, a, 3); n++; }
+    const B = Boss.cur; if (B && B.dying <= 0 && B.enter >= 1 && dist(B.x, B.y, x, y) < r + B.r) { Boss.hitBody(B, d, Math.atan2(B.y - y, B.x - x), false, x, y); n++; }
+    return n;
+  }
+  function inLine(x, y, a, len, w, d, fx) {
+    const c = Math.cos(a), s = Math.sin(a); let n = 0;
+    const hit = (ox, oy, r) => { const dx = ox - x, dy = oy - y, t = dx * c + dy * s; if (t < -r || t > len + r) return false; return Math.abs(-dx * s + dy * c) < w + r; };
+    for (let i = 0; i < EN.n; i++) { const e = EN.a[i]; if (!live(e) || !hit(e.x, e.y, e.r)) continue; if (fx) fx(e, a); damageEnemy(e, d, a, 3); n++; }
+    const B = Boss.cur; if (B && B.dying <= 0 && B.enter >= 1 && hit(B.x, B.y, B.r)) { Boss.hitBody(B, d, a, false, B.x, B.y); n++; }
+    return n;
+  }
+  function inArc(x, y, a, r, half, d, fx) {
+    let n = 0;
+    for (let i = 0; i < EN.n; i++) { const e = EN.a[i]; if (!live(e)) continue; const dx = e.x - x, dy = e.y - y, rr = r + e.r; if (dx * dx + dy * dy > rr * rr) continue; const b = Math.atan2(dy, dx); if (Math.abs(angDiff(b, a)) > half) continue; if (fx) fx(e, b); damageEnemy(e, d, b, 3); n++; }
+    const B = Boss.cur; if (B && B.dying <= 0 && B.enter >= 1 && dist(B.x, B.y, x, y) < r + B.r) { Boss.hitBody(B, d, a, false, x, y); n++; }
+    return n;
+  }
+  const nearest = (r, skip) => { let best = null, bd = r * r; for (let i = 0; i < EN.n; i++) { const e = EN.a[i]; if (!live(e) || e === skip) continue; const dx = e.x - P.x, dy = e.y - P.y, q = dx * dx + dy * dy; if (q < bd) { bd = q; best = e; } } return best; };
+
+  // ======================= ALTERATTACK =======================
+  const FAM = {
+    katana: 'arc', thunder: 'arc', cryo: 'arc', muramasa: 'arc', beamsaber: 'arc', zerocut: 'arc', phoenix: 'arc', chrono: 'arc',
+    hammer: 'heavy', nodachi: 'heavy', cleaver: 'heavy', eclipse: 'heavy', worldeater: 'heavy', worldeater_s: 'heavy', plasma_odachi: 'heavy',
+    daggers: 'twin', monarch: 'twin', claws: 'twin', mirrorblade: 'twin',
+    spear: 'reach', glaive: 'reach', drill: 'reach', staff: 'reach', solarlance: 'reach', stormfang: 'reach', chrono_glaive: 'reach',
+    scythe: 'sweep', whip: 'sweep', monowire: 'sweep', serpent: 'sweep', cyber_kusari: 'sweep',
+    fists: 'fist', nova: 'fist', kunai: 'ranged', bow: 'ranged', dominator: 'ranged', chakram: 'ranged', tessen: 'fan'
+  };
+  const FAM_N = { arc: 'IAI FLASH', heavy: 'QUAKE', twin: 'FLURRY', reach: 'LANCE', sweep: 'REAPING ARC', fist: 'METEOR UPPERCUT', ranged: 'VOLLEY', fan: 'GALE' };
+  const famOf = id => FAM[id] || 'arc';
+  function alter(w, k, label) {
+    const f = famOf(w.id), c = col(w.id), a = P.ang;
+    let d = base(k * (P.perks.hAlter ? 2 : 1)); const crit = R.f() < (w.crit || 0) + (P.critAdd || 0); if (crit) d *= w.cm || 2;
+    let n = 0;
+    switch (f) {
+      case 'arc': n = inLine(P.x, P.y, a, 300, 26, d * 1.5); FX.streak(P.x, P.y, a, '#ffffff', 16); FX.streak(P.x, P.y, a, c, 12); FX.ring(P.x + Math.cos(a) * 300, P.y + Math.sin(a) * 300, 40, c, 4); break;
+      case 'heavy': n = inCircle(P.x, P.y, 150, d * 1.6, (e, b) => { e.sh = 0; if (!e.mb) { e.kbx = Math.cos(b) * 620; e.kby = Math.sin(b) * 620; } }); FX.ring(P.x, P.y, 150, c, 8); FX.ring(P.x, P.y, 100, '#ffffff', 4); FX.spark(P.x, P.y, c, 24, 1.3); shake(.6); break;
+      case 'twin': { // the three nearest, three cuts each
+        const L = []; for (let i = 0; i < EN.n; i++) { const e = EN.a[i]; if (!live(e)) continue; const q = Math.hypot(e.x - P.x, e.y - P.y); if (q < 170 + e.r) L.push([q, i]); }
+        L.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+        for (let j = 0; j < Math.min(3, L.length); j++) { const e = EN.a[L[j][1]]; if (!e.alive) continue; const b = Math.atan2(e.y - P.y, e.x - P.x); for (let q = -1; q <= 1; q++) FX.streak(e.x, e.y, b + q * .9, c, 6); damageEnemy(e, d * 1.5, b, 3); n++; }
+        const B = Boss.cur; if (B && B.dying <= 0 && B.enter >= 1 && dist(B.x, B.y, P.x, P.y) < 170 + B.r) { Boss.hitBody(B, d * 1.5, a, false, B.x, B.y); n++; }
+        break; }
+      case 'reach': n = inLine(P.x, P.y, a, 380, 18, d * 1.6, e => { e.sh = 0; e.bub = 0; }); FX.streak(P.x, P.y, a, c, 20); FX.streak(P.x, P.y, a, '#ffffff', 10); break;
+      case 'sweep': n = inArc(P.x, P.y, a, 175, 1.9, d * 1.25, (e, b) => { e.x -= Math.cos(b) * 45; e.y -= Math.sin(b) * 45; }); FX.ring(P.x, P.y, 175, c, 5); FX.ring(P.x, P.y, 140, '#ffffff', 2); break;
+      case 'fist': { const e = nearest(130, null); if (e) { const b = Math.atan2(e.y - P.y, e.x - P.x); damageEnemy(e, d * 2.4, b, 3); if (e.alive && !e.mb) { e.kbx = Math.cos(b) * 1000; e.kby = Math.sin(b) * 1000; } FX.ring(e.x, e.y, 60, c, 6); n++; } n += inCircle(P.x, P.y, 70, d * .6); FX.ring(P.x, P.y, 70, '#ffd23f', 4); break; }
+      case 'ranged': for (let q = -3; q <= 3; q++) shard(P.x, P.y, a + q * .15, 760, c, (w.dmg || 1) * 1.0 * k); n = 1; FX.ring(P.x, P.y, 40, c, 3); break;
+      case 'fan': for (let i = 0; i < BU.n; i++) { const b = BU.a[i]; if (!b.alive || b.rf || dist(b.x, b.y, P.x, P.y) > 220) continue; b.rf = true; b.vx *= -1.6; b.vy *= -1.6; b.d = 1.4; n++; } n += inCircle(P.x, P.y, 110, d * .9); FX.ring(P.x, P.y, 220, '#bff3ff', 4); FX.ring(P.x, P.y, 110, c, 5); break;
+    }
+    G.hs = Math.max(G.hs, .07); shake(.35); try { punch(.06); } catch (e) { } styleAdd(ST_SKILL, 80); G.alters124 = (G.alters124 | 0) + 1;
+    FX.call((label ? lt(label) : lt('ALTERATTACK')) + ' · ' + lt(FAM_N[f]), c, 2, 22); Aud.sfx('slash', 4); try { Aud.wslash(w.id, 2); } catch (e) { } vibe('crit');
+    return n;
+  }
+  const sw0 = swapWeapon;
+  swapWeapon = function () {
+    const w0 = P.w, t = G.time, hit = t >= P._lh124 && t - P._lh124 < .5, par = t >= P._lp124 && t - P._lp124 < .7;
+    const r = sw0.apply(this, arguments);
+    if (P.w !== w0 && v()) {
+      if (hit || par) { P.swapT = 0; alter(P.w, par ? 1.3 : 1, par ? 'PARRY ALTERATTACK' : ''); P._lh124 = P._lp124 = -9; }
+      if (P.perks.hAlter) P.swCd = Math.min(P.swCd, .6);
+    }
+    return r;
+  };
+  // the run starts clean (these fields are part of the simulation)
+  const wake = [];
+  const al0 = armsLoadout;
+  armsLoadout = function () { const r = al0.apply(this, arguments); P._lh124 = P._lp124 = P._cc124 = P._rp124 = -9; P._hw124 = 0; P._hb124 = -1; P._wd124 = false; P._wx124 = P._wy124 = 0; P._cy124 = 0; P._cnt124 = null; G.alters124 = 0; G.hamNext125 = 0; wake.length = 0; try { window.Combat123 && window.Combat123.reset(); } catch (e) { } return r; };
+
+  // ======================= HIT-STOP TABLE + hit/kill/parry events =======================
+  const ob0 = onBladeHit;
+  onBladeHit = function () {
+    const hs0 = G.hs, r = ob0.apply(this, arguments);
+    if (v()) {
+      G.hs = Math.max(hs0, G.lastCrit ? .05 : .025); P._lh124 = G.time;
+      if (P.perks.hWave && ++P._hw124 >= 3) { P._hw124 = 0; shard(P.x, P.y, P.ang, 700, col(P.w.id), (P.w.dmg || 1) * .8); FX.streak(P.x, P.y, P.ang, col(P.w.id), 8); }
+    }
+    return r;
+  };
+  let quaking = 0;
+  const ke0 = killEnemy;
+  killEnemy = function (e) {
+    const r = ke0.apply(this, arguments);
+    if (v() && G.state === 'PLAY') {
+      G.hs = Math.max(G.hs, .07);
+      if (P.perks.hQuake && !quaking) { quaking = 1; try { inCircle(e.x, e.y, 95, base(.4)); FX.ring(e.x, e.y, 95, '#ffb347', 4); } finally { quaking = 0; } }
+    }
+    return r;
+  };
+  const he0 = hitEnemy;
+  hitEnemy = function (e) {
+    const vx = P.vx, vy = P.vy, hp0 = e ? e.hp : 0, al0 = e && e.alive, r = he0.apply(this, arguments);
+    if (!v() || !e) return r;
+    const dealt = al0 && (!e.alive || e.hp < hp0);
+    if (dealt && P.perks.hPierce && P.w.id !== 'spear' && P.w.id !== 'drill') { P.vx = vx * .92; P.vy = vy * .92; }
+    if (dealt && P.perks.hBack && P._hb124 !== P.seq) {
+      P._hb124 = P.seq; const n = inArc(P.x, P.y, P.ang + Math.PI, 95, 1.2, base(.6));
+      if (n) FX.streak(P.x, P.y, P.ang + Math.PI, col(P.w.id), 7);
+    }
+    return r;
+  };
+  // ======================= COUNTERS BY ARCHETYPE + RIPOSTE =======================
+  const archOf = () => { const a = P._arch97; return a && a.key || 'agile'; };
+  const pb0 = parryBullet;
+  parryBullet = function (b) {
+    const perfect = P.pw > 0, bx = b.x, by = b.y, r = pb0.apply(this, arguments);
+    if (!v()) return r;
+    if (!perfect) { G.hs = Math.max(G.hs, .04); return r; }
+    G.hs = Math.max(G.hs, .07); P._lp124 = G.time;
+    if (G.time - P._cc124 >= .5 && G.mode !== 'puzzle') {
+      P._cc124 = G.time; const k = archOf(); P._cnt124 = { k, t: G.time };
+      if (k === 'heavy') { inCircle(P.x, P.y, 120, base(1), (e, a) => { if (!e.mb) { e.kbx = Math.cos(a) * 520; e.kby = Math.sin(a) * 520; } }); FX.ring(P.x, P.y, 120, '#ff6a00', 6); FX.call(lt('TITAN COUNTER'), '#ff6a00', 1, 18); shake(.4); }
+      else if (k === 'arcane') { for (let q = 0; q < 5; q++) shard(P.x, P.y, P.ang + q * TAU / 5, 520, '#c45bff', (P.w.dmg || 1) * .6); FX.ring(P.x, P.y, 60, '#c45bff', 4); FX.call(lt('ASTRAL COUNTER'), '#c45bff', 1, 18); }
+      else if (k === 'master') { const a = Math.atan2(by - P.y, bx - P.x) + Math.PI; inArc(P.x, P.y, a, 150, .7, base(1.5)); for (let q = -1; q <= 1; q++) FX.streak(P.x, P.y, a + q * .35, '#ffd700', 10); FX.call(lt('IAI COUNTER'), '#ffd700', 1, 18); }
+      else { const e = nearest(260, null); if (e) { const a = Math.atan2(e.y - P.y, e.x - P.x), dd = Math.hypot(e.x - P.x, e.y - P.y); inLine(P.x, P.y, a, dd, 20, base(1.4)); for (let q = 1; q <= 3; q++) FX.ghost(P.x + Math.cos(a) * dd * q / 4, P.y + Math.sin(a) * dd * q / 4, a, '#00f2fe'); } FX.call(lt('SHADOW COUNTER'), '#00f2fe', 1, 18); }
+    }
+    if (P.perks.hRiposte && G.time - P._rp124 >= .8) { P._rp124 = G.time; const both = P.perks.dForm && P.perks.reflex; alter(P.w, both ? 2 : 1, 'RIPOSTE'); if (both) P.ch = P.maxCh; }
+    return r;
+  };
+
+  // ======================= HAMMERS + DUOS (cards) =======================
+  const HAMMERS = [
+    { id: 'hBack', r: 2, ham: 1, name: 'TWIN ARC', desc: 'Every dash hit also cuts the enemies behind you', max: 1 },
+    { id: 'hWake', r: 2, ham: 1, name: 'WAKE OF STEEL', desc: 'Every dash leaves a blade wake that cuts a moment later', max: 1 },
+    { id: 'hOrbit', r: 2, ham: 1, name: 'ORBIT BLADES', desc: 'Two blades circle you and cut what they touch', max: 1 },
+    { id: 'hPierce', r: 2, ham: 1, name: 'PHASE EDGE', desc: 'Your dash goes through enemies instead of bouncing off', max: 1 },
+    { id: 'hWave', r: 2, ham: 1, name: 'CRESCENT WAVE', desc: 'Every third hit throws a crescent wave forward', max: 1 },
+    { id: 'hQuake', r: 2, ham: 1, name: 'IMPACT', desc: 'Every kill bursts and hurts the enemies around it', max: 1 },
+    { id: 'hAlter', r: 2, ham: 1, name: 'ALTER MASTER', desc: 'Alterattacks deal double damage; weapon swap cooldown halved', max: 1 },
+    { id: 'hRiposte', r: 2, ham: 1, name: 'RIPOSTE', desc: 'A perfect parry fires your blade\'s alterattack', max: 1 }
+  ];
+  const DUOS = [
+    { id: 'dCyclone', duo: 1, name: 'BLADE CYCLONE', need: ['hOrbit', 'hWave'], desc: 'Orbit blades fire crescent waves outward' },
+    { id: 'dShatter', duo: 1, name: 'SHATTER STEP', need: ['hWake', 'hQuake'], desc: 'Blade wakes hit 50% harder and burst like Impact' },
+    { id: 'dForm', duo: 1, name: 'PERFECT FORM', need: ['hRiposte', 'reflex'], desc: 'Riposte strikes twice as hard and refills every dash charge' }
+  ];
+  const BY = {}; HAMMERS.concat(DUOS).forEach(h => { BY[h.id] = h; try { LEG_BY[h.id] = h; } catch (e) { } });
+  // recorded picks: every older list first, these after them (older replays keep their numbers)
+  PERK_ALL(); PERK_ALL.c = PERK_ALL.c.concat(HAMMERS.map(h => h.id), DUOS.map(h => h.id));
+  const rp0 = UI.rollPerks.bind(UI);
+  UI.rollPerks = function () {
+    const out = rp0.apply(this, arguments);
+    if (v() && out.length >= 2 && G.mode !== 'puzzle' && !G.perkRelic) {
+      const duo = DUOS.find(d => !P.perks[d.id] && P.perks[d.need[0]] && P.perks[d.need[1]]);
+      const slot = out[0] && !out[0].need && !out[0].leg && !out[0].el ? 0 : out[1] && !out[1].need && !out[1].leg && !out[1].el ? 1 : -1;
+      if (slot >= 0) {
+        if (duo) out[slot] = duo;
+        else { const own = HAMMERS.filter(h => P.perks[h.id]).length, pool = HAMMERS.filter(h => !P.perks[h.id]); if (own < 2 && pool.length && R.f() < .22) out[slot] = pool[Math.floor(R.f() * pool.length) % pool.length]; }
+      }
+    }
+    return out;
+  };
+  const rn0 = UI.renderPerks.bind(UI);
+  UI.renderPerks = function (list) {
+    rn0.apply(this, arguments);
+    try { const box = $('pkList'); list.forEach((p, i) => { const b = box.children[i]; if (!b || !(p.ham || p.duo)) return; b.classList.add(p.ham ? 'ham124' : 'duo124'); const r = b.querySelector('.rar'); if (r) r.textContent = lt(p.ham ? 'HAMMER' : 'DUO'); const lv = b.querySelector('.lv'); if (lv && p.duo) lv.textContent = lt(BY[p.need[0]] ? BY[p.need[0]].name : p.need[0]) + ' + ' + lt(BY[p.need[1]] ? BY[p.need[1]].name : ((PERKS.find(q => q.id === p.need[1]) || {}).name || p.need[1])); }); } catch (e) { errLog(e); }
+  };
+  const ap0 = applyPerk;
+  applyPerk = function (id) {
+    if (!BY[id]) return ap0.apply(this, arguments);
+    P.perks[id] = (P.perks[id] | 0) + 1;
+    try { FX.call(lt(BY[id].name), BY[id].duo ? '#ff2bd6' : '#7df9ff', 2, 24); FX.ring(P.x, P.y, 80, BY[id].duo ? '#ff2bd6' : '#7df9ff', 4); } catch (e) { errLog(e); }
+  };
+  // the per-step effects: the wake and the orbit
+  const up0 = updatePlayer;
+  updatePlayer = function (dt, rd) {
+    const was = P.dashT > 0, r = up0.apply(this, arguments);
+    if (!v() || G.state !== 'PLAY') return r;
+    const now = P.dashT > 0;
+    if (P.perks.hWake) {
+      if (now && !was) { P._wx124 = P.x; P._wy124 = P.y; }
+      if (was && !now) wake.push([P._wx124, P._wy124, P.x, P.y, .25]);
+      for (let i = wake.length - 1; i >= 0; i--) { const w = wake[i]; w[4] -= dt; if (w[4] > 0) continue; wake.splice(i, 1);
+        const dx = w[2] - w[0], dy = w[3] - w[1], len = Math.hypot(dx, dy); if (len < 8) continue; const a = Math.atan2(dy, dx), sh = P.perks.dShatter;
+        inLine(w[0], w[1], a, len, 16, base(sh ? .75 : .5), sh ? (e => { FX.ring(e.x, e.y, 60, '#ffb347', 3); }) : null); FX.streak(w[0], w[1], a, '#ffffff', 10); FX.streak(w[0], w[1], a, col(P.w.id), 7); }
+    }
+    if (P.perks.hOrbit) {
+      const t = G.time * 6;
+      for (let k = 0; k < 2; k++) {
+        const a = t + k * Math.PI, ox = P.x + Math.cos(a) * 52, oy = P.y + Math.sin(a) * 52;
+        for (let i = 0; i < EN.n; i++) { const e = EN.a[i]; if (!live(e) || (e._orb124 | 0) > TICK.n) continue; const dx = e.x - ox, dy = e.y - oy, rr = e.r + 10; if (dx * dx + dy * dy > rr * rr) continue; e._orb124 = TICK.n + 21; damageEnemy(e, base(.25), a + 1.57, 3); FX.spark(e.x, e.y, col(P.w.id), 4); }
+      }
+      if (P.perks.dCyclone && (P._cy124 -= dt) <= 0) { P._cy124 = 1.2; for (let k = 0; k < 2; k++) { const a = t + k * Math.PI; shard(P.x + Math.cos(a) * 52, P.y + Math.sin(a) * 52, a, 620, col(P.w.id), (P.w.dmg || 1) * .6); } }
+    }
+    return r;
+  };
+  const se0 = spawnEnemy;
+  spawnEnemy = function () { const e = se0.apply(this, arguments); if (e) { e._orb124 = 0; e._rl125 = 0; e._gt125 = 0; } return e; }; // (pooled enemies start clean: the rail and gate timers of v125 too)
+
+  // ======================= DRAWING: orbit blades, counter poses, ragdolls, mastery =======================
+  Pipe.on('post', 'v124', () => {
+    try {
+      if (G.state !== 'PLAY' || !P.perks || !P.perks.hOrbit || REPLAY.on && REPLAY.fast) return;
+      const t = G.time * 6; for (let k = 0; k < 2; k++) { const a = t + k * Math.PI; FX.spark(P.x + Math.cos(a) * 52, P.y + Math.sin(a) * 52, col(P.w.id), 1, .15); }
+    } catch (e) { }
+  }, 62);
+  if (typeof R3 !== 'undefined' && typeof THREE !== 'undefined') {
+    // a perfect-parry counter shows in the 3D pose: the titan stomps, the shadow spins, the astral floats, the master lunges
+    const ah0 = R3.animHero.bind(R3);
+    R3.animHero = function (g, o) {
+      const q = g && g._co124; if (q) { g.position.z -= q[0]; g.rotation.z -= q[1]; g.rotation.x -= q[2]; g._co124 = null; } // (last frame's pose offset comes off first)
+      const r = ah0.apply(this, arguments);
+      try {
+        if (!g) return r; if (g.runes124) g.runes124.rotation.z += (RDT || .016) * 3;
+        const c = o === P || (o && o.x === P.x && o.y === P.y) ? P._cnt124 : null; if (!c) return r;
+        const u = (G.time - c.t) / .32; if (u < 0 || u > 1) return r; const s = Math.sin(u * Math.PI);
+        const off = c.k === 'heavy' ? [-6 * s, 0, 0] : c.k === 'agile' ? [0, u * TAU, 0] : c.k === 'arcane' ? [14 * s, 0, 0] : [0, 0, .35 * s];
+        g.position.z += off[0]; g.rotation.z += off[1]; g.rotation.x += off[2]; g._co124 = off;
+      } catch (e) { }
+      return r;
+    };
+    // bodies that fall: an enemy killed in 3D keeps its model for a moment, thrown along the blow
+    const dead = new Map(), bodies = [];
+    const ed0 = EAnim.death.bind(EAnim);
+    EAnim.death = function (e, a) { const r = ed0.apply(this, arguments); try { if (R3.on && !CALM && !(REPLAY.on && REPLAY.fast)) dead.set(e.uid, [a || 0, R3.t || 0, !!e.mb || (e.r || 14) >= 21]); } catch (er) { } return r; };
+    const drop = b => { try { R3.root.remove(b.g); b.g.traverse(o => { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); if (b.g.bodyMat) b.g.bodyMat.dispose(); } catch (e) { } };
+    const swp0 = R3.sweep.bind(R3);
+    R3.sweep = function () {
+      try {
+        const now = this.t || 0;
+        if (dead.size) for (const [k, r] of this.ents) {
+          if (r.seen === this.frame || k.charCodeAt(0) !== 101) continue; const uid = parseInt(k.slice(1), 10), d = dead.get(uid); if (!d || now - d[1] > .5) continue;
+          if (bodies.length >= 8) drop(bodies.shift());
+          this.ents.delete(k); dead.delete(uid); const sp = d[2] ? 150 : 300;
+          bodies.push({ g: r.g, vx: Math.cos(d[0]) * sp, vy: Math.sin(d[0]) * sp, vz: d[2] ? 160 : 280, z: r.g.position.z, sx: r.g.scale.x, spin: (d[2] ? 4 : 10) * (uid % 2 ? 1 : -1), t: 0, b: 0 });
+        }
+        for (const [u, d] of dead) if (now - d[1] > 2) dead.delete(u);
+      } catch (e) { errLog(e); }
+      const r = swp0.apply(this, arguments);
+      try {
+        const dt = Math.min(.05, RDT || 1 / 60), off = G.state !== 'PLAY' && G.state !== 'PAUSE' && G.state !== 'PERK';
+        for (let i = bodies.length - 1; i >= 0; i--) {
+          const b = bodies[i], g = b.g; b.t += dt; if (off || b.t > 1.15) { drop(b); bodies.splice(i, 1); continue; }
+          g.position.x += b.vx * dt; g.position.y += b.vy * dt; b.vz -= 980 * dt; b.z += b.vz * dt;
+          if (b.z < 0) { b.z = 0; if (b.b++ < 1) { b.vz = -b.vz * .32; b.vx *= .55; b.vy *= .55; b.spin *= .5; } else { b.vz = 0; b.vx *= .8; b.vy *= .8; } }
+          g.position.z = b.z; g.rotation.x += b.spin * dt * .6; g.rotation.y += b.spin * dt; const f = b.t > .8 ? Math.max(.01, 1 - (b.t - .8) / .35) : 1; g.scale.setScalar(b.sx * f);
+        }
+      } catch (e) { }
+      return r;
+    };
+    window.Bodies124 = { count: () => bodies.length };
+  }
+  // weapon mastery on the 3D blade
+  if (typeof Human !== 'undefined' && Human.build && typeof THREE !== 'undefined') {
+    const auraM = {}, runeG = { g: null };
+    const hb0 = Human.build.bind(Human);
+    Human.build = function (L, wid) {
+      const g = hb0.apply(this, arguments);
+      try {
+        if (!g || g.mast124 || !wid || typeof masteryLevel !== 'function') return g; g.mast124 = 1; const ml = masteryLevel(wid); if (ml < 2) return g;
+        const c = (typeof SW_COL !== 'undefined' && SW_COL[wid]) || (L && L.b) || '#7df9ff', T3 = THREE;
+        const m = auraM[c + ml] || (auraM[c + ml] = new T3.MeshBasicMaterial({ color: c, transparent: true, opacity: ml >= 4 ? .38 : .26, blending: T3.AdditiveBlending, depthWrite: false }));
+        m.userData.isOutline91 = 1; m.userData.noToon91 = 1;
+        for (const bl of [g.blade, g.blade2]) {
+          if (!bl) continue; const meshes = []; bl.traverse(o => { if (o.isMesh && o.geometry && !(o.material && o.material.userData && o.material.userData.isOutline91)) meshes.push(o); });
+          for (const o of meshes.slice(0, 4)) { const a = new T3.Mesh(o.geometry, m); a.scale.setScalar(1.14); a.renderOrder = 4; a.userData.aura124 = 1; o.add(a); }
+          if (ml >= 3) { const rg = runeG.g || (runeG.g = new T3.TorusGeometry(3.2, .35, 6, 18)); rg.userData.shared = 1; const rr = new T3.Group(); for (let q = 0; q < 2; q++) { const t = new T3.Mesh(rg, m); t.position.z = 2 + q * 3; t.rotation.x = Math.PI / 2; rr.add(t); } bl.add(rr); g.runes124 = rr; }
+          if (ml >= 4 && bl.scale) bl.scale.multiplyScalar(1.1);
+        }
+      } catch (e) { errLog(e); }
+      return g;
+    };
+  }
+
+  // ======================= INPUT + LOADOUT =======================
+  // a mouse release is buffered 150 ms (a touch keeps 220 ms: a thumb lifts slower)
+  const iu0 = In.up.bind(In);
+  In.up = function (e) { const r = iu0.apply(this, arguments); try { if (e && e.pointerType === 'mouse' && this.buf > .15) this.buf = .15; } catch (er) { } return r; };
+  // a new blade: the old one becomes your second blade if you had none
+  function second(prev) {
+    try {
+      const d = Store.data; if (!prev || d.weapon === prev || d.weapon2 || !d.owned || !d.owned[prev]) return;
+      d.weapon2 = prev; Store.touch(); const w = WEAPONS.find(x => x.id === prev);
+      toast(ltf('SECOND BLADE: {0} · swap with F, Tab, the mouse wheel or SWAP', lt(w ? w.name : prev)), '#7df9ff');
+    } catch (e) { }
+  }
+  const sa0 = UI.shopAct.bind(UI);
+  UI.shopAct = function (it) { const prev = Store.data.weapon, r = sa0.apply(this, arguments); if (it && it.tab === 'blades') second(prev); return r; };
+  if (typeof Crates !== 'undefined') {
+    const cr0 = Crates.reveal.bind(Crates);
+    Crates.reveal = function () { const r = cr0.apply(this, arguments); try { const b = document.querySelector('.cr-rev .eq123'); if (b) { const prev = Store.data.weapon, oc = b.onclick; b.onclick = ev => { oc && oc(ev); second(prev); }; } } catch (e) { } return r; };
+  }
+  // the first runs with a second blade: one line on how to use it
+  let told = -1;
+  Pipe.on('post', 'v124tip', () => {
+    try {
+      if (G.state !== 'PLAY' || REPLAY.on || told === G.seed || !P.w2 || G.time < 2.5) return; told = G.seed; const s = Store.data.seen || (Store.data.seen = {});
+      if ((s.alter124 | 0) >= 3) return; s.alter124 = (s.alter124 | 0) + 1; Store.touch(); toast(lt('Swap blades right after a hit or a perfect parry: ALTERATTACK'), '#7df9ff');
+    } catch (e) { }
+  }, 63);
+  window.Arsenal124 = { alter, famOf, HAMMERS, DUOS, inCircle, inLine, inArc };
+})();
+
+/* --- MODULE 34: v125.0 WORLD — chapters with their own roof, cars worth the risk, weather, a loft that grows, skins you earn --- */
+(function () {
+  'use strict';
+  // Simulation (live play and replays recorded on 125 or newer; older replays keep their rules through simV):
+  //  · from chapter 3 every story chapter has a roof mechanic of its own, in turn:
+  //      SHOCK RAILS   two bands across the roof flicker, then run live: stand off them (enemies on them burn)
+  //      LASER GATES   a gate sweeps down the roof every ten seconds: dash through it (a GATE DASH scores), never walk into it
+  //      SCANNERS      drones sweep a cone over the roof: stay in it and they call two more enemies; dash into one to break it
+  //    (boss fights keep a clear roof). In the Maglev Run, Mayhem, the daily and the weekly the odd cars from car 3 on
+  //    take one in turn.
+  //  · two new route cars: CURSED CAR (all three at once and more elites; double car bonus and a HAMMER on the next
+  //    upgrade) and HIGH-VALUE CARGO (three pods to crack, three hits each, each guarded, each worth a payout)
+  // Drawing, sound and menus only:
+  //  · weather by chapter: rain, a lightning storm, or neon fog
+  //  · the hideout grows with you: a sign with your loft level, a banner for every act cleared, neon plants, a light
+  //    for every skill skin you have earned
+  //  · three skins you cannot buy: SSS SAINT (an SSS grade), GHOST BLADE (a boss without a hit), INFERNO ONI (a boss
+  //    at heat 7 or more)
+  //  · a boss's new phase lands on the screen, and the edges take the boss's color, stronger in each phase
+  //  · the self-test measures how long each hook chain (hero animation, 3D render, HUD) takes per frame
+  const T = {
+    "SHOCK RAILS": ["פסים מחושמלים", "قضبان مكهربة", "ЭЛЕКТРОРЕЛЬСЫ"], "LASER GATES": ["שערי לייזר", "بوابات ليزر", "ЛАЗЕРНЫЕ ВОРОТА"], "SCANNERS": ["סורקים", "ماسحات", "СКАНЕРЫ"],
+    "Stand off the bands when they light up": ["רדו מהפסים כשהם נדלקים", "ابتعد عن الأشرطة عندما تضيء", "Уходи с полос, когда они загораются"],
+    "Dash through the gate, never walk into it": ["עברו את השער בדאש, אל תיכנסו בו בהליכה", "اندفع عبر البوابة ولا تمشِ إليها", "Проходи ворота рывком, не шагом"],
+    "Stay out of the cones or break the scanner": ["הישארו מחוץ לקונוסים או שברו את הסורק", "ابقَ خارج المخاريط أو حطّم الماسح", "Не стой в конусах или разбей сканер"],
+    "GATE DASH": ["דאש בשער", "اندفاع البوابة", "РЫВОК СКВОЗЬ ВОРОТА"], "ALARM!": ["אזעקה!", "إنذار!", "ТРЕВОГА!"], "SCANNER DOWN": ["הסורק הושמד", "تم تدمير الماسح", "СКАНЕР УНИЧТОЖЕН"],
+    "CARGO CRACKED": ["המטען נפרץ", "تم كسر الشحنة", "ГРУЗ ВСКРЫТ"],
+    "CURSED CAR": ["קרון מקולל", "عربة ملعونة", "ПРОКЛЯТЫЙ ВАГОН"], "HIGH-VALUE CARGO": ["מטען יקר ערך", "شحنة ثمينة", "ЦЕННЫЙ ГРУЗ"],
+    "Shock rails, laser gates and scanners at once, more elites. Double car bonus and a HAMMER on the next upgrade.": ["פסים מחושמלים, שערי לייזר וסורקים בבת אחת, יותר עילית. בונוס קרון כפול ופטיש בשדרוג הבא.", "قضبان مكهربة وبوابات ليزر وماسحات معًا، ونخبة أكثر. مكافأة عربة مضاعفة ومطرقة في الترقية التالية.", "Электрорельсы, лазерные ворота и сканеры разом, больше элиты. Двойной бонус и МОЛОТ в следующем улучшении."],
+    "Crack three cargo pods (three hits each) for a big payout. Each pod is guarded.": ["פרצו שלוש תיבות מטען (שלוש פגיעות כל אחת) לתשלום גדול. כל תיבה שמורה.", "اكسر ثلاث حاويات شحن (ثلاث ضربات لكل منها) لمكافأة كبيرة. كل حاوية محروسة.", "Вскрой три грузовых контейнера (по три удара) ради крупной награды. Каждый охраняют."],
+    "CURSED CAR — EVERY HAZARD AT ONCE": ["קרון מקולל — כל הסכנות בבת אחת", "عربة ملعونة — كل المخاطر معًا", "ПРОКЛЯТЫЙ ВАГОН — ВСЕ ОПАСНОСТИ СРАЗУ"],
+    "HIGH-VALUE CARGO — CRACK THE PODS": ["מטען יקר ערך — פרצו את התיבות", "شحنة ثمينة — اكسر الحاويات", "ЦЕННЫЙ ГРУЗ — ВСКРОЙ КОНТЕЙНЕРЫ"],
+    "Shocked by a live rail": ["התחשמלת מפס חי", "صُعقت من قضيب حي", "Удар током от рельса"], "The bands flicker before they go live. Step off, or dash across.": ["הפסים מהבהבים לפני שהם נדלקים. רדו מהם או חצו בדאש.", "تومض الأشرطة قبل أن تُفعّل. ابتعد أو اعبر باندفاع.", "Полосы мигают перед включением. Сойди или пересеки рывком."],
+    "Cut by a laser gate": ["נחתכת משער לייזר", "قطعتك بوابة ليزر", "Разрезан лазерными воротами"], "The gate sweeps down the roof. Dash through it: the start of a dash is safe.": ["השער סורק את הגג מלמעלה למטה. עברו אותו בדאש: תחילת הדאש בטוחה.", "البوابة تمسح السطح نزولًا. اندفع عبرها: بداية الاندفاع آمنة.", "Ворота идут вниз по крыше. Проходи рывком: начало рывка безопасно."],
+    "LOFT LV {0}": ["לופט רמה {0}", "العلية مستوى {0}", "ЛОФТ УР. {0}"],
+    "SSS SAINT": ["קדוש SSS", "قديس SSS", "СВЯТОЙ SSS"], "Earn an SSS skill grade.": ["השיגו דירוג מיומנות SSS.", "احصل على تقييم مهارة SSS.", "Получи оценку мастерства SSS."],
+    "GHOST BLADE": ["להב רפאים", "نصل الشبح", "ПРИЗРАЧНЫЙ КЛИНОК"], "Defeat a boss without taking a hit.": ["נצחו בוס בלי לספוג פגיעה.", "اهزم زعيمًا دون أن تتلقى ضربة.", "Победи босса, не пропустив удара."],
+    "INFERNO ONI": ["אוני התופת", "أوني الجحيم", "ОНИ ПРЕИСПОДНЕЙ"], "Defeat a boss at heat 7 or more.": ["נצחו בוס בדרגת חום 7 ומעלה.", "اهزم زعيمًا بحرارة 7 أو أكثر.", "Победи босса с жаром 7 или выше."],
+    "A gold-and-magenta ronin for an SSS grade. Cannot be bought.": ["רונין בזהב ומג'נטה על דירוג SSS. לא ניתן לקנייה.", "رونين ذهبي وأرجواني لتقييم SSS. لا يُشترى.", "Ронин в золоте и маджента за оценку SSS. Не продаётся."],
+    "A white shinobi for a boss beaten without a hit. Cannot be bought.": ["שינובי לבן על בוס שנוצח בלי פגיעה. לא ניתן לקנייה.", "شينوبي أبيض لزعيم هُزم دون ضربة. لا يُشترى.", "Белый синоби за босса без пропущенных ударов. Не продаётся."],
+    "A molten oni for a boss beaten at heat 7. Cannot be bought.": ["אוני מותך על בוס שנוצח בחום 7. לא ניתן לקנייה.", "أوني منصهر لزعيم هُزم بحرارة 7. لا يُشترى.", "Раскалённый они за босса на жаре 7. Не продаётся."]
+  };
+  try { for (const k in T) { HE[k] = T[k][0]; AR[k] = T[k][1]; RU[k] = T[k][2]; if (window.__DICT_AR) window.__DICT_AR[k] = T[k][1]; if (window.__DICT_RU) window.__DICT_RU[k] = T[k][2]; } } catch (e) { }
+  const v = () => simV(125);
+
+  // ======================= ROOF MECHANICS (simulation) =======================
+  const HZ = { on: 0, rails: [], gate: null, scans: [], pods: [], t: 0, gid: 0, kind: '' };
+  const MECH = ['rails', 'gates', 'scan'], MECH_N = { rails: 'SHOCK RAILS', gates: 'LASER GATES', scan: 'SCANNERS' };
+  const MECH_TIP = { rails: 'Stand off the bands when they light up', gates: 'Dash through the gate, never walk into it', scan: 'Stay out of the cones or break the scanner' };
+  const ARC_MODES = { endless: 1, mayhem: 1, daily: 1, weekly: 1 };
+  function pick() { // which mechanics this stage or car has (from the stage and the car number only: no random numbers)
+    if (G.mode === 'story') {
+      const s = G.stage; if (!s || (s.ch | 0) < 2 || s.secret || (s.obj && (s.obj.t === 'boss' || s.obj.b)) || (s.mod && s.mod.reflectOnly)) return [];
+      return [MECH[((s.ch | 0) - 2) % 3]];
+    }
+    if (!ARC_MODES[G.mode]) return [];
+    const k = G.seqCar | 0;
+    if (G.carKind === 'cursed') return MECH.slice();
+    if (k < 3 || k % 2 === 0) return [];
+    try { if (Director.isBossCar(k)) return []; } catch (e) { }
+    return [MECH[((k - 3) / 2 | 0) % 3]];
+  }
+  const floorY = () => V.VH - (G.dockL || 0) - 30;
+  const as0 = Arena.setup.bind(Arena);
+  Arena.setup = function () {
+    const r = as0.apply(this, arguments);
+    HZ.on = 0; HZ.rails.length = 0; HZ.gate = null; HZ.scans.length = 0; HZ.pods.length = 0; HZ.t = 0; HZ.gid = 0; HZ.kind = '';
+    if (!v()) return r;
+    const H = V.VH, C = V.CX, m = pick();
+    if (m.indexOf('rails') >= 0) { HZ.rails.push({ y: H * .36, ph: 0 }, { y: H * .64, ph: 2.6 }); }
+    if (m.indexOf('gates') >= 0) HZ.gate = { y: 30, st: 0 };
+    if (m.indexOf('scan') >= 0) HZ.scans.push({ x: V.L + 60, y: 46, dir: 1, base: Math.PI / 2, see: 0, cd: 2, alive: true, a: Math.PI / 2 }, { x: V.R - 60, y: floorY(), dir: -1, base: -Math.PI / 2, see: 0, cd: 4, alive: true, a: -Math.PI / 2 });
+    if (ARC_MODES[G.mode] && G.carKind === 'cargo') [[C - 110, H * .3], [C + 110, H * .42], [C, H * .62]].forEach(q => HZ.pods.push({ x: q[0], y: q[1], hp: 3, alive: true, hid: -1, fl: 0 }));
+    if (ARC_MODES[G.mode] && G.carKind === 'cursed') { try { Director.elite += .35; } catch (e) { } }
+    HZ.on = m.length || HZ.pods.length ? 1 : 0; HZ.kind = m.join('+');
+    if (m.length && G.mode === 'story') try { FX.call(lt(MECH_N[m[0]]) + ' · ' + lt(MECH_TIP[m[0]]), '#ffb347', 3, 16); } catch (e) { }
+    return r;
+  };
+  const live = e => e.alive && !(e.al > 0) && !(e.spawnT > 0) && !(e.alt > .35);
+  const railState = (r) => { const p = (HZ.t + r.ph) % 5.2; return p < 2.6 ? 0 : p < 3.5 ? 1 : 2; }; // off, warn, live
+  const GATE_T = 10, GATE_W = 1, GATE_S = 3.2;
+  const au0 = Arena.update.bind(Arena);
+  Arena.update = function (dt, dashing) {
+    const r = au0.apply(this, arguments);
+    if (!HZ.on || !v() || G.state !== 'PLAY') return r;
+    HZ.t += dt;
+    // rails
+    for (const rl of HZ.rails) {
+      if (railState(rl) !== 2) continue;
+      if (Math.abs(P.y - rl.y) < 9 + P.r * .4) hurt('rail');
+      for (let i = 0; i < EN.n; i++) { const e = EN.a[i]; if (!live(e) || e.mb || (e._rl125 | 0) > TICK.n || Math.abs(e.y - rl.y) > 9 + e.r * .5) continue; e._rl125 = TICK.n + 18; damageEnemy(e, .6, -Math.PI / 2, 2); FX.spark(e.x, e.y, '#7df9ff', 4); }
+    }
+    // the gate: rests, warns at the top, then sweeps down
+    const g = HZ.gate;
+    if (g) {
+      const p = HZ.t % GATE_T, y0 = 30, y1 = floorY(), id = Math.floor(HZ.t / GATE_T) + 1, ws = GATE_T - GATE_S - GATE_W;
+      const py = g.y; g.st = p < ws ? 0 : p < ws + GATE_W ? 1 : 2; g.y = g.st === 2 ? y0 + (y1 - y0) * (p - ws - GATE_W) / GATE_S : y0;
+      if (g.st === 2) {
+        const side0 = Math.sign(P.y - py), side1 = Math.sign(P.y - g.y);
+        if (side0 !== side1 && side0 !== 0 && P.dashT > 0 && g.dash !== id) { g.dash = id; G.score += Math.round(150 * G.diff.score * (G.scoreMul || 1)); styleAdd(ST_SKILL, 40); FX.text(P.x, P.y - 34, lt('GATE DASH'), '#ff3b5c', 14); }
+        else if (Math.abs(P.y - g.y) < 7 + P.r * .5) hurt('gate');
+        for (let i = 0; i < EN.n; i++) { const e = EN.a[i]; if (!live(e) || e._gt125 === id || Math.abs(e.y - g.y) > 6 + e.r * .6) continue; e._gt125 = id; damageEnemy(e, 1.2, Math.PI / 2, 2); FX.spark(e.x, e.y, '#ff3b5c', 6); }
+      }
+    }
+    // scanners
+    for (const s of HZ.scans) {
+      if (!s.alive) continue;
+      s.x += s.dir * 60 * dt; if (s.x < V.L + 40 || s.x > V.R - 40) { s.dir = -s.dir; s.x = clamp(s.x, V.L + 40, V.R - 40); }
+      s.a = s.base + Math.sin(HZ.t * .9 + (s.base > 0 ? 0 : 2)) * .7; if (s.cd > 0) s.cd -= dt;
+      if (P.dashT > 0 && dist(P.x, P.y, s.x, s.y) < 28 + P.r) { s.alive = false; G.score += Math.round(300 * G.diff.score * (G.scoreMul || 1)); FX.boom(s.x, s.y, 60, '#ff3b5c'); FX.text(s.x, s.y - 20, lt('SCANNER DOWN'), '#ffd23f', 14); continue; }
+      const dx = P.x - s.x, dy = P.y - s.y, d = Math.hypot(dx, dy), inC = d < 300 && Math.abs(angDiff(Math.atan2(dy, dx), s.a)) < .3 && !(P.inv > 0);
+      s.see = inC ? s.see + dt : Math.max(0, s.see - dt * .5);
+      if (s.see >= .7 && s.cd <= 0) {
+        s.see = 0; s.cd = 7; FX.call(lt('ALARM!'), '#ff3b5c', 2, 22); Aud.sfx('lock', 1);
+        for (let k = -1; k <= 1; k += 2) { const e = spawnEnemy(ET.DRONE, clamp(s.x + k * 40, V.L + 20, V.R - 20), clamp(s.y + (s.base > 0 ? 40 : -40), 30, V.VH - 30)); if (e) e.spawnT = .4; }
+      }
+    }
+    // cargo pods
+    for (const o of HZ.pods) {
+      if (!o.alive) continue; if (o.fl > 0) o.fl -= dt;
+      if (P.dashT > 0 && o.hid !== P.seq && dist(P.x, P.y, o.x, o.y) < 30 + P.r) {
+        o.hid = P.seq; o.hp--; o.fl = .3; G.hs = Math.max(G.hs, .05); FX.spark(o.x, o.y, '#ffb000', 10); Aud.sfx('hit', 1);
+        if (o.hp <= 0) {
+          o.alive = false; G.score += Math.round(600 * G.diff.score * (G.scoreMul || 1)); G.runCredits = (G.runCredits | 0) + 60; if (!REPLAY.on) { Store.data.credits += 60; Store.touch(); }
+          FX.boom(o.x, o.y, 90, '#ffb000'); FX.call(lt('CARGO CRACKED') + ' +60 CR', '#ffb000', 2, 20);
+          for (let k = 0; k < 2; k++) { const e = spawnEnemy(k ? ET.SNIPER : ET.BRUTE, clamp(o.x + (k ? 70 : -70), V.L + 20, V.R - 20), o.y); if (e) e.spawnT = .5; }
+        }
+      }
+    }
+    return r;
+  };
+  // the cursed and cargo cars on the route
+  try {
+    ROUTES.cursed = { n: 'CURSED CAR', d: 'Shock rails, laser gates and scanners at once, more elites. Double car bonus and a HAMMER on the next upgrade.', c: '#ff3b5c', tag: 'CURSED' };
+    ROUTES.cargo = { n: 'HIGH-VALUE CARGO', d: 'Crack three cargo pods (three hits each) for a big payout. Each pod is guarded.', c: '#ffb000', tag: 'CARGO' };
+  } catch (e) { }
+  const rr0 = Route.roll.bind(Route);
+  Route.roll = function () { const o = rr0.apply(this, arguments); if (v() && (G.seqCar | 0) >= 2) { const x = R.f(); if (x < .45 && o[2] !== 'shop') o[2] = x < .22 ? 'cursed' : 'cargo'; } return o; };
+  const rt0 = Director.routeToast.bind(Director);
+  Director.routeToast = function (kind) { if (kind === 'cursed') toast(lt('CURSED CAR — EVERY HAZARD AT ONCE'), '#ff3b5c'); else if (kind === 'cargo') toast(lt('HIGH-VALUE CARGO — CRACK THE PODS'), '#ffb000'); else rt0(kind); };
+  const cc0 = Director.carClear.bind(Director);
+  Director.carClear = function () {
+    const cursed = G.state === 'PLAY' && G.carKind === 'cursed' && v();
+    if (cursed) { G.score += Math.round(1000 * G.seqCar * G.diff.score * G.scoreMul); G.hamNext125 = 1; }
+    return cc0.apply(this, arguments);
+  };
+  // after a cursed car, the next upgrade screen holds a hammer (if any are left)
+  const rp0 = UI.rollPerks.bind(UI);
+  UI.rollPerks = function () {
+    const out = rp0.apply(this, arguments);
+    if (G.hamNext125 && v() && out.length && window.Arsenal124) {
+      G.hamNext125 = 0; const pool = window.Arsenal124.HAMMERS.filter(h => !P.perks[h.id]);
+      if (pool.length && !out.some(c => c.ham)) { const i = out[0] && !out[0].need && !out[0].leg ? 0 : out.length - 1; out[i] = pool[Math.floor(R.f() * pool.length) % pool.length]; }
+    }
+    return out;
+  };
+  const dc0 = deathCause;
+  deathCause = function () { // (66-menus: what hit you last)
+    if (G.lastHit === 'rail') return [lt('Shocked by a live rail'), lt('The bands flicker before they go live. Step off, or dash across.')];
+    if (G.lastHit === 'gate') return [lt('Cut by a laser gate'), lt('The gate sweeps down the roof. Dash through it: the start of a dash is safe.')];
+    return dc0.apply(this, arguments);
+  };
+  // ---- drawing (the roof layer: also the floor of the 3D views) ----
+  const df0 = Arena.drawFloor.bind(Arena);
+  Arena.drawFloor = function () {
+    const r = df0.apply(this, arguments);
+    if (!HZ.on) return r;
+    try {
+      const t = performance.now() / 1000;
+      for (const rl of HZ.rails) {
+        const st = railState(rl); cx.save();
+        if (st === 2) { cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(125,249,255,.55)'; cx.fillRect(V.L, rl.y - 7, V.R - V.L, 14); cx.fillStyle = '#ffffff'; cx.fillRect(V.L, rl.y - 1.5, V.R - V.L, 3);
+          for (let x = V.L + ((t * 900) % 60); x < V.R; x += 60) { cx.fillStyle = 'rgba(255,255,255,.8)'; cx.fillRect(x, rl.y - 8 + Math.sin(x + t * 40) * 4, 3, 6); } }
+        else if (st === 1) { const on = Math.sin(t * 28) > 0; cx.fillStyle = on ? 'rgba(255,210,63,.55)' : 'rgba(255,210,63,.15)'; cx.fillRect(V.L, rl.y - 7, V.R - V.L, 14); }
+        else { cx.strokeStyle = 'rgba(125,249,255,.22)'; cx.lineWidth = 2; cx.setLineDash([10, 8]); cx.beginPath(); cx.moveTo(V.L, rl.y); cx.lineTo(V.R, rl.y); cx.stroke(); cx.setLineDash([]); }
+        cx.restore();
+      }
+      const g = HZ.gate;
+      if (g && g.st) {
+        cx.save();
+        if (g.st === 1) { cx.strokeStyle = Math.sin(t * 24) > 0 ? '#ff3b5c' : 'rgba(255,59,92,.3)'; cx.lineWidth = 3; cx.setLineDash([14, 10]); cx.beginPath(); cx.moveTo(V.L, g.y); cx.lineTo(V.R, g.y); cx.stroke(); cx.setLineDash([]); }
+        else { cx.globalCompositeOperation = 'lighter'; const gr = cx.createLinearGradient(0, g.y - 26, 0, g.y + 26); gr.addColorStop(0, 'rgba(255,59,92,0)'); gr.addColorStop(.5, 'rgba(255,59,92,.6)'); gr.addColorStop(1, 'rgba(255,59,92,0)'); cx.fillStyle = gr; cx.fillRect(V.L, g.y - 26, V.R - V.L, 52); cx.fillStyle = '#ffffff'; cx.fillRect(V.L, g.y - 1.5, V.R - V.L, 3); }
+        cx.restore();
+      }
+      for (const s of HZ.scans) {
+        if (!s.alive) continue; cx.save(); cx.globalCompositeOperation = 'lighter';
+        const hot = s.see > .05, c = hot ? 'rgba(255,59,92,' + (.18 + s.see * .4) + ')' : 'rgba(255,210,63,.14)';
+        cx.fillStyle = c; cx.beginPath(); cx.moveTo(s.x, s.y); cx.arc(s.x, s.y, 300, s.a - .3, s.a + .3); cx.closePath(); cx.fill(); cx.restore();
+      }
+    } catch (e) { errLog(e); }
+    return r;
+  };
+  const dt0 = Arena.drawTop.bind(Arena);
+  Arena.drawTop = function () {
+    const r = dt0.apply(this, arguments);
+    if (!HZ.on) return r;
+    try {
+      for (const s of HZ.scans) { if (!s.alive) continue; cx.save(); cx.translate(s.x, s.y); cx.fillStyle = '#1a1f33'; cx.strokeStyle = s.see > .05 ? '#ff3b5c' : '#ffd23f'; cx.lineWidth = 2; cx.beginPath(); cx.arc(0, 0, 13, 0, TAU); cx.fill(); cx.stroke(); cx.fillStyle = s.see > .05 ? '#ff3b5c' : '#ffd23f'; cx.beginPath(); cx.arc(Math.cos(s.a) * 6, Math.sin(s.a) * 6, 4, 0, TAU); cx.fill(); cx.restore(); }
+      for (const o of HZ.pods) { if (!o.alive) continue; cx.save(); cx.translate(o.x, o.y); cx.fillStyle = o.fl > 0 ? '#ffffff' : '#2a2010'; cx.strokeStyle = '#ffb000'; cx.lineWidth = 2.5; cx.fillRect(-18, -14, 36, 28); cx.strokeRect(-18, -14, 36, 28); for (let k = 0; k < 3; k++) { cx.fillStyle = k < o.hp ? '#ffb000' : 'rgba(255,176,0,.2)'; cx.fillRect(-12 + k * 9, 18, 6, 4); } glow(0, 0, 40, '#ffb000', .12); cx.restore(); }
+    } catch (e) { errLog(e); }
+    return r;
+  };
+
+  // ======================= WEATHER (drawing and sound) =======================
+  let fogEl = null, nextBolt = 0;
+  const weather = () => { if (G.mode === 'story' && G.stage) return ['rain', 'rain', 'storm', 'fog'][(G.stage.ch | 0) % 4]; try { return BG.T && BG.T.id === 'storm' || G.carKind === 'cursed' ? 'storm' : 'rain'; } catch (e) { return 'rain'; } };
+  Pipe.on('post', 'v125', () => {
+    try {
+      const run = G.state === 'PLAY' || G.state === 'PAUSE', w = run && !CALM ? weather() : '';
+      if (w === 'fog') { if (!fogEl) { fogEl = el('div', 'fog125'); document.body.appendChild(fogEl); } }
+      else if (fogEl) { fogEl.remove(); fogEl = null; }
+      if (w === 'storm' && G.state === 'PLAY' && !(REPLAY.on && REPLAY.fast)) {
+        const now = performance.now(); if (!nextBolt) nextBolt = now + 4000 + Math.random() * 5000;
+        if (now > nextBolt) { nextBolt = now + 7000 + Math.random() * 7000; try { flash(.22, '#cfe8ff'); } catch (e) { } try { Aud.noise(1.4, .22, 140, 50, 'lowpass'); } catch (e) { } }
+      } else nextBolt = 0;
+    } catch (e) { }
+  }, 64);
+
+  // ======================= SKILL SKINS =======================
+  try {
+    ACHS.push({ id: 'sss125', name: 'SSS SAINT', d: 'Earn an SSS skill grade.', r: 300 }, { id: 'nohit125', name: 'GHOST BLADE', d: 'Defeat a boss without taking a hit.', r: 300 }, { id: 'heat125', name: 'INFERNO ONI', d: 'Defeat a boss at heat 7 or more.', r: 400 });
+    SKINS.push(
+      { id: 'saint125', name: 'SSS SAINT', body: 'ronin', a: '#ffd700', b: '#ff2bd6', cost: -1, unlock: { t: 'ach', id: 'sss125' }, desc: 'A gold-and-magenta ronin for an SSS grade. Cannot be bought.' },
+      { id: 'ghost125', name: 'GHOST BLADE', body: 'shinobi2', a: '#f4fbff', b: '#00f2fe', cost: -1, unlock: { t: 'ach', id: 'nohit125' }, desc: 'A white shinobi for a boss beaten without a hit. Cannot be bought.' },
+      { id: 'inferno125', name: 'INFERNO ONI', body: 'oni', a: '#ff3b2f', b: '#ffb000', cost: -1, unlock: { t: 'ach', id: 'heat125' }, desc: 'A molten oni for a boss beaten at heat 7. Cannot be bought.' });
+  } catch (e) { errLog(e); }
+  try { const gs0 = Grade.show.bind(Grade); Grade.show = function () { const r = gs0.apply(this, arguments); try { const g = document.querySelector('#rsGrade .gl'); if (g && g.textContent === 'SSS' && !REPLAY.on) ach('sss125'); } catch (e) { } return r; }; } catch (e) { }
+  let boss0 = null, hits0 = 0;
+  Pipe.on('post', 'v125boss', () => { try { if (Boss.cur && Boss.cur !== boss0) { boss0 = Boss.cur; hits0 = G.hits | 0; } } catch (e) { } }, 65);
+  const ob0 = Director.onBossDead.bind(Director);
+  Director.onBossDead = function () {
+    try { if (!REPLAY.on && G.mode !== 'dojo' && boss0) { if ((G.hits | 0) === hits0) ach('nohit125'); if (HeatPact92.totalHeat() >= 7) ach('heat125'); } boss0 = null; } catch (e) { }
+    return ob0.apply(this, arguments);
+  };
+
+  // ======================= THE LOFT GROWS =======================
+  if (typeof Hideout !== 'undefined' && Hideout.draw) {
+    const hd0 = Hideout.draw.bind(Hideout);
+    Hideout.draw = function () {
+      const r = hd0.apply(this, arguments);
+      try {
+        const d = Store.data, sv = d.story || {}, cl = Object.keys(sv.diffMax || {}).length, acts = Math.min(6, (cl / 12) | 0), lv = 1 + Math.min(9, (cl / 8) | 0), t = this.t || 0;
+        // the sign
+        cx.save(); cx.textAlign = 'center'; cx.font = '900 11px system-ui, sans-serif'; cx.fillStyle = '#ff2bd6'; cx.shadowColor = '#ff2bd6'; cx.shadowBlur = 8 + Math.sin(t * 3) * 3; cx.fillText(ltf('LOFT LV {0}', lv), HD_W / 2, 12); cx.restore();
+        // a pennant for every act cleared (along the top of the wall)
+        const cols = ['#00f2fe', '#ff2bd6', '#ffd23f', '#00ff88', '#c45bff', '#ff6a00'];
+        for (let i = 0; i < acts; i++) { const x = 20 + i * 14; cx.fillStyle = cols[i]; cx.fillRect(x, 1, 8, 11); cx.beginPath(); cx.moveTo(x, 12); cx.lineTo(x + 4, 16); cx.lineTo(x + 8, 12); cx.fill(); }
+        // neon plants in the corners, more as the loft grows
+        const pl = Math.min(4, lv >> 1);
+        for (let i = 0; i < pl; i++) { const x = i % 2 ? HD_W - 14 : 14, y = i < 2 ? HD_WALL + 14 : HD_H - 64; cx.save(); cx.strokeStyle = i % 2 ? '#00ff88' : '#00f2fe'; cx.lineWidth = 2; cx.shadowColor = cx.strokeStyle; cx.shadowBlur = 6; for (let k = -1; k <= 1; k++) { cx.beginPath(); cx.moveTo(x, y + 18); cx.quadraticCurveTo(x + k * 8, y + 4, x + k * 6 + Math.sin(t * 1.5 + k) * 2, y - 6); cx.stroke(); } cx.fillStyle = '#1a1f33'; cx.fillRect(x - 6, y + 16, 12, 8); cx.restore(); }
+        // a light for every skill skin earned
+        ['sss125', 'nohit125', 'heat125'].forEach((id, i) => { const on = !!(d.ach && d.ach[id]), x = 236 + i * 14, y = 142; cx.fillStyle = on ? ['#ffd700', '#f4fbff', '#ff3b2f'][i] : 'rgba(255,255,255,.08)'; cx.beginPath(); cx.arc(x, y, 3.5, 0, TAU); cx.fill(); if (on) { cx.save(); cx.globalAlpha = .4 + Math.sin(t * 4 + i) * .2; hglow(x, y, 12, cx.fillStyle, .5); cx.restore(); } });
+      } catch (e) { errLog(e); }
+      return r;
+    };
+  }
+
+  // ======================= BOSS PHASES: the arena turns with the fight (drawing only) =======================
+  // the boss bar already counts PHASE 1/3; a new phase now lands on the screen: a banner, a flash and a roar, and the
+  // edges of the screen take the boss's color, stronger in each phase, until the boss is down
+  let bp = { b: null, ph: 1 }, vig = null;
+  const phaseOf = b => { const h = clamp(b.hp / Math.max(1, b.mhp) * 100, 0, 100); return Math.max(b.ph || 1, h <= 32 ? 3 : h <= 62 ? 2 : 1); };
+  Pipe.on('post', 'v125ph', () => {
+    try {
+      const b = G.state === 'PLAY' || G.state === 'PAUSE' ? Boss.cur : null, on = b && !(b.dying > 0) && b.enter >= 1 && !CALM;
+      if (!on) { if (vig) { vig.remove(); vig = null; } bp.b = null; return; }
+      const ph = phaseOf(b), col = (typeof BOSS_INFO !== 'undefined' && BOSS_INFO[b.id] && BOSS_INFO[b.id].col) || '#ff0844';
+      if (bp.b !== b) { bp = { b, ph }; }
+      else if (ph > bp.ph) {
+        bp.ph = ph;
+        if (!(REPLAY.on && REPLAY.fast)) {
+          const o = el('div', 'phase125'); o.style.setProperty('--pc', col); o.appendChild(el('b', '', lt('PHASE') + ' ' + ph)); document.body.appendChild(o); setTimeout(() => o.remove(), 1600);
+          try { flash(.28, col); } catch (e) { } try { Aud.sfx('roar'); } catch (e) { } try { vibe('crit'); } catch (e) { }
+        }
+      }
+      if (!vig) { vig = el('div', 'bossvig125'); document.body.appendChild(vig); }
+      vig.style.setProperty('--pc', col); vig.dataset.ph = String(bp.ph);
+    } catch (e) { }
+  }, 67);
+  const us0 = UI.show.bind(UI); UI.show = function (n) { if (n && vig) { vig.remove(); vig = null; bp.b = null; } return us0.apply(this, arguments); }; // (a menu screen: the edges clear)
+  try { const t = { "PHASE": ["שלב", "المرحلة", "ФАЗА"] }; for (const k in t) { if (!HE[k]) HE[k] = t[k][0]; AR[k] = t[k][1]; RU[k] = t[k][2]; } } catch (e) { }
+
+  // ======================= HOOK COST (self-test) =======================
+  const HC = { on: false, acc: {}, n: 0 };
+  const wrapCost = (obj, k, name) => { try { const f = obj[k]; if (typeof f !== 'function') return; obj[k] = function () { if (!HC.on) return f.apply(this, arguments); const t0 = performance.now(); try { return f.apply(this, arguments); } finally { HC.acc[name] = (HC.acc[name] || 0) + performance.now() - t0; } }; } catch (e) { } };
+  if (typeof Human !== 'undefined') wrapCost(Human, 'anim', 'heroAnim');
+  if (typeof R3 !== 'undefined') wrapCost(R3, 'render', 'render3d');
+  if (typeof HUD !== 'undefined') wrapCost(HUD, 'draw', 'hud');
+  Pipe.on('post', 'v125hc', () => { if (HC.on) HC.n++; }, 66);
+  window.HookCost125 = { start() { HC.acc = {}; HC.n = 0; HC.on = true; return true; }, stop() { HC.on = false; const o = { frames: HC.n }; for (const k in HC.acc) o[k + 'Ms'] = +(HC.acc[k] / Math.max(1, HC.n)).toFixed(3); return o; } };
+  window.World125 = { HZ, pick, railState };
 })();
