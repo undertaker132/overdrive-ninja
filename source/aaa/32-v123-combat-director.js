@@ -211,5 +211,7 @@
     } catch (e) { errLog(e); }
     return r;
   };
-  window.Combat123 = { attacking, cap, used: () => used, card: cardFrom, hold };
+  // a new run (live or a replay) starts with clean counters: a value left by the run before must never decide a step
+  function reset() { tick = -1; used = 0; lastKill = -9; killSeed = -1; }
+  window.Combat123 = { attacking, cap, used: () => used, card: cardFrom, hold, reset };
 })();

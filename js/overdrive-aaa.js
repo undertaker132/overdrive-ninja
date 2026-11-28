@@ -6258,7 +6258,9 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
     } catch (e) { errLog(e); }
     return r;
   };
-  window.Combat123 = { attacking, cap, used: () => used, card: cardFrom, hold };
+  // a new run (live or a replay) starts with clean counters: a value left by the run before must never decide a step
+  function reset() { tick = -1; used = 0; lastKill = -9; killSeed = -1; }
+  window.Combat123 = { attacking, cap, used: () => used, card: cardFrom, hold, reset };
 })();
 
 /* --- MODULE 33: v124.0 ARSENAL — alterattacks, hammers that change the blade, counters with a style, bodies that fall --- */
@@ -6371,7 +6373,7 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
   // the run starts clean (these fields are part of the simulation)
   const wake = [];
   const al0 = armsLoadout;
-  armsLoadout = function () { const r = al0.apply(this, arguments); P._lh124 = P._lp124 = P._cc124 = P._rp124 = -9; P._hw124 = 0; P._hb124 = -1; P._wd124 = false; P._wx124 = P._wy124 = 0; P._cy124 = 0; P._cnt124 = null; G.alters124 = 0; G.hamNext125 = 0; wake.length = 0; return r; };
+  armsLoadout = function () { const r = al0.apply(this, arguments); P._lh124 = P._lp124 = P._cc124 = P._rp124 = -9; P._hw124 = 0; P._hb124 = -1; P._wd124 = false; P._wx124 = P._wy124 = 0; P._cy124 = 0; P._cnt124 = null; G.alters124 = 0; G.hamNext125 = 0; wake.length = 0; try { window.Combat123 && window.Combat123.reset(); } catch (e) { } return r; };
 
   // ======================= HIT-STOP TABLE + hit/kill/parry events =======================
   const ob0 = onBladeHit;
@@ -6491,7 +6493,7 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
     return r;
   };
   const se0 = spawnEnemy;
-  spawnEnemy = function () { const e = se0.apply(this, arguments); if (e) e._orb124 = 0; return e; }; // (pooled enemies start clean)
+  spawnEnemy = function () { const e = se0.apply(this, arguments); if (e) { e._orb124 = 0; e._rl125 = 0; e._gt125 = 0; } return e; }; // (pooled enemies start clean: the rail and gate timers of v125 too)
 
   // ======================= DRAWING: orbit blades, counter poses, ragdolls, mastery =======================
   Pipe.on('post', 'v124', () => {

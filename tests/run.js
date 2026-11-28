@@ -369,6 +369,23 @@ async function combat(b, url) {
   if (w.mech !== 'rails') fail('chapter 3 has no shock rails (' + w.mech + ')'); else if (!w.railHurt) fail('a live rail did not hurt the hero'); else ok('chapter 3: shock rails hurt a hero standing on them');
   if (w.cursed !== 'rails+gates+scan') fail('the cursed car is missing hazards (' + w.cursed + ')'); else ok('the cursed car brings rails, gates and scanners together');
   if (w.pods !== 3 || !w.podOpen) fail(`cargo pods: ${w.pods} pods, cracked: ${w.podOpen}`); else ok('high-value cargo: three pods, three hits crack one');
+  // a replay must not depend on what the run before it left behind: pooled enemies keep their fields, so every
+  // field a rule reads is reset on spawn (here every pooled enemy carries old rail and gate timers before the replay)
+  const st = await p.evaluate(bot => {
+    const d = Store.data, ahp = d.settings.ahp; d.settings.ahp = 2;
+    const snap = () => [TICK.n, Math.round(P.x * 64), Math.round(P.y * 64), P.hp, G.score | 0, G.kills | 0, EN.n, R.s >>> 0].join();
+    let rec = null; const s0 = step; step = function () { const r = s0.apply(this, arguments); if (rec && G.state === 'PLAY' && (REC.on || REPLAY.on)) rec.push(snap()); return r; };
+    try {
+      const fc = FChal.cur; FChal.cur = { m: 'endless', s: 965116192 }; // (a seed whose run reaches the shock-rail cars)
+      rec = []; const live = rec; let rep; try { rep = eval(bot)("Flow.startArcade('endless')", 7000); } finally { FChal.cur = fc; } const car = G.seqCar; try { Flow.quit(true); } catch (e) { }
+      for (const e of EN.a) { e._rl125 = 1e9; e._gt125 = 1; e._orb124 = 1e9; }
+      rec = []; const again = rec; REPLAY.start(rep, { fast: true }); let i = 0; while (REPLAY.on && i < 40000) { REPLAY.tick(); i++; }
+      rec = null; try { Flow.quit(true); } catch (e) { } UI.openTitle(); d.settings.ahp = ahp;
+      let first = -1; for (let i = 0; i < Math.min(live.length, again.length); i++) if (live[i] !== again[i]) { first = i; break; }
+      return { n: live.length, m: again.length, first, car };
+    } finally { step = s0; }
+  }, BOT);
+  if (st.first >= 0 || st.m < st.n) fail(`a replay after another run drifted at tick ${st.first} (${st.m} of ${st.n} ticks, car ${st.car})`); else ok(`a replay is not touched by the run before it (${st.n} ticks, to car ${st.car})`);
   for (const e of p.__errs) fail('page error: ' + e);
   await p.close();
 }

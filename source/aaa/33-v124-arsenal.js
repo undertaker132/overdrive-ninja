@@ -109,7 +109,7 @@
   // the run starts clean (these fields are part of the simulation)
   const wake = [];
   const al0 = armsLoadout;
-  armsLoadout = function () { const r = al0.apply(this, arguments); P._lh124 = P._lp124 = P._cc124 = P._rp124 = -9; P._hw124 = 0; P._hb124 = -1; P._wd124 = false; P._wx124 = P._wy124 = 0; P._cy124 = 0; P._cnt124 = null; G.alters124 = 0; G.hamNext125 = 0; wake.length = 0; return r; };
+  armsLoadout = function () { const r = al0.apply(this, arguments); P._lh124 = P._lp124 = P._cc124 = P._rp124 = -9; P._hw124 = 0; P._hb124 = -1; P._wd124 = false; P._wx124 = P._wy124 = 0; P._cy124 = 0; P._cnt124 = null; G.alters124 = 0; G.hamNext125 = 0; wake.length = 0; try { window.Combat123 && window.Combat123.reset(); } catch (e) { } return r; };
 
   // ======================= HIT-STOP TABLE + hit/kill/parry events =======================
   const ob0 = onBladeHit;
@@ -229,7 +229,7 @@
     return r;
   };
   const se0 = spawnEnemy;
-  spawnEnemy = function () { const e = se0.apply(this, arguments); if (e) e._orb124 = 0; return e; }; // (pooled enemies start clean)
+  spawnEnemy = function () { const e = se0.apply(this, arguments); if (e) { e._orb124 = 0; e._rl125 = 0; e._gt125 = 0; } return e; }; // (pooled enemies start clean: the rail and gate timers of v125 too)
 
   // ======================= DRAWING: orbit blades, counter poses, ragdolls, mastery =======================
   Pipe.on('post', 'v124', () => {
