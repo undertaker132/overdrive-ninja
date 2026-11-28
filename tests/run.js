@@ -10,11 +10,12 @@
 //   economy two currencies (credits and cores); an old save's prisms and shards convert without loss
 //   motion  smooth drawing between the fixed steps on a 59.94 Hz screen: no stalls, no double steps
 //   chase   the third-person camera: hero in frame, touch lands where it points, TOP restores the classic camera
+//   combat  attack tokens cap the enemies winding up at once; WIPEOUT freezes the clearing kill; EQUIP NOW; run card
 //   sweep   every arcade mode and a story stage per chapter, played in real time in 2D and 3D; no errors allowed
 // Needs Playwright with Chromium. Exit code 1 on any failure.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const { serve, boot, BOT, ROOT } = require('./lib');
-const args = process.argv.slice(2), only = (args.find(a => !a.startsWith('--') && isNaN(+a)) || 'replay,compat,pace,ghost,voice,story,leftovers,first,economy,motion,chase,sweep').split(',');
+const args = process.argv.slice(2), only = (args.find(a => !a.startsWith('--') && isNaN(+a)) || 'replay,compat,pace,ghost,voice,story,leftovers,first,economy,motion,chase,combat,sweep').split(',');
 const SECS = +(args[args.indexOf('--secs') + 1] || 4);
 let failed = 0; const fail = m => { failed++; console.log('  FAIL', m); }, ok = m => console.log('  ok  ', m);
 
@@ -293,10 +294,36 @@ async function sweep(b, url) {
   await p.close();
 }
 
+async function combat(b, url) {
+  console.log('combat: attack tokens, WIPEOUT, EQUIP NOW, run card, adaptive support');
+  const p = await boot(b, url);
+  const r = await p.evaluate(() => {
+    Flow.startArcade('endless'); for (let i = 0; i < 200; i++) safeStep();
+    for (let i = 0; i < EN.n; i++) EN.a[i].alive = false; P.inv = 1e9;
+    for (let k = 0; k < 6; k++) { const e = spawnEnemy(ET.SNIPER, 100 + k * 30, 200); e.spawnT = 0; e.cd = .01; }
+    for (let k = 0; k < 4; k++) { const e = spawnEnemy(ET.WEAVER, 120 + k * 40, 320); e.spawnT = 0; e.cd = .45 + k * .01; }
+    let mx = 0; for (let i = 0; i < 900; i++) { safeStep(); let n = 0; for (let j = 0; j < EN.n; j++) if (Combat123.attacking(EN.a[j])) n++; mx = Math.max(mx, n); }
+    const cap = Combat123.cap(); Flow.quit(true);
+    const s = STAGES.find(x => x.obj && x.obj.t === 'kill'); Director.begin('story', s); Flow.enterPlay(); for (let i = 0; i < 300; i++) safeStep();
+    P.inv = 1e9; G.kills = s.obj.n - 1; let e = null; for (let i = 0; i < EN.n; i++) if (EN.a[i].alive) { e = EN.a[i]; break; } if (!e) e = spawnEnemy(ET.DRONE, P.x + 40, P.y);
+    killEnemy(e, 0); let hs = 0; for (let i = 0; i < 3; i++) { safeStep(); hs = Math.max(hs, G.hs); } Flow.quit(true);
+    const d = Store.data, w0 = d.weapon; Crates.reveal({ r: 2, item: { tab: 'blades', id: 'katana', name: 'KATANA' }, cr: 0, cores: 0 }); d.weapon = 'x';
+    const eb = document.querySelector('.cr-rev .eq123'); if (eb) eb.click(); const eq = d.weapon === 'katana'; d.weapon = w0; document.querySelectorAll('.cr-rev').forEach(o => o.remove());
+    const cv = Combat123.card({ title: 'STAGE CLEAR', eyebrow: '1-1', stats: [['SCORE', '1']] });
+    return { mx, cap, hs, eq, eb: !!eb, card: cv.width === 1080 && cv.height === 1350 };
+  });
+  if (r.mx > r.cap) fail(`${r.mx} enemies wound up at once (cap ${r.cap})`); else if (r.mx < 2) fail('no enemy attacked at all'); else ok(`attack tokens: at most ${r.mx} of 10 shooters wind up at once (cap ${r.cap})`);
+  if (!(r.hs >= .19)) fail('the clearing kill did not freeze the frame'); else ok('WIPEOUT freezes the clearing kill');
+  if (!r.eb || !r.eq) fail('EQUIP NOW missing or did not equip'); else ok('EQUIP NOW equips the crate item');
+  if (!r.card) fail('run card not drawn'); else ok('run card 1080x1350');
+  for (const e of p.__errs) fail('page error: ' + e);
+  await p.close();
+}
+
 (async () => {
   const s = await serve(ROOT), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const t0 = Date.now();
-  try { for (const [k, fn] of [['replay', replay], ['compat', compat], ['pace', pace], ['ghost', ghost], ['voice', voice], ['story', story], ['leftovers', leftovers], ['first', first], ['economy', economy], ['motion', motion], ['chase', chase], ['sweep', sweep]]) if (only.includes(k)) await fn(b, s.url); }
+  try { for (const [k, fn] of [['replay', replay], ['compat', compat], ['pace', pace], ['ghost', ghost], ['voice', voice], ['story', story], ['leftovers', leftovers], ['first', first], ['economy', economy], ['motion', motion], ['chase', chase], ['combat', combat], ['sweep', sweep]]) if (only.includes(k)) await fn(b, s.url); }
   catch (e) { fail('test crashed: ' + (e.stack || e)); }
   await b.close(); s.close();
   console.log(failed ? `\n${failed} FAILED` : '\nall passed', `(${((Date.now() - t0) / 1000) | 0}s)`);

@@ -3,7 +3,8 @@
    FPS), what's new, music room, device check, save codes, bug reports,
    share screen, creator dashboard, rival alerts, weekly + dojo entries.
    ===================================================================== */
-const NEWS = [ // version 122.0
+const NEWS = [ // version 123.0
+  ["v123.0 — COMBAT DIRECTOR", "Fairer, fiercer crowds: only two to four enemies may wind up an attack at once (fewer beside a boss), so every attack gets its full warning. The kill that clears a stage freezes the frame: WIPEOUT. A hard reverse at speed throws sparks from your boots. A threat you cannot see (behind the chase camera or off the side) is heard from its side when it winds up. A crate reveal has EQUIP NOW, every results screen makes a RUN CARD to share, a failed stage that got at least halfway pays a little once a day (NEVER A WASTED RUN), and after three tries on one stage you are offered one extra shield for it."],
   ["v122.0 — FIRST STEPS", "A clear goal for every minute of your first session: seven short FIRST STEPS on the home screen, each with a reward you collect with a tap (clear 1-1, beat the first boss, a x10 combo, three stars, a new weapon, an arcade run, all of chapter 1; the first boss gives you a new hero). After every run the results screen names your NEXT GOAL. In chapter 1 a first win is no longer answered with a letter grade."],
   ["v121.0 — THE LIVE HERO ON THE ARSENAL STAGE", "The Arsenal stage shows the live, animated hero again (a flat painting pasted on the lit stage looked wrong); the painted portraits stay in the lists, the shop, crate rewards, the profile and the home card."],
   ["v120.0 — EVERY HERO HAS A FACE", "All 98 heroes now have their own painted portrait: the Arsenal list and stage, the shop, crate rewards, the profile and the home card show each hero as its character art, armor, wings, masks and all. Weapons in the hero's hand are also drawn 30% larger in 3D."],
