@@ -6615,6 +6615,7 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
   //    for every skill skin you have earned
   //  · three skins you cannot buy: SSS SAINT (an SSS grade), GHOST BLADE (a boss without a hit), INFERNO ONI (a boss
   //    at heat 7 or more)
+  //  · a boss's new phase lands on the screen, and the edges take the boss's color, stronger in each phase
   //  · the self-test measures how long each hook chain (hero animation, 3D render, HUD) takes per frame
   const T = {
     "SHOCK RAILS": ["פסים מחושמלים", "قضبان مكهربة", "ЭЛЕКТРОРЕЛЬСЫ"], "LASER GATES": ["שערי לייזר", "بوابات ليزر", "ЛАЗЕРНЫЕ ВОРОТА"], "SCANNERS": ["סורקים", "ماسحات", "СКАНЕРЫ"],
@@ -6852,6 +6853,31 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
       return r;
     };
   }
+
+  // ======================= BOSS PHASES: the arena turns with the fight (drawing only) =======================
+  // the boss bar already counts PHASE 1/3; a new phase now lands on the screen: a banner, a flash and a roar, and the
+  // edges of the screen take the boss's color, stronger in each phase, until the boss is down
+  let bp = { b: null, ph: 1 }, vig = null;
+  const phaseOf = b => { const h = clamp(b.hp / Math.max(1, b.mhp) * 100, 0, 100); return Math.max(b.ph || 1, h <= 32 ? 3 : h <= 62 ? 2 : 1); };
+  Pipe.on('post', 'v125ph', () => {
+    try {
+      const b = G.state === 'PLAY' || G.state === 'PAUSE' ? Boss.cur : null, on = b && !(b.dying > 0) && b.enter >= 1 && !CALM;
+      if (!on) { if (vig) { vig.remove(); vig = null; } bp.b = null; return; }
+      const ph = phaseOf(b), col = (typeof BOSS_INFO !== 'undefined' && BOSS_INFO[b.id] && BOSS_INFO[b.id].col) || '#ff0844';
+      if (bp.b !== b) { bp = { b, ph }; }
+      else if (ph > bp.ph) {
+        bp.ph = ph;
+        if (!(REPLAY.on && REPLAY.fast)) {
+          const o = el('div', 'phase125'); o.style.setProperty('--pc', col); o.appendChild(el('b', '', lt('PHASE') + ' ' + ph)); document.body.appendChild(o); setTimeout(() => o.remove(), 1600);
+          try { flash(.28, col); } catch (e) { } try { Aud.sfx('roar'); } catch (e) { } try { vibe('crit'); } catch (e) { }
+        }
+      }
+      if (!vig) { vig = el('div', 'bossvig125'); document.body.appendChild(vig); }
+      vig.style.setProperty('--pc', col); vig.dataset.ph = String(bp.ph);
+    } catch (e) { }
+  }, 67);
+  const us0 = UI.show.bind(UI); UI.show = function (n) { if (n && vig) { vig.remove(); vig = null; bp.b = null; } return us0.apply(this, arguments); }; // (a menu screen: the edges clear)
+  try { const t = { "PHASE": ["שלב", "المرحلة", "ФАЗА"] }; for (const k in t) { if (!HE[k]) HE[k] = t[k][0]; AR[k] = t[k][1]; RU[k] = t[k][2]; } } catch (e) { }
 
   // ======================= HOOK COST (self-test) =======================
   const HC = { on: false, acc: {}, n: 0 };
