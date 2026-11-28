@@ -1657,3 +1657,9 @@ textarea, input[type="text"], .edcode { background: rgba(4, 7, 20, .8); border: 
 .rscard123 { margin-top: 6px; }
 .assist123 { margin-top: 8px; padding: 8px 10px; border: 1px solid rgba(0,242,254,.35); border-radius: 10px; display: grid; gap: 6px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .wipe123 { display: none; } }
+
+/* v124: hammer and duo cards */
+#pkList .perk.ham124 { border-color: #7df9ff !important; background: linear-gradient(160deg, rgba(0,60,80,.55), rgba(8,12,30,.9)); box-shadow: 0 0 18px rgba(125,249,255,.35); }
+#pkList .perk.ham124 .rar { color: #7df9ff !important; }
+#pkList .perk.duo124 { border-color: #ff2bd6 !important; background: linear-gradient(160deg, rgba(90,0,70,.55), rgba(8,12,30,.9)); box-shadow: 0 0 22px rgba(255,43,214,.4); }
+#pkList .perk.duo124 .rar { color: #ff2bd6 !important; }

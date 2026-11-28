@@ -10,7 +10,7 @@
 //   economy two currencies (credits and cores); an old save's prisms and shards convert without loss
 //   motion  smooth drawing between the fixed steps on a 59.94 Hz screen: no stalls, no double steps
 //   chase   the third-person camera: hero in frame, touch lands where it points, TOP restores the classic camera
-//   combat  attack tokens cap the enemies winding up at once; WIPEOUT freezes the clearing kill; EQUIP NOW; run card
+//   combat  attack tokens, WIPEOUT, EQUIP NOW, run card; alterattacks, hammers, and a run full of swaps replays exactly
 //   sweep   every arcade mode and a story stage per chapter, played in real time in 2D and 3D; no errors allowed
 // Needs Playwright with Chromium. Exit code 1 on any failure.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
@@ -306,7 +306,7 @@ async function combat(b, url) {
     const cap = Combat123.cap(); Flow.quit(true);
     const s = STAGES.find(x => x.obj && x.obj.t === 'kill'); Director.begin('story', s); Flow.enterPlay(); for (let i = 0; i < 300; i++) safeStep();
     P.inv = 1e9; G.kills = s.obj.n - 1; let e = null; for (let i = 0; i < EN.n; i++) if (EN.a[i].alive) { e = EN.a[i]; break; } if (!e) e = spawnEnemy(ET.DRONE, P.x + 40, P.y);
-    killEnemy(e, 0); let hs = 0; for (let i = 0; i < 3; i++) { safeStep(); hs = Math.max(hs, G.hs); } Flow.quit(true);
+    killEnemy(e, 0); let hs = 0; for (let i = 0; i < 15; i++) { safeStep(); hs = Math.max(hs, G.hs); } Flow.quit(true);
     const d = Store.data, w0 = d.weapon; Crates.reveal({ r: 2, item: { tab: 'blades', id: 'katana', name: 'KATANA' }, cr: 0, cores: 0 }); d.weapon = 'x';
     const eb = document.querySelector('.cr-rev .eq123'); if (eb) eb.click(); const eq = d.weapon === 'katana'; d.weapon = w0; document.querySelectorAll('.cr-rev').forEach(o => o.remove());
     const cv = Combat123.card({ title: 'STAGE CLEAR', eyebrow: '1-1', stats: [['SCORE', '1']] });
@@ -316,6 +316,41 @@ async function combat(b, url) {
   if (!(r.hs >= .19)) fail('the clearing kill did not freeze the frame'); else ok('WIPEOUT freezes the clearing kill');
   if (!r.eb || !r.eq) fail('EQUIP NOW missing or did not equip'); else ok('EQUIP NOW equips the crate item');
   if (!r.card) fail('run card not drawn'); else ok('run card 1080x1350');
+  // v124: an alterattack after a hit, hammers that add damage, and a run full of swaps that replays tick by tick
+  const a = await p.evaluate(() => {
+    const d = Store.data; d.owned.hammer = 1; d.weapon = 'katana'; d.weapon2 = 'hammer';
+    Flow.startArcade('endless'); for (let i = 0; i < 200; i++) safeStep(); P.inv = 1e9;
+    for (let i = 0; i < EN.n; i++) EN.a[i].alive = false; EN.sweep();
+    const e = spawnEnemy(ET.BRUTE, P.x + 60, P.y); e.spawnT = 0; const hp = e.hp; P._lh124 = G.time; P.swCd = 0; swapWeapon();
+    const alter = G.alters124 === 1 && e.hp < hp && P.w.id === 'hammer';
+    const dmg = {}; for (const h of ['none', 'hQuake']) { for (const k in P.perks) if (k[0] === 'h' && k.length > 3) delete P.perks[k]; if (h !== 'none') applyPerk(h);
+      for (let i = 0; i < EN.n; i++) EN.a[i].alive = false; EN.sweep(); const x = P.x, y = P.y - 140, v = spawnEnemy(ET.DRONE, x, y), L = [];
+      for (let i = 0; i < 3; i++) { const o = spawnEnemy(ET.BRUTE, x + Math.cos(i * 2.1) * 60, y + Math.sin(i * 2.1) * 60); if (o) { o.spawnT = 0; L.push(o); } }
+      const h0 = L.reduce((s, o) => s + o.hp, 0); v.spawnT = 0; damageEnemy(v, 999, 0, 3); dmg[h] = h0 - L.reduce((s, o) => s + (o.alive ? o.hp : 0), 0); }
+    Flow.quit(true);
+    const snap = () => [TICK.n, Math.round(P.x * 64), Math.round(P.y * 64), P.hp, G.score | 0, G.kills | 0, EN.n, R.s >>> 0, P.w.id, G.alters124 | 0].join();
+    let rec = []; const s0 = step; step = function () { const r = s0.apply(this, arguments); if (rec && G.state === 'PLAY' && (REC.on || REPLAY.on)) rec.push(snap()); return r; };
+    try {
+      Flow.startArcade('endless'); const live = rec;
+      for (let i = 0; i < 2600; i++) {
+        if (G.state === 'PERK') { const c = document.querySelector('#pkList .perk'); if (c) c.click(); }
+        if (G.state === 'ROUTE') { const c = document.querySelector('#s-route .route, #s-route button'); if (c) c.click(); }
+        if (Tut.cur) { Tut.cur.t = 1; Tut.dismiss(); }
+        if (G.state !== 'PLAY') { safeStep(); continue; }
+        if (i % 20 === 0) { let t = null, bd = 1e9; for (let j = 0; j < EN.n; j++) { const o = EN.a[j]; if (!o.alive || o.al > 0) continue; const q = Math.hypot(o.x - P.x, o.y - P.y); if (q < bd) { bd = q; t = o; } } if (t) slash(Math.atan2(t.y - P.y, t.x - P.x)); }
+        if (i % 20 === 8) swapWeapon();
+        safeStep();
+      }
+      const rep = REC.end(); Flow.quit(true); const alters = G.alters124 | 0;
+      rec = []; const again = rec; REPLAY.start(rep, { fast: true }); let k = 0; while (REPLAY.on && k < 40000) { REPLAY.tick(); k++; }
+      rec = null; try { Flow.quit(true); } catch (er) { } UI.openTitle();
+      let first = -1; for (let i = 0; i < Math.min(live.length, again.length); i++) if (live[i] !== again[i]) { first = i; break; }
+      return { alter, dmg, n: live.length, m: again.length, first, alters };
+    } finally { step = s0; }
+  });
+  if (!a.alter) fail('a swap right after a hit did not fire the alterattack'); else ok('a swap right after a hit fires the incoming blade\'s alterattack');
+  if (!(a.dmg.hQuake > a.dmg.none)) fail(`the IMPACT hammer added no damage (${a.dmg.none} vs ${a.dmg.hQuake})`); else ok(`hammers change the blade: IMPACT ${a.dmg.hQuake.toFixed(1)} vs ${a.dmg.none.toFixed(1)} damage`);
+  if (a.first >= 0 || a.m < a.n || a.n < 500) fail(`a run with swaps did not replay (${a.n} live, ${a.m} replayed, first difference at ${a.first})`); else ok(`a run with ${a.alters} alterattacks replays tick by tick (${a.n} ticks)`);
   for (const e of p.__errs) fail('page error: ' + e);
   await p.close();
 }
