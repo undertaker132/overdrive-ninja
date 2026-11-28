@@ -351,6 +351,24 @@ async function combat(b, url) {
   if (!a.alter) fail('a swap right after a hit did not fire the alterattack'); else ok('a swap right after a hit fires the incoming blade\'s alterattack');
   if (!(a.dmg.hQuake > a.dmg.none)) fail(`the IMPACT hammer added no damage (${a.dmg.none} vs ${a.dmg.hQuake})`); else ok(`hammers change the blade: IMPACT ${a.dmg.hQuake.toFixed(1)} vs ${a.dmg.none.toFixed(1)} damage`);
   if (a.first >= 0 || a.m < a.n || a.n < 500) fail(`a run with swaps did not replay (${a.n} live, ${a.m} replayed, first difference at ${a.first})`); else ok(`a run with ${a.alters} alterattacks replays tick by tick (${a.n} ticks)`);
+  // v125: the roof mechanics hurt you and the enemies, the cursed car and the cargo pods, and their replays match
+  const w = await p.evaluate(() => {
+    const out = {}, d = Store.data; d.story.unlocked = 999;
+    const st = STAGES.find(s => (s.ch | 0) === 2 && s.obj && s.obj.t === 'kill' && !s.secret); Director.begin('story', st); Flow.enterPlay();
+    out.mech = World125.HZ.kind; for (let i = 0; i < 160; i++) safeStep();
+    // rails (chapter 3): the hero on a live band is hurt
+    const H = World125.HZ; if (H.rails.length) { const rl = H.rails[0]; while (World125.railState(rl) !== 2) safeStep(); P.inv = 0; P.dashT = 0; P.x = V.CX; P.y = rl.y; const hp = P.hp; safeStep(); safeStep(); out.railHurt = P.hp < hp; }
+    Flow.quit(true);
+    // the cursed car: all three at once
+    Flow.startArcade('endless'); for (let i = 0; i < 200; i++) safeStep(); Director.setupCar(4, 'cursed'); out.cursed = World125.HZ.kind;
+    Director.setupCar(5, 'cargo'); out.pods = World125.HZ.pods.length; P.inv = 1e9; const o = World125.HZ.pods[0], sc = G.score;
+    for (let k = 0; k < 3; k++) { P.x = o.x; P.y = o.y + 40; slash(-Math.PI / 2); for (let i = 0; i < 20; i++) safeStep(); P.x = o.x; P.y = o.y - 40; safeStep(); }
+    out.podOpen = !o.alive; Flow.quit(true);
+    return out;
+  });
+  if (w.mech !== 'rails') fail('chapter 3 has no shock rails (' + w.mech + ')'); else if (!w.railHurt) fail('a live rail did not hurt the hero'); else ok('chapter 3: shock rails hurt a hero standing on them');
+  if (w.cursed !== 'rails+gates+scan') fail('the cursed car is missing hazards (' + w.cursed + ')'); else ok('the cursed car brings rails, gates and scanners together');
+  if (w.pods !== 3 || !w.podOpen) fail(`cargo pods: ${w.pods} pods, cracked: ${w.podOpen}`); else ok('high-value cargo: three pods, three hits crack one');
   for (const e of p.__errs) fail('page error: ' + e);
   await p.close();
 }

@@ -1663,3 +1663,8 @@ textarea, input[type="text"], .edcode { background: rgba(4, 7, 20, .8); border: 
 #pkList .perk.ham124 .rar { color: #7df9ff !important; }
 #pkList .perk.duo124 { border-color: #ff2bd6 !important; background: linear-gradient(160deg, rgba(90,0,70,.55), rgba(8,12,30,.9)); box-shadow: 0 0 22px rgba(255,43,214,.4); }
 #pkList .perk.duo124 .rar { color: #ff2bd6 !important; }
+
+/* v125: neon fog */
+.fog125 { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .55; background: radial-gradient(60% 40% at 20% 30%, rgba(196,91,255,.22), transparent 70%), radial-gradient(50% 35% at 80% 60%, rgba(0,242,254,.18), transparent 70%), linear-gradient(180deg, rgba(40,20,70,.35), transparent 45%); animation: fog125 14s ease-in-out infinite alternate; }
+@keyframes fog125 { from { background-position: 0 0, 0 0, 0 0; transform: translateX(-2%); } to { transform: translateX(2%); } }
+@media (prefers-reduced-motion: reduce) { .fog125 { animation: none; } }
