@@ -8,7 +8,7 @@
   // 33 ms), the draw calls, every error, the device and graphics card, takes one small picture per view, then downloads
   // a report file to send back. The save is put back exactly as it was afterwards (nothing earned, nothing lost).
   let on = false; try { on = /[?&]selftest\b/.test(location.search); } catch (e) { }
-  if (!on) return;
+  if (!on || /[?&]selftest=all\b/.test(location.search)) return; // (?selftest=all is the full test: module 36)
   const QUICK = /[?&]selftest=quick\b/.test(location.search);
   const PHASES = [['2D', 0, 0], ['CLASSIC 3D', 2, 0], ['3D MODELS', 1, 0], ['CHASE CAMERA', 1, 1]], SECS = QUICK ? 15 : 12;
   const box = document.createElement('div');
