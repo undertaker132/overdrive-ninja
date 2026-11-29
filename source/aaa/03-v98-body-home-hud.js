@@ -809,7 +809,7 @@
         '<div id="crate98-hud">' +
           '<div>' +
             '<div id="crate98-top">' +
-              '<div id="crate98-badge">⚡ ' + (S98.isHe() ? 'כספת סייבר 3D' : 'CYBER VAULT 3D') + (multiCount > 1 ? ' · ×' + multiCount : '') + '</div>' +
+              '<div id="crate98-badge">⚡ ' + L(res.t === 'basic' ? 'CYBER-POD' : res.t === 'lim' ? 'ONI RELIQUARY' : 'WEAPON VAULT') + (multiCount > 1 ? ' · ×' + multiCount : '') + (function () { try { const b = Crates.bag(); return res.t === 'basic' ? '' : ' · ' + ltf('LEGENDARY+ in {0}', Math.max(1, PITY_LEG - (b.sl | 0))); } catch (e) { return ''; } })() + '</div>' +
               '<button id="crate98-skip">' + L('SKIP') + ' ⏭</button>' +
             '</div>' +
             '<div id="crate98-seals"><span class="c98-seal-pip"></span><span class="c98-seal-pip"></span><span class="c98-seal-pip"></span></div>' +
@@ -874,6 +874,8 @@
 
           sc.add(new T.HemisphereLight(0x88b4ff, 0x090c1a, 0.85));
           const key = new T.DirectionalLight(0xffffff, 1.4); key.position.set(5, 10, 7); sc.add(key);
+          // v126: metal with nothing to reflect rendered black; a soft fill and a front light show the crate's shape
+          sc.add(new T.AmbientLight(0xffffff, 0.5)); const front126 = new T.DirectionalLight(0xc8dcff, 1.8); front126.position.set(-2, 4, 10); sc.add(front126);
           mainLight = new T.PointLight(new T.Color(fakeCol), 18, 22, 1.5); mainLight.position.set(0, 2.6, 2.8); sc.add(mainLight);
           rimLight  = new T.PointLight(new T.Color(fakeCol), 14, 18, 1.5); rimLight.position.set(-4, 3.2, -3.5); sc.add(rimLight);
 
@@ -890,18 +892,36 @@
           crateGrp.position.y = 14; // Starts high in orbit for dramatic drop!
           sc.add(crateGrp);
 
-          const bodyMat = new T.MeshStandardMaterial({ color: 0x151d36, metalness: 0.82, roughness: 0.26 });
-          const trimMat = new T.MeshStandardMaterial({ color: 0x26345c, metalness: 0.9, roughness: 0.2 });
+          const bodyMat = new T.MeshStandardMaterial({ color: 0x2a3658, metalness: 0.5, roughness: 0.32 });
+          const trimMat = new T.MeshStandardMaterial({ color: 0x3c4c7c, metalness: 0.55, roughness: 0.25 });
           const glowMat = new T.MeshBasicMaterial({ color: new T.Color(fakeCol) });
           neonMats.push(glowMat);
 
-          // Main beveled vault chassis
-          crateGrp.add(new T.Mesh(new T.BoxGeometry(2.35, 2.05, 2.35), bodyMat));
-          // Corner heavy armor bumpers
-          for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
-            const c = new T.Mesh(new T.BoxGeometry(0.55, 0.55, 0.55), trimMat);
-            c.position.set(sx * 1.02, sy * 0.88, sz * 1.02);
-            crateGrp.add(c);
+          // v126: every crate type has its own body. basic: a CYBER-POD capsule; neon: the armored WEAPON VAULT;
+          // limited: an ONI RELIQUARY, a gold-trimmed shrine with a pagoda roof and horns
+          const kind126 = res.t || 'neon';
+          if (kind126 === 'basic') {
+            const podMat = new T.MeshStandardMaterial({ color: 0x2e4660, metalness: 0.4, roughness: 0.3 });
+            crateGrp.add(new T.Mesh(new T.CylinderGeometry(1.0, 1.0, 1.5, 28), podMat));
+            for (const sy of [-1, 1]) { const cap = new T.Mesh(new T.SphereGeometry(1.0, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), podMat); cap.position.y = sy * 0.75; if (sy < 0) cap.rotation.x = Math.PI; crateGrp.add(cap); }
+            const win = new T.Mesh(new T.BoxGeometry(0.5, 1.1, 0.12), glowMat); win.position.z = 1.0; crateGrp.add(win);
+          } else if (kind126 === 'lim') {
+            const gold = new T.MeshStandardMaterial({ color: 0xd8a62e, metalness: 0.6, roughness: 0.3, emissive: 0x4a2c00, emissiveIntensity: 0.5 });
+            const lac = new T.MeshStandardMaterial({ color: 0x7a1424, metalness: 0.25, roughness: 0.35 });
+            crateGrp.add(new T.Mesh(new T.BoxGeometry(2.1, 1.7, 2.1), lac));
+            for (const sy of [-1, 1]) { const band = new T.Mesh(new T.BoxGeometry(2.3, 0.18, 2.3), gold); band.position.y = sy * 0.85; crateGrp.add(band); }
+            const roof = new T.Mesh(new T.ConeGeometry(2.0, 1.1, 4), gold); roof.position.y = 1.45; roof.rotation.y = Math.PI / 4; crateGrp.add(roof);
+            for (const sx of [-1, 1]) { const horn = new T.Mesh(new T.ConeGeometry(0.16, 0.9, 10), gold); horn.position.set(sx * 0.55, 2.05, 0); horn.rotation.z = -sx * 0.45; crateGrp.add(horn); }
+            const mask = new T.Mesh(new T.CircleGeometry(0.45, 24), glowMat); mask.position.z = 1.06; crateGrp.add(mask);
+          } else {
+            // Main beveled vault chassis
+            crateGrp.add(new T.Mesh(new T.BoxGeometry(2.35, 2.05, 2.35), bodyMat));
+            // Corner heavy armor bumpers
+            for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+              const c = new T.Mesh(new T.BoxGeometry(0.55, 0.55, 0.55), trimMat);
+              c.position.set(sx * 1.02, sy * 0.88, sz * 1.02);
+              crateGrp.add(c);
+            }
           }
           // Glowing energy fissures along the vault faces
           for (let i = 0; i < 3; i++) {
@@ -1127,7 +1147,8 @@
             beamOuter.rotation.y = t * 1.4;
           }
           // Dynamic camera choreography
-          const camRad = state === 'reveal' ? 7.6 : (8.8 - cuts * 0.55);
+          // v126: on a narrow (portrait) screen the camera steps back so the whole crate and its rings fit the width
+          const camRad = (state === 'reveal' ? 7.6 : (8.8 - cuts * 0.55)) * Math.max(1, Math.min(2.4, 1.05 / Math.max(.3, W / Math.max(1, H))));
           const camAng = state === 'reveal' ? t * 0.45 : Math.sin(t * 0.6) * 0.22;
           cam.position.set(
             Math.sin(camAng) * camRad + (Math.random() - 0.5) * shakeA * 0.02,

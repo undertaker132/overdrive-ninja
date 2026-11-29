@@ -1653,7 +1653,7 @@ textarea, input[type="text"], .edcode { background: rgba(4, 7, 20, .8); border: 
 .wipe123.soft .w123-lines { opacity: .45; } .wipe123.nofl .w123-lines { display: none; }
 @keyframes w123lines { 0% { opacity: 0; transform: scale(1.3); } 12% { opacity: 1; } 100% { opacity: 0; transform: scale(1) rotate(4deg); } }
 @keyframes w123t { 0% { opacity: 0; transform: scale(2.4) skewX(-12deg); } 18% { opacity: 1; transform: scale(1) skewX(-8deg); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(.96) skewX(-8deg); } }
-.cr-rev .row .eq123 { min-width: 140px; }
+.cr-rev .row:has(.eq123) { flex-wrap: wrap; } .cr-rev .row .eq123 { flex: 1 1 100%; order: -1; min-width: 0; }
 .rscard123 { margin-top: 6px; }
 .assist123 { margin-top: 8px; padding: 8px 10px; border: 1px solid rgba(0,242,254,.35); border-radius: 10px; display: grid; gap: 6px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .wipe123 { display: none; } }
