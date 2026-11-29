@@ -173,7 +173,7 @@
       if (ok === n) good.push(nm + ': ' + L(ok + '/' + n)); else bad.push(nm + ': ' + L(ok + '/' + n) + ' · ' + sct.checks.filter(c => !c.ok).slice(0, 4).map(c => c.what + (c.errors && c.errors[0] ? ' (' + c.errors[0].slice(0, 60) + ')' : c.spill && c.spill.length ? ' (' + Tt('off screen: ', 'מחוץ למסך: ') + c.spill.join(', ') + ')' : '')).join(' | '));
     }
     let perf = 0; const W = { '2D': .15, 'CLASSIC 3D': .1, '3D MODELS': .3, 'CHASE CAMERA': .3, 'CHASE · LOW EFFECTS': .1, 'CHASE · ULTRA EFFECTS': .05 };
-    for (const p of R.perf || []) { const sc = Math.max(0, Math.round(100 * Math.min(1, p.fps / 58) - (p.frames ? p.over33ms / p.frames * 400 : 100))); perf += sc * (W[p.name] || 0); (sc >= 90 ? good : bad).push(p.name + ': ' + L(p.fps + ' FPS') + (p.over33ms ? ' · ' + L(p.over33ms) + Tt(' long frames', ' פריימים ארוכים') : '')); }
+    for (const p of R.perf || []) { const sc = Math.max(0, Math.round(100 * Math.min(1, p.fps / 58) - (p.frames ? p.over33ms / p.frames * 400 : 100))); perf += sc * (W[p.name] || 0); (sc >= 90 ? good : bad).push(p.name + ': ' + L(p.fps + ' FPS') + (p.over33ms ? ' · ' + L(p.over33ms) + Tt(' long frames', ' פריימים ארוכים') : '') + (p.name !== '2D' && !p.threeD ? Tt(' · 3D turned itself off here (too slow on this device), so this is the 2D speed', ' · התלת־ממד כבה כאן מעצמו (איטי מדי במכשיר הזה), אז זו מהירות הדו־ממד') : '')); }
     parts.smoothness = Math.round(perf);
     const nErr = (R.errors || []).length + (R.gameErrors || []).length; parts.stability = Math.max(0, 100 - nErr * 5);
     if (!nErr) good.push(Tt('No errors anywhere', 'אפס שגיאות בכל המשחק')); else bad.push(L(nErr) + Tt(' errors (listed in the report)', ' שגיאות (מפורטות בדוח)'));

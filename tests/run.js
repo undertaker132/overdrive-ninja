@@ -357,7 +357,7 @@ async function combat(b, url) {
     const st = STAGES.find(s => (s.ch | 0) === 2 && s.obj && s.obj.t === 'kill' && !s.secret); Director.begin('story', st); Flow.enterPlay();
     out.mech = World125.HZ.kind; for (let i = 0; i < 160; i++) safeStep();
     // rails (chapter 3): the hero on a live band is hurt
-    const H = World125.HZ; if (H.rails.length) { const rl = H.rails[0]; while (World125.railState(rl) !== 2) safeStep(); P.inv = 0; P.dashT = 0; P.x = V.CX; P.y = rl.y; const hp = P.hp; safeStep(); safeStep(); out.railHurt = P.hp < hp; }
+    const H = World125.HZ; if (H.rails.length) { const rl = H.rails[0]; while (World125.railState(rl) !== 2) safeStep(); const hp = P.hp; for (let k = 0; k < 12 && P.hp >= hp; k++) { G.hs = 0; G.freeze = 0; G.odT = 0; P.inv = 0; P.dashT = 0; P.x = V.CX; P.y = rl.y; if (World125.railState(rl) !== 2) break; safeStep(); } out.railHurt = P.hp < hp; }
     Flow.quit(true);
     // the cursed car: all three at once
     Flow.startArcade('endless'); for (let i = 0; i < 200; i++) safeStep(); Director.setupCar(4, 'cursed'); out.cursed = World125.HZ.kind;
