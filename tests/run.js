@@ -386,6 +386,22 @@ async function combat(b, url) {
     } finally { step = s0; }
   }, BOT);
   if (st.first >= 0 || st.m < st.n) fail(`a replay after another run drifted at tick ${st.first} (${st.m} of ${st.n} ticks, car ${st.car})`); else ok(`a replay is not touched by the run before it (${st.n} ticks, to car ${st.car})`);
+  // v126: a brute guards the sniper behind it, a phantom blinks in behind you
+  const sq = await p.evaluate(() => {
+    const d = Store.data, di = d.diff; d.diff = 1; Flow.startArcade('endless'); for (let i = 0; i < 200; i++) safeStep(); P.inv = 1e9; const du = Director.update; Director.update = () => { };
+    try {
+      for (let i = 0; i < EN.n; i++) EN.a[i].alive = false; EN.sweep(); P.x = V.CX; P.y = V.VH * .8; P.vx = P.vy = 0;
+      const sn = spawnEnemy(ET.SNIPER, V.CX, V.VH * .2), br = spawnEnemy(ET.BRUTE, V.CX + 120, V.VH * .35); sn.spawnT = br.spawnT = 0;
+      for (let i = 0; i < 240; i++) { safeStep(); P.x = V.CX; P.y = V.VH * .8; P.vx = P.vy = 0; }
+      const hx = P.x - sn.x, hy = P.y - sn.y, hd = Math.hypot(hx, hy), guard = Math.hypot(br.x - (sn.x + hx / hd * 70), br.y - (sn.y + hy / hd * 70));
+      for (let i = 0; i < EN.n; i++) EN.a[i].alive = false; EN.sweep();
+      const ph = spawnEnemy(ET.PHANTOM, V.CX, V.VH * .3); ph.spawnT = 0; let blinks = 0, behind = 0;
+      for (let i = 0; i < 600; i++) { const st = ph.st; safeStep(); P.ang = 0; P.x = V.CX; P.y = V.VH * .6; if (st === 1 && ph.st === 2) { blinks++; if (ph.x < P.x) behind++; } }
+      return { guard, blinks, behind };
+    } finally { Director.update = du; d.diff = di; Flow.quit(true); }
+  });
+  if (!(sq.guard < 30)) fail(`the brute did not guard the sniper (${sq.guard.toFixed(0)} from its post)`); else ok('a brute holds the line in front of its sniper');
+  if (!sq.blinks || sq.behind < sq.blinks) fail(`phantom blinks: ${sq.behind} of ${sq.blinks} behind the hero`); else ok(`a phantom blinks in behind you (${sq.behind} of ${sq.blinks})`);
   for (const e of p.__errs) fail('page error: ' + e);
   await p.close();
 }
