@@ -144,7 +144,9 @@
     const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b0f26'); bg.addColorStop(1, '#03040c'); g.fillStyle = bg; g.fillRect(0, 0, S0, H);
     g.strokeStyle = col; g.lineWidth = 10; g.strokeRect(30, 30, S0 - 60, H - 60);
     const sk = (typeof SKINS !== 'undefined' && SKINS.find(s => s.id === Store.data.skin)) || null, im = sk && window.SkinArt120 ? window.SkinArt120.get(sk.id) : null;
-    if (im) { const w = im.naturalWidth, h = im.naturalHeight, s = Math.min(w, h * .9); g.save(); g.globalAlpha = .9; g.drawImage(im, (w - s) / 2, 0, s, s, 140, 150, 800, 800); g.restore(); const sh = g.createLinearGradient(0, 650, 0, 950); sh.addColorStop(0, 'rgba(3,4,12,0)'); sh.addColorStop(1, 'rgba(3,4,12,1)'); g.fillStyle = sh; g.fillRect(140, 650, 800, 300); }
+    const fa = sk && window.FullArt128 ? window.FullArt128.get(sk.id) : null; // (v128: the full-body art when it is there)
+    if (fa) { const k = Math.min(790 / fa.naturalHeight, 740 / fa.naturalWidth), w = fa.naturalWidth * k, h = fa.naturalHeight * k; const gl = g.createRadialGradient(S0 / 2, 560, 40, S0 / 2, 560, 520); gl.addColorStop(0, col + '55'); gl.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gl; g.fillRect(0, 100, S0, 900); g.drawImage(fa, (S0 - w) / 2, 960 - h, w, h); const sh = g.createLinearGradient(0, 820, 0, 960); sh.addColorStop(0, 'rgba(3,4,12,0)'); sh.addColorStop(1, 'rgba(3,4,12,.85)'); g.fillStyle = sh; g.fillRect(0, 820, S0, 140); }
+    else if (im) { const w = im.naturalWidth, h = im.naturalHeight, s = Math.min(w, h * .9); g.save(); g.globalAlpha = .9; g.drawImage(im, (w - s) / 2, 0, s, s, 140, 150, 800, 800); g.restore(); const sh = g.createLinearGradient(0, 650, 0, 950); sh.addColorStop(0, 'rgba(3,4,12,0)'); sh.addColorStop(1, 'rgba(3,4,12,1)'); g.fillStyle = sh; g.fillRect(140, 650, 800, 300); }
     const rtl = document.documentElement.dir === 'rtl'; g.direction = rtl ? 'rtl' : 'ltr'; g.textAlign = 'center';
     g.fillStyle = '#ffffff'; g.font = '900 64px system-ui, sans-serif'; g.fillText('OVERDRIVE: CYBER SLASH', S0 / 2, 118);
     g.fillStyle = col; g.font = '900 96px system-ui, sans-serif'; g.fillText(String(o.title || ''), S0 / 2, 1010);
