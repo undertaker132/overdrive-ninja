@@ -78,13 +78,17 @@
     return r;
   };
   const live = e => e.alive && !(e.al > 0) && !(e.spawnT > 0) && !(e.alt > .35);
-  const railState = (r) => { const p = (HZ.t + r.ph) % 5.2; return p < 2.6 ? 0 : p < 3.5 ? 1 : 2; }; // off, warn, live
-  const GATE_T = 10, GATE_W = 1, GATE_S = 3.2;
+  // v129 (a sim rule, from 129 on): a bot that never dodges took about half its hits from the rails and gates — too harsh
+  // for a first meeting. The rail warns longer (1.0 s) and stays live shorter (1.2 s: one hit at most per cycle);
+  // a gate comes every 12 s instead of 10
+  const soft = () => simV(129);
+  const railState = (r) => { const p = (HZ.t + r.ph) % 5.2; return soft() ? (p < 3.0 ? 0 : p < 4.0 ? 1 : 2) : (p < 2.6 ? 0 : p < 3.5 ? 1 : 2); }; // off, warn, live
+  let GATE_T = 10; const GATE_W = 1, GATE_S = 3.2;
   const au0 = Arena.update.bind(Arena);
   Arena.update = function (dt, dashing) {
     const r = au0.apply(this, arguments);
     if (!HZ.on || !v() || G.state !== 'PLAY') return r;
-    HZ.t += dt;
+    GATE_T = soft() ? 12 : 10; HZ.t += dt;
     // rails
     for (const rl of HZ.rails) {
       if (railState(rl) !== 2) continue;
