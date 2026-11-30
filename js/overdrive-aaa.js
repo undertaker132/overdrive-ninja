@@ -6212,7 +6212,9 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
     const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b0f26'); bg.addColorStop(1, '#03040c'); g.fillStyle = bg; g.fillRect(0, 0, S0, H);
     g.strokeStyle = col; g.lineWidth = 10; g.strokeRect(30, 30, S0 - 60, H - 60);
     const sk = (typeof SKINS !== 'undefined' && SKINS.find(s => s.id === Store.data.skin)) || null, im = sk && window.SkinArt120 ? window.SkinArt120.get(sk.id) : null;
-    if (im) { const w = im.naturalWidth, h = im.naturalHeight, s = Math.min(w, h * .9); g.save(); g.globalAlpha = .9; g.drawImage(im, (w - s) / 2, 0, s, s, 140, 150, 800, 800); g.restore(); const sh = g.createLinearGradient(0, 650, 0, 950); sh.addColorStop(0, 'rgba(3,4,12,0)'); sh.addColorStop(1, 'rgba(3,4,12,1)'); g.fillStyle = sh; g.fillRect(140, 650, 800, 300); }
+    const fa = sk && window.FullArt128 ? window.FullArt128.get(sk.id) : null; // (v128: the full-body art when it is there)
+    if (fa) { const k = Math.min(790 / fa.naturalHeight, 740 / fa.naturalWidth), w = fa.naturalWidth * k, h = fa.naturalHeight * k; const gl = g.createRadialGradient(S0 / 2, 560, 40, S0 / 2, 560, 520); gl.addColorStop(0, col + '55'); gl.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gl; g.fillRect(0, 100, S0, 900); g.drawImage(fa, (S0 - w) / 2, 960 - h, w, h); const sh = g.createLinearGradient(0, 820, 0, 960); sh.addColorStop(0, 'rgba(3,4,12,0)'); sh.addColorStop(1, 'rgba(3,4,12,.85)'); g.fillStyle = sh; g.fillRect(0, 820, S0, 140); }
+    else if (im) { const w = im.naturalWidth, h = im.naturalHeight, s = Math.min(w, h * .9); g.save(); g.globalAlpha = .9; g.drawImage(im, (w - s) / 2, 0, s, s, 140, 150, 800, 800); g.restore(); const sh = g.createLinearGradient(0, 650, 0, 950); sh.addColorStop(0, 'rgba(3,4,12,0)'); sh.addColorStop(1, 'rgba(3,4,12,1)'); g.fillStyle = sh; g.fillRect(140, 650, 800, 300); }
     const rtl = document.documentElement.dir === 'rtl'; g.direction = rtl ? 'rtl' : 'ltr'; g.textAlign = 'center';
     g.fillStyle = '#ffffff'; g.font = '900 64px system-ui, sans-serif'; g.fillText('OVERDRIVE: CYBER SLASH', S0 / 2, 118);
     g.fillStyle = col; g.font = '900 96px system-ui, sans-serif'; g.fillText(String(o.title || ''), S0 / 2, 1010);
@@ -7240,4 +7242,42 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
     window.__FULLTEST = R;
   }
   window.addEventListener('load', () => setTimeout(() => main().catch(e => { box.textContent = 'Full test failed: ' + (e && e.message || e); }), 300));
+})();
+
+/* --- MODULE 37: v128.0 FULL ART — every hero's full-body illustration, where a picture is the right thing --- */
+(function () {
+  'use strict';
+  // 98 full-body illustrations (icons/full/<id>.webp, transparent). The 3D hero stays the hero everywhere you play and
+  // in the Arsenal; the illustration is used where the game shows a picture anyway:
+  //  · the RUN CARD you share from the results
+  //  · a hero won from a crate: the reveal card shows the whole character
+  // They load on first use only (2.3 MB for all of them; a card loads one).
+  const img = {}, miss = {};
+  function get(id) {
+    if (!id || miss[id]) return null; const i = img[id]; if (i && i.complete && i.naturalWidth) return i;
+    if (!i) { const n = new Image(); n.decoding = 'async'; n.onerror = () => { miss[id] = 1; }; n.src = 'icons/full/' + id + '.webp'; img[id] = n; }
+    return null;
+  }
+  function when(id, fn) { const i = get(id); if (i) { fn(i); return; } const n = img[id]; if (n && !miss[id]) n.addEventListener('load', () => { try { fn(n); } catch (e) { } }, { once: true }); }
+  // the results: load the current hero's art so the run card has it
+  const or0 = UI.openResult.bind(UI);
+  UI.openResult = function () { try { get(Store.data.skin); } catch (e) { } return or0.apply(this, arguments); };
+  // a hero from a crate: the whole character on the reveal card
+  if (typeof Crates !== 'undefined') {
+    const rv0 = Crates.reveal.bind(Crates);
+    Crates.reveal = function (res) {
+      const r = rv0.apply(this, arguments);
+      try {
+        const it = res && res.item; if (!it || it.tab !== 'heroes') return r;
+        const cv = document.querySelector('.cr-rev canvas.cr-ic'); if (!cv) return r;
+        when(it.id, im => {
+          const g = cv.getContext('2d'), S = cv.width, R0 = (typeof RAR !== 'undefined' && RAR[res.r]) || { c: '#00f2fe' };
+          g.save(); g.clearRect(0, 0, S, S); const bg = g.createRadialGradient(S / 2, S * .55, 10, S / 2, S * .55, S * .7); bg.addColorStop(0, R0.c + '44'); bg.addColorStop(1, '#070a18'); g.fillStyle = bg; g.fillRect(0, 0, S, S);
+          const k = Math.min(S * .96 / im.naturalHeight, S * .9 / im.naturalWidth), w = im.naturalWidth * k, h = im.naturalHeight * k; g.drawImage(im, (S - w) / 2, S - h - S * .02, w, h); g.restore();
+        });
+      } catch (e) { errLog(e); }
+      return r;
+    };
+  }
+  window.FullArt128 = { get, when };
 })();

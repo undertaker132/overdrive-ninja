@@ -50,6 +50,8 @@ def artifact(out):
     files = ['css/overdrive.css', 'js/three-r160.min.js', 'js/game-core.js', 'js/overdrive-aaa.js', 'lang/ar.js', 'lang/ru.js', 'audio/tracks.json']
     skins = os.path.join(ROOT, 'icons', 'skins')  # (v120: every hero's painted card)
     if os.path.isdir(skins): files += sorted('icons/skins/' + f for f in os.listdir(skins) if f.endswith('.jpg'))
+    full = os.path.join(ROOT, 'icons', 'full')  # (v128: every hero's full-body art)
+    if os.path.isdir(full): files += sorted('icons/full/' + f for f in os.listdir(full) if f.endswith('.webp'))
     for p in files:
         os.makedirs(os.path.dirname(os.path.join(out, p)), exist_ok=True)
         shutil.copyfile(os.path.join(ROOT, p), os.path.join(out, p))
