@@ -75,10 +75,13 @@
       await check('device info', () => ({ bad: false }));
       // ---------------- smoothness ----------------
       section('smoothness'); REP.perf = [];
-      for (const [nm, d3, ch, fx] of [['2D', 0, 0, 'auto'], ['CLASSIC 3D', 2, 0, 'auto'], ['3D MODELS', 1, 0, 'auto'], ['CHASE CAMERA', 1, 1, 'auto'], ['CHASE · LOW EFFECTS', 1, 1, 'low'], ['CHASE · ULTRA EFFECTS', 1, 1, 'ultra']]) {
-        await check('smoothness: ' + nm, async () => { s.r3m = 1; s.d3 = d3; s.chase108 = ch; s.fx = fx; await run('endless', 2500); const p = await measure(nm, nm.indexOf('·') > 0 ? 6 : 9); REP.perf.push(p); return { fps: p.fps, low1: p.low1, bad: false }; });
+      const userRes = JSON.parse(snap).settings.res || 'auto'; REP.userRes = userRes; // (v130: measured at AUTO; the player's own resolution as one more line)
+      const PH = [['2D', 0, 0, 'auto'], ['CLASSIC 3D', 2, 0, 'auto'], ['3D MODELS', 1, 0, 'auto'], ['CHASE CAMERA', 1, 1, 'auto'], ['CHASE · LOW EFFECTS', 1, 1, 'low'], ['CHASE · ULTRA EFFECTS', 1, 1, 'ultra']];
+      if (userRes !== 'auto') PH.push(['CHASE · YOUR RESOLUTION (' + String(userRes).toUpperCase() + ')', 1, 1, 'auto', userRes]);
+      for (const [nm, d3, ch, fx, rs] of PH) {
+        await check('smoothness: ' + nm, async () => { s.r3m = 1; s.d3 = d3; s.chase108 = ch; s.fx = fx; s.res = rs || 'auto'; await run('endless', 2500); const p = await measure(nm, nm.indexOf('·') > 0 ? 6 : 9); REP.perf.push(p); return { fps: p.fps, low1: p.low1, bad: false }; });
       }
-      s.fx = 'auto'; s.d3 = 1; s.chase108 = 0;
+      s.fx = 'auto'; s.res = 'auto'; s.d3 = 1; s.chase108 = 0;
       // ---------------- settings ----------------
       section('settings'); await run('endless', 1500);
       const SET = [['d3', [1, 2, 0]], ['chase108', [1, 0]], ['res', ['auto', 'max', 'high', 'med', 'low']], ['fx', ['auto', 'ultra', 'high', 'low']], ['bat', ['auto', 'on', 'off']], ['hud', ['clean', 'full']], ['shake', [1, .5, 0]], ['nums', ['all', 'crit', 'off']], ['calm', [0, 1]], ['cb', [0, 1]], ['flashes', ['full', 'soft', 'off']], ['tsz', [0, 1, 2]], ['fps', [0, 1]], ['smooth', ['auto', 'on', 'off']], ['speed', [1, .9, .8]], ['ahp', [0, 1, 2]], ['tap', [1, 0]], ['assist', [1, 0]], ['sens', [1, 2, 0]], ['btn', [1, 2, 0]], ['lefty', [0, 1]], ['bop', [1, .75, .5]], ['stick', [0, 1]], ['haptics', [1, 0]], ['voice', [1, 0]], ['style3d91', ['anime', 'metallic']], ['actionCam101', [1, 0]], ['fpsCap', [0, 120, 60]], ['dockMode98', ['auto', 'compact', 'hidden', 'always']], ['sfx102', [1, 0]], ['ost95', [1, 0]], ['air96', [1, 0]], ['props96', [1, 0]], ['events96', [1, 0]], ['armor96', [1, 0]], ['fcam96', [1, 0]]];
@@ -172,7 +175,7 @@
       const nm = H ? NAME_HE[k] || k : k;
       if (ok === n) good.push(nm + ': ' + L(ok + '/' + n)); else bad.push(nm + ': ' + L(ok + '/' + n) + ' · ' + sct.checks.filter(c => !c.ok).slice(0, 4).map(c => c.what + (c.errors && c.errors[0] ? ' (' + c.errors[0].slice(0, 60) + ')' : c.spill && c.spill.length ? ' (' + Tt('off screen: ', 'מחוץ למסך: ') + c.spill.join(', ') + ')' : '')).join(' | '));
     }
-    let perf = 0; const W = { '2D': .15, 'CLASSIC 3D': .1, '3D MODELS': .3, 'CHASE CAMERA': .3, 'CHASE · LOW EFFECTS': .1, 'CHASE · ULTRA EFFECTS': .05 };
+    let perf = 0; const W = { '2D': .15, 'CLASSIC 3D': .1, '3D MODELS': .3, 'CHASE CAMERA': .3, 'CHASE · LOW EFFECTS': .1, 'CHASE · ULTRA EFFECTS': .05 }; // (the YOUR RESOLUTION line is reported, not scored)
     for (const p of R.perf || []) { const sc = Math.max(0, Math.round(100 * Math.min(1, p.fps / 58) - (p.frames ? p.over33ms / p.frames * 400 : 100))); perf += sc * (W[p.name] || 0); (sc >= 90 ? good : bad).push(p.name + ': ' + L(p.fps + ' FPS') + (p.over33ms ? ' · ' + L(p.over33ms) + Tt(' long frames', ' פריימים ארוכים') : '') + (p.name !== '2D' && !p.threeD ? Tt(' · 3D turned itself off here (too slow on this device), so this is the 2D speed', ' · התלת־ממד כבה כאן מעצמו (איטי מדי במכשיר הזה), אז זו מהירות הדו־ממד') : '')); }
     parts.smoothness = Math.round(perf);
     const nErr = (R.errors || []).length + (R.gameErrors || []).length; parts.stability = Math.max(0, 100 - nErr * 5);
@@ -187,6 +190,7 @@
     a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.appendChild(a); try { a.click(); } catch (e) { }
     const H = he(); box.style.pointerEvents = 'auto'; box.style.maxHeight = '92vh'; box.style.overflowY = 'auto'; box.style.whiteSpace = 'normal'; box.innerHTML = ''; if (H) { box.style.direction = 'rtl'; box.style.textAlign = 'right'; }
     const add = (t, css) => { const dv = document.createElement('div'); dv.textContent = t; if (css) dv.style.cssText = css; box.appendChild(dv); return dv; }, S = R.score;
+    add((H ? 'בדיקה מלאה · גרסה ' : 'Full test · version ') + VERSION, 'opacity:.8');
     add((H ? 'בדיקה מלאה · ציון: ' : 'Full test · score: ') + '⁦' + S.overall + '/100 · ' + S.grade + '⁩', 'font:900 20px system-ui;color:' + (S.overall >= 90 ? '#7dffb0' : S.overall >= 75 ? '#ffd23f' : '#ff8a8a'));
     add((H ? 'בדיקות שעברו: ' : 'Checks passed: ') + '⁦' + S.passed + '/' + S.checks + '⁩ · ' + (H ? 'דקות: ' : 'minutes: ') + '⁦' + R.minutes + '⁩');
     if (S.good.length) { add(H ? 'עובד מצוין:' : 'Works well:', 'margin-top:6px;color:#7dffb0;font-weight:800'); for (const t of S.good) add('✓ ' + t); }

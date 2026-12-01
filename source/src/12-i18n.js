@@ -20,7 +20,7 @@ function loadDict(id) { // v92: Arabic & Russian lazy-loaded from ./lang/{id}.js
     if (s) { Object.assign(DICTS[id], JSON.parse(s.textContent)); return; }
     if (id === 'ar' || id === 'ru') {
       const sc = document.createElement('script');
-      sc.src = './lang/' + id + '.js';
+      sc.src = './lang/' + id + '.js?v=' + VERSION; // (v130: never a translation file left from an older version)
       sc.onload = () => {
         const d = window['__DICT_' + id.toUpperCase()];
         if (d) Object.assign(DICTS[id], d);

@@ -35,7 +35,12 @@ def outputs():
     if not m:
         sys.exit('VERSION not found in source/src/10-config.js')
     sw = re.sub(r"const CACHE = 'overdrive-v[^']*'", "const CACHE = 'overdrive-v%s'" % m.group(1), read(os.path.join(ROOT, 'sw.js')), count=1)
-    return {'js/game-core.js': core, 'js/overdrive-aaa.js': aaa, 'sw.js': sw}, m.group(0)
+    # v130: the code and style files are addressed with the version (js/game-core.js?v=130.0), so a phone that kept an
+    # older copy in its offline cache loads the new one on the very first open instead of the one after
+    ver = re.search(r"const VERSION = '([0-9.]+)'", core).group(1)
+    html = re.sub(r'(src|href)="(css/overdrive\.css|js/three-r160\.min\.js|js/game-core\.js|js/overdrive-aaa\.js)(\?v=[^"]*)?"', lambda q: '%s="%s?v=%s"' % (q.group(1), q.group(2), ver), read(os.path.join(ROOT, 'index.html')))
+    sw = re.sub(r"'\./(css/overdrive\.css|js/three-r160\.min\.js|js/game-core\.js|js/overdrive-aaa\.js)(\?v=[^']*)?'", lambda q: "'./%s?v=%s'" % (q.group(1), ver), sw)  # (the offline cache holds the same addresses)
+    return {'js/game-core.js': core, 'js/overdrive-aaa.js': aaa, 'sw.js': sw, 'index.html': html}, m.group(0)
 
 
 def artifact(out):
@@ -46,7 +51,7 @@ def artifact(out):
         sys.exit('index.html: artifact markers not found')
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, 'artifact.html'), 'w', encoding='utf-8', newline='') as f:
-        f.write('<title>Overdrive: Cyber Slash</title>\n' + html[a:b])
+        f.write('<title>Overdrive: Cyber Slash</title>\n' + re.sub(r'\?v=[0-9.]+"', '"', html[a:b]))  # (the artifact serves plain paths)
     files = ['css/overdrive.css', 'js/three-r160.min.js', 'js/game-core.js', 'js/overdrive-aaa.js', 'lang/ar.js', 'lang/ru.js', 'audio/tracks.json']
     skins = os.path.join(ROOT, 'icons', 'skins')  # (v120: every hero's painted card)
     if os.path.isdir(skins): files += sorted('icons/skins/' + f for f in os.listdir(skins) if f.endswith('.jpg'))

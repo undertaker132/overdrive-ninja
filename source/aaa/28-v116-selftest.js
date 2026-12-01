@@ -40,10 +40,10 @@
     window.addEventListener('error', onErr); window.addEventListener('unhandledrejection', onErr);
     let wl = null; try { wl = navigator.wakeLock && await navigator.wakeLock.request('screen'); } catch (e) { } // (a phone must not sleep mid-test)
     const safe = (() => { try { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden'; document.body.appendChild(d); const c = getComputedStyle(d), r = [c.paddingTop, c.paddingRight, c.paddingBottom, c.paddingLeft].map(v => parseFloat(v) || 0); d.remove(); return r; } catch (e) { return null; } })();
-    const err0 = (ERRLOG.a || []).length, rep = { bootMs: Math.round(BOOT_MS), touch: navigator.maxTouchPoints || 0, phone: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent), orient: (screen.orientation && screen.orientation.type) || (innerWidth > innerHeight ? 'landscape' : 'portrait'), safe, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, v: VERSION, when: new Date().toISOString(), ua: navigator.userAgent, cores: navigator.hardwareConcurrency || 0, mem: navigator.deviceMemory || 0, screen: [screen.width, screen.height, devicePixelRatio], view: [innerWidth, innerHeight], gpu: gpu(), lang: LANG && LANG.id, phases: [] };
+    const err0 = (ERRLOG.a || []).length, userRes = Store.data.settings.res || 'auto', rep = { userRes, bootMs: Math.round(BOOT_MS), touch: navigator.maxTouchPoints || 0, phone: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent), orient: (screen.orientation && screen.orientation.type) || (innerWidth > innerHeight ? 'landscape' : 'portrait'), safe, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, v: VERSION, when: new Date().toISOString(), ua: navigator.userAgent, cores: navigator.hardwareConcurrency || 0, mem: navigator.deviceMemory || 0, screen: [screen.width, screen.height, devicePixelRatio], view: [innerWidth, innerHeight], gpu: gpu(), lang: LANG && LANG.id, phases: [] };
     for (const [name, d3, chase] of PHASES) {
       say('Self-test: ' + name + ' (' + SECS + ' s)…');
-      const s = Store.data.settings; s.r3m = 1; s.d3 = d3; s.chase108 = chase; s.tips = 0; Store.data.uiAll = 1; Store.data.seenVer = VERSION;
+      const s = Store.data.settings; s.r3m = 1; s.d3 = d3; s.chase108 = chase; s.tips = 0; s.res = 'auto'; // (v130: measured at the default resolution; the player's own setting is in the report) Store.data.uiAll = 1; Store.data.seenVer = VERSION;
       try { if (G.state !== 'MENU') Flow.quit(true); } catch (e) { }
       try { Flow.startArcade('endless'); } catch (e) { errs.push('start: ' + e.message); continue; }
       const bt = setInterval(bot, 80); await wait(2500); // (models load, the intro card passes)
@@ -71,6 +71,7 @@
     const he = LANG && LANG.id === 'he'; if (he) { box.style.direction = 'rtl'; box.style.textAlign = 'right'; }
     const add = (t, css) => { const d = document.createElement('div'); d.textContent = t; if (css) d.style.cssText = css; box.appendChild(d); return d; };
     const S = rep.score || {};
+    add((he ? 'בדיקה קצרה · גרסה ' : 'Quick test · version ') + VERSION + (he ? ' · לבדיקה המלאה: ?selftest=all' : ' · full test: ?selftest=all'), 'opacity:.8');
     add((he ? 'ציון כולל: ' : 'Overall: ') + (S.overall != null ? '\u2066' + S.overall + '/100 · ' + S.grade + '\u2069' : '?'), 'font:900 20px system-ui;color:' + (S.overall >= 90 ? '#7dffb0' : S.overall >= 75 ? '#ffd23f' : '#ff8a8a'));
     for (const [k, v] of Object.entries(S.parts || {})) add((S.names && S.names[k] || k) + ': \u2066' + v + '/100\u2069');
     if (S.good && S.good.length) { add(he ? 'טוב:' : 'Good:', 'margin-top:6px;color:#7dffb0;font-weight:800'); for (const t of S.good) add('✓ ' + t); }

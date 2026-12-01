@@ -3,7 +3,8 @@
    FPS), what's new, music room, device check, save codes, bug reports,
    share screen, creator dashboard, rival alerts, weekly + dojo entries.
    ===================================================================== */
-const NEWS = [ // version 129.0
+const NEWS = [ // version 130.0
+  ["v130.0 — ALWAYS THE NEW VERSION", "A phone that kept the game for offline play now loads a new version on the very first open (before, the first open after an update still ran the old one). The self-tests show their version, measure at the default AUTO resolution, and the full test adds a line for your own resolution. With Resolution MAX the game no longer lowers the resolution when 3D runs slow; if frames run long it now tells you once that AUTO keeps it smooth."],
   ["v129.0 — FAIRER ROOFS", "Shock rails warn longer (1 second) and stay live shorter, so a live rail can hit you at most once per cycle, and laser gates sweep every 12 seconds instead of 10. Every story stage was played through by a bot to the results screen with no stage stuck and no errors."],
   ["v128.0 — FULL ART", "Every hero now has a full-body illustration. The run card you share from the results shows your whole hero, and a hero won from a crate is revealed head to toe. The 3D hero stays the hero in every fight and in the Arsenal."],
   ["v127.0 — FULL TEST", "Open the game with ?selftest=all and it tests everything on your own device in about ten minutes: smoothness in every graphics mode and at low and ultra effects, every setting and value, every screen in all four languages, every weapon with its alterattack, every hero, pet, boss, story stage and mode, every upgrade card, the roof hazards and route cars, the three crates, the hideout and results, a recorded run replayed tick by tick, pause, the camera switch mid-fight, touch and sound. It scores each part, says plainly what works and what needs work, and saves a report to send. Your save is put back exactly as it was."],

@@ -1,12 +1,12 @@
 /* Overdrive: Cyber Slash — offline cache (v100.0 PRO Split Architecture). */
-const CACHE = 'overdrive-v129';
+const CACHE = 'overdrive-v130';
 const CORE = [
   './',
   './index.html',
-  './css/overdrive.css',
-  './js/three-r160.min.js',
-  './js/game-core.js',
-  './js/overdrive-aaa.js',
+  './css/overdrive.css?v=130.0',
+  './js/three-r160.min.js?v=130.0',
+  './js/game-core.js?v=130.0',
+  './js/overdrive-aaa.js?v=130.0',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
