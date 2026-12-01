@@ -24,6 +24,18 @@
       if (compiled !== R3.scene && R3.rn && R3.scene && R3.cam && (G.freeze > 0 || G.cine)) { compiled = R3.scene; try { R3.rn.compile(R3.scene, R3.cam); } catch (e) { } }
     } catch (e) { }
   }, 69);
+  // v130: RESOLUTION MAX turns off the automatic drop in resolution that keeps 3D smooth. When frames run long with it,
+  // say so once a session (the setting stays the player's choice)
+  try { const t = { 'Resolution MAX is too heavy to stay smooth on this device. AUTO keeps it smooth (Settings, Screen).': ['רזולוציה MAX כבדה מדי כדי להישאר חלקה במכשיר הזה. AUTO שומרת על חלקות (הגדרות, מסך).', 'دقة MAX ثقيلة جدًا لتبقى سلسة على هذا الجهاز. AUTO يحافظ على السلاسة (الإعدادات، الشاشة).', 'Разрешение MAX слишком тяжёлое для плавной игры на этом устройстве. AUTO сохраняет плавность (Настройки, Экран).'] }; for (const k in t) { HE[k] = t[k][0]; AR[k] = t[k][1]; RU[k] = t[k][2]; if (window.__DICT_AR) window.__DICT_AR[k] = t[k][1]; if (window.__DICT_RU) window.__DICT_RU[k] = t[k][2]; } } catch (e) { }
+  let told = false, last = 0, n = 0, slow = 0;
+  Pipe.on('post', 'v130res', () => {
+    try {
+      const now = performance.now(), dt = last ? now - last : 16; last = now;
+      if (told || G.state !== 'PLAY' || !W3D.live || Store.data.settings.res !== 'max' || window.__SELFTEST_RUN) { n = slow = 0; return; }
+      n++; if (dt > 33 && dt < 400) slow++;
+      if (n >= 300) { if (slow / n > .08) { told = true; toast(lt('Resolution MAX is too heavy to stay smooth on this device. AUTO keeps it smooth (Settings, Screen).'), '#ffd23f'); } n = slow = 0; }
+    } catch (e) { }
+  }, 70);
   // the first animated frame after the cuts load used to build them on the spot (mid-fight): it now waits for the same
   // quiet moment (the hero uses the simple keyed cuts until then)
   if (typeof Melee !== 'undefined' && Melee.arm) {

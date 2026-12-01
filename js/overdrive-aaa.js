@@ -5737,10 +5737,10 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
     window.addEventListener('error', onErr); window.addEventListener('unhandledrejection', onErr);
     let wl = null; try { wl = navigator.wakeLock && await navigator.wakeLock.request('screen'); } catch (e) { } // (a phone must not sleep mid-test)
     const safe = (() => { try { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden'; document.body.appendChild(d); const c = getComputedStyle(d), r = [c.paddingTop, c.paddingRight, c.paddingBottom, c.paddingLeft].map(v => parseFloat(v) || 0); d.remove(); return r; } catch (e) { return null; } })();
-    const err0 = (ERRLOG.a || []).length, rep = { bootMs: Math.round(BOOT_MS), touch: navigator.maxTouchPoints || 0, phone: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent), orient: (screen.orientation && screen.orientation.type) || (innerWidth > innerHeight ? 'landscape' : 'portrait'), safe, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, v: VERSION, when: new Date().toISOString(), ua: navigator.userAgent, cores: navigator.hardwareConcurrency || 0, mem: navigator.deviceMemory || 0, screen: [screen.width, screen.height, devicePixelRatio], view: [innerWidth, innerHeight], gpu: gpu(), lang: LANG && LANG.id, phases: [] };
+    const err0 = (ERRLOG.a || []).length, userRes = Store.data.settings.res || 'auto', rep = { userRes, bootMs: Math.round(BOOT_MS), touch: navigator.maxTouchPoints || 0, phone: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent), orient: (screen.orientation && screen.orientation.type) || (innerWidth > innerHeight ? 'landscape' : 'portrait'), safe, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, v: VERSION, when: new Date().toISOString(), ua: navigator.userAgent, cores: navigator.hardwareConcurrency || 0, mem: navigator.deviceMemory || 0, screen: [screen.width, screen.height, devicePixelRatio], view: [innerWidth, innerHeight], gpu: gpu(), lang: LANG && LANG.id, phases: [] };
     for (const [name, d3, chase] of PHASES) {
       say('Self-test: ' + name + ' (' + SECS + ' s)…');
-      const s = Store.data.settings; s.r3m = 1; s.d3 = d3; s.chase108 = chase; s.tips = 0; Store.data.uiAll = 1; Store.data.seenVer = VERSION;
+      const s = Store.data.settings; s.r3m = 1; s.d3 = d3; s.chase108 = chase; s.tips = 0; s.res = 'auto'; // (v130: measured at the default resolution; the player's own setting is in the report) Store.data.uiAll = 1; Store.data.seenVer = VERSION;
       try { if (G.state !== 'MENU') Flow.quit(true); } catch (e) { }
       try { Flow.startArcade('endless'); } catch (e) { errs.push('start: ' + e.message); continue; }
       const bt = setInterval(bot, 80); await wait(2500); // (models load, the intro card passes)
@@ -5768,6 +5768,7 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
     const he = LANG && LANG.id === 'he'; if (he) { box.style.direction = 'rtl'; box.style.textAlign = 'right'; }
     const add = (t, css) => { const d = document.createElement('div'); d.textContent = t; if (css) d.style.cssText = css; box.appendChild(d); return d; };
     const S = rep.score || {};
+    add((he ? 'בדיקה קצרה · גרסה ' : 'Quick test · version ') + VERSION + (he ? ' · לבדיקה המלאה: ?selftest=all' : ' · full test: ?selftest=all'), 'opacity:.8');
     add((he ? 'ציון כולל: ' : 'Overall: ') + (S.overall != null ? '\u2066' + S.overall + '/100 · ' + S.grade + '\u2069' : '?'), 'font:900 20px system-ui;color:' + (S.overall >= 90 ? '#7dffb0' : S.overall >= 75 ? '#ffd23f' : '#ff8a8a'));
     for (const [k, v] of Object.entries(S.parts || {})) add((S.names && S.names[k] || k) + ': \u2066' + v + '/100\u2069');
     if (S.good && S.good.length) { add(he ? 'טוב:' : 'Good:', 'margin-top:6px;color:#7dffb0;font-weight:800'); for (const t of S.good) add('✓ ' + t); }
@@ -7120,10 +7121,13 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
       await check('device info', () => ({ bad: false }));
       // ---------------- smoothness ----------------
       section('smoothness'); REP.perf = [];
-      for (const [nm, d3, ch, fx] of [['2D', 0, 0, 'auto'], ['CLASSIC 3D', 2, 0, 'auto'], ['3D MODELS', 1, 0, 'auto'], ['CHASE CAMERA', 1, 1, 'auto'], ['CHASE · LOW EFFECTS', 1, 1, 'low'], ['CHASE · ULTRA EFFECTS', 1, 1, 'ultra']]) {
-        await check('smoothness: ' + nm, async () => { s.r3m = 1; s.d3 = d3; s.chase108 = ch; s.fx = fx; await run('endless', 2500); const p = await measure(nm, nm.indexOf('·') > 0 ? 6 : 9); REP.perf.push(p); return { fps: p.fps, low1: p.low1, bad: false }; });
+      const userRes = JSON.parse(snap).settings.res || 'auto'; REP.userRes = userRes; // (v130: measured at AUTO; the player's own resolution as one more line)
+      const PH = [['2D', 0, 0, 'auto'], ['CLASSIC 3D', 2, 0, 'auto'], ['3D MODELS', 1, 0, 'auto'], ['CHASE CAMERA', 1, 1, 'auto'], ['CHASE · LOW EFFECTS', 1, 1, 'low'], ['CHASE · ULTRA EFFECTS', 1, 1, 'ultra']];
+      if (userRes !== 'auto') PH.push(['CHASE · YOUR RESOLUTION (' + String(userRes).toUpperCase() + ')', 1, 1, 'auto', userRes]);
+      for (const [nm, d3, ch, fx, rs] of PH) {
+        await check('smoothness: ' + nm, async () => { s.r3m = 1; s.d3 = d3; s.chase108 = ch; s.fx = fx; s.res = rs || 'auto'; await run('endless', 2500); const p = await measure(nm, nm.indexOf('·') > 0 ? 6 : 9); REP.perf.push(p); return { fps: p.fps, low1: p.low1, bad: false }; });
       }
-      s.fx = 'auto'; s.d3 = 1; s.chase108 = 0;
+      s.fx = 'auto'; s.res = 'auto'; s.d3 = 1; s.chase108 = 0;
       // ---------------- settings ----------------
       section('settings'); await run('endless', 1500);
       const SET = [['d3', [1, 2, 0]], ['chase108', [1, 0]], ['res', ['auto', 'max', 'high', 'med', 'low']], ['fx', ['auto', 'ultra', 'high', 'low']], ['bat', ['auto', 'on', 'off']], ['hud', ['clean', 'full']], ['shake', [1, .5, 0]], ['nums', ['all', 'crit', 'off']], ['calm', [0, 1]], ['cb', [0, 1]], ['flashes', ['full', 'soft', 'off']], ['tsz', [0, 1, 2]], ['fps', [0, 1]], ['smooth', ['auto', 'on', 'off']], ['speed', [1, .9, .8]], ['ahp', [0, 1, 2]], ['tap', [1, 0]], ['assist', [1, 0]], ['sens', [1, 2, 0]], ['btn', [1, 2, 0]], ['lefty', [0, 1]], ['bop', [1, .75, .5]], ['stick', [0, 1]], ['haptics', [1, 0]], ['voice', [1, 0]], ['style3d91', ['anime', 'metallic']], ['actionCam101', [1, 0]], ['fpsCap', [0, 120, 60]], ['dockMode98', ['auto', 'compact', 'hidden', 'always']], ['sfx102', [1, 0]], ['ost95', [1, 0]], ['air96', [1, 0]], ['props96', [1, 0]], ['events96', [1, 0]], ['armor96', [1, 0]], ['fcam96', [1, 0]]];
@@ -7217,7 +7221,7 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
       const nm = H ? NAME_HE[k] || k : k;
       if (ok === n) good.push(nm + ': ' + L(ok + '/' + n)); else bad.push(nm + ': ' + L(ok + '/' + n) + ' · ' + sct.checks.filter(c => !c.ok).slice(0, 4).map(c => c.what + (c.errors && c.errors[0] ? ' (' + c.errors[0].slice(0, 60) + ')' : c.spill && c.spill.length ? ' (' + Tt('off screen: ', 'מחוץ למסך: ') + c.spill.join(', ') + ')' : '')).join(' | '));
     }
-    let perf = 0; const W = { '2D': .15, 'CLASSIC 3D': .1, '3D MODELS': .3, 'CHASE CAMERA': .3, 'CHASE · LOW EFFECTS': .1, 'CHASE · ULTRA EFFECTS': .05 };
+    let perf = 0; const W = { '2D': .15, 'CLASSIC 3D': .1, '3D MODELS': .3, 'CHASE CAMERA': .3, 'CHASE · LOW EFFECTS': .1, 'CHASE · ULTRA EFFECTS': .05 }; // (the YOUR RESOLUTION line is reported, not scored)
     for (const p of R.perf || []) { const sc = Math.max(0, Math.round(100 * Math.min(1, p.fps / 58) - (p.frames ? p.over33ms / p.frames * 400 : 100))); perf += sc * (W[p.name] || 0); (sc >= 90 ? good : bad).push(p.name + ': ' + L(p.fps + ' FPS') + (p.over33ms ? ' · ' + L(p.over33ms) + Tt(' long frames', ' פריימים ארוכים') : '') + (p.name !== '2D' && !p.threeD ? Tt(' · 3D turned itself off here (too slow on this device), so this is the 2D speed', ' · התלת־ממד כבה כאן מעצמו (איטי מדי במכשיר הזה), אז זו מהירות הדו־ממד') : '')); }
     parts.smoothness = Math.round(perf);
     const nErr = (R.errors || []).length + (R.gameErrors || []).length; parts.stability = Math.max(0, 100 - nErr * 5);
@@ -7232,6 +7236,7 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
     a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.appendChild(a); try { a.click(); } catch (e) { }
     const H = he(); box.style.pointerEvents = 'auto'; box.style.maxHeight = '92vh'; box.style.overflowY = 'auto'; box.style.whiteSpace = 'normal'; box.innerHTML = ''; if (H) { box.style.direction = 'rtl'; box.style.textAlign = 'right'; }
     const add = (t, css) => { const dv = document.createElement('div'); dv.textContent = t; if (css) dv.style.cssText = css; box.appendChild(dv); return dv; }, S = R.score;
+    add((H ? 'בדיקה מלאה · גרסה ' : 'Full test · version ') + VERSION, 'opacity:.8');
     add((H ? 'בדיקה מלאה · ציון: ' : 'Full test · score: ') + '⁦' + S.overall + '/100 · ' + S.grade + '⁩', 'font:900 20px system-ui;color:' + (S.overall >= 90 ? '#7dffb0' : S.overall >= 75 ? '#ffd23f' : '#ff8a8a'));
     add((H ? 'בדיקות שעברו: ' : 'Checks passed: ') + '⁦' + S.passed + '/' + S.checks + '⁩ · ' + (H ? 'דקות: ' : 'minutes: ') + '⁦' + R.minutes + '⁩');
     if (S.good.length) { add(H ? 'עובד מצוין:' : 'Works well:', 'margin-top:6px;color:#7dffb0;font-weight:800'); for (const t of S.good) add('✓ ' + t); }
@@ -7311,6 +7316,18 @@ if (typeof HE !== 'undefined') Object.assign(HE, {"Anime boss orchestral rock": 
       if (compiled !== R3.scene && R3.rn && R3.scene && R3.cam && (G.freeze > 0 || G.cine)) { compiled = R3.scene; try { R3.rn.compile(R3.scene, R3.cam); } catch (e) { } }
     } catch (e) { }
   }, 69);
+  // v130: RESOLUTION MAX turns off the automatic drop in resolution that keeps 3D smooth. When frames run long with it,
+  // say so once a session (the setting stays the player's choice)
+  try { const t = { 'Resolution MAX is too heavy to stay smooth on this device. AUTO keeps it smooth (Settings, Screen).': ['רזולוציה MAX כבדה מדי כדי להישאר חלקה במכשיר הזה. AUTO שומרת על חלקות (הגדרות, מסך).', 'دقة MAX ثقيلة جدًا لتبقى سلسة على هذا الجهاز. AUTO يحافظ على السلاسة (الإعدادات، الشاشة).', 'Разрешение MAX слишком тяжёлое для плавной игры на этом устройстве. AUTO сохраняет плавность (Настройки, Экран).'] }; for (const k in t) { HE[k] = t[k][0]; AR[k] = t[k][1]; RU[k] = t[k][2]; if (window.__DICT_AR) window.__DICT_AR[k] = t[k][1]; if (window.__DICT_RU) window.__DICT_RU[k] = t[k][2]; } } catch (e) { }
+  let told = false, last = 0, n = 0, slow = 0;
+  Pipe.on('post', 'v130res', () => {
+    try {
+      const now = performance.now(), dt = last ? now - last : 16; last = now;
+      if (told || G.state !== 'PLAY' || !W3D.live || Store.data.settings.res !== 'max' || window.__SELFTEST_RUN) { n = slow = 0; return; }
+      n++; if (dt > 33 && dt < 400) slow++;
+      if (n >= 300) { if (slow / n > .08) { told = true; toast(lt('Resolution MAX is too heavy to stay smooth on this device. AUTO keeps it smooth (Settings, Screen).'), '#ffd23f'); } n = slow = 0; }
+    } catch (e) { }
+  }, 70);
   // the first animated frame after the cuts load used to build them on the spot (mid-fight): it now waits for the same
   // quiet moment (the hero uses the simple keyed cuts until then)
   if (typeof Melee !== 'undefined' && Melee.arm) {
