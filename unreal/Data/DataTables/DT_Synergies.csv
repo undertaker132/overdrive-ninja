@@ -1,0 +1,9 @@
+﻿Name,DisplayName,Description,Kind,Requires
+pinball,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_PINBALL_WIZARD"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_DESC_WALL_BOUNCES_REFUND_A_DASH_CHARGE_AND_THEIR_SHOC"")",Synergy,"(""ricochet"",""long"")"
+storm,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_STORM_EDGE"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_DESC_CHAIN_LIGHTNING_FIRES_ON_EVERY_HIT_AND_JUMPS_TO_"")",Synergy,"(""chain"",""critchip"")"
+mirror,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_MIRROR_WARD"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_DESC_PERFECT_PARRIES_GIVE_1_SECOND_OF_INVULNERABILITY"")",Synergy,"(""nova"",""reflex"")"
+bloom,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_BLOOD_BLOOM"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_DESC_VAMPIRIC_EDGE_REPAIRS_A_SHIELD_EVERY_6_KILLS_INS"")",Synergy,"(""vamp"",""boom"")"
+reactor,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_COLD_REACTOR"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_DESC_OVERHEATING_TRIGGERS_A_FREE_2_SECOND_OVERDRIVE_I"")",Synergy,"(""coolant"",""cap"")"
+dCyclone,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_BLADE_CYCLONE"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_DESC_ORBIT_BLADES_FIRE_CRESCENT_WAVES_OUTWARD"")",Duo,"(""hOrbit"",""hWave"")"
+dShatter,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_SHATTER_STEP"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_DESC_BLADE_WAKES_HIT_50_HARDER_AND_BURST_LIKE_IMPACT"")",Duo,"(""hWake"",""hQuake"")"
+dForm,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_PERFECT_FORM"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SYN_DESC_RIPOSTE_STRIKES_TWICE_AS_HARD_AND_REFILLS_EVERY_"")",Duo,"(""hRiposte"",""reflex"")"

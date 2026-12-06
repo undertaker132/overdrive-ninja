@@ -1,0 +1,10 @@
+# Unreal build output and local files
+UnrealProject/Binaries/
+UnrealProject/Intermediate/
+UnrealProject/Saved/
+UnrealProject/DerivedDataCache/
+UnrealProject/.vs/
+UnrealProject/*.sln
+Tools/gltf/node_modules/
+Tools/gltf/exporter.bundle.js
+work/

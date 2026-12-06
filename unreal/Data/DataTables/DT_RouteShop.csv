@@ -1,0 +1,5 @@
+﻿Name,DisplayName,Description,Cost
+shield,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SHOP_SHIELD_REPAIR"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SHOP_DESC_1_SHIELD"")",120
+od,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SHOP_OVERDRIVE_CELL"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SHOP_DESC_50_OVERDRIVE"")",150
+edge,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SHOP_WHETSTONE"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SHOP_DESC_15_DAMAGE_FOR_THIS_RUN"")",250
+charge,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""UPG_EXTRA_CHARGE"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""SHOP_DESC_1_DASH_CHARGE_FOR_THIS_RUN"")",300

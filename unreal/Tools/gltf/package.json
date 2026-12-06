@@ -1,0 +1,7 @@
+{
+  "name": "overdrive-gltf-tools",
+  "private": true,
+  "description": "glTF helpers for the Unreal kit: three.js GLTFExporter bundle (export3d.js) and gltf-transform cleanup (postglb.js)",
+  "scripts": { "build": "esbuild exp-entry.js --bundle --minify --format=iife --outfile=exporter.bundle.js" },
+  "dependencies": { "@gltf-transform/core": "^4.1.1", "@gltf-transform/extensions": "^4.1.1", "@gltf-transform/functions": "^4.1.1", "esbuild": "^0.24.0", "sharp": "^0.33.5", "three": "0.160.0" }
+}

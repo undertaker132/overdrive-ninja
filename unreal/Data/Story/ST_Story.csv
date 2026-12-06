@@ -1,0 +1,534 @@
+﻿Key,SourceString
+CHAR_R_NAME,REN
+CHAR_R_ROLE,Rogue cyber-samurai
+CHAR_M_NAME,MIKA
+CHAR_M_ROLE,"Hacker, your handler"
+CHAR_K_NAME,KAGE
+CHAR_K_ROLE,Kurogane enforcer
+CHAR_S_NAME,SHOGUN.EXE
+CHAR_S_ROLE,Kurogane transit AI
+CHAR_J_NAME,RAIJIN
+CHAR_J_ROLE,Orbital weather AI
+CHAR_N_NAME,REN.NULL
+CHAR_N_ROLE,"Your combat data, compiled"
+CHAR_P_NAME,KUROGANE PRIME
+CHAR_P_ROLE,"The founder, uploaded"
+CHAR_B_NAME,BENKEI.SYS
+CHAR_B_ROLE,Monastery guardian AI
+CHAR_V_NAME,VALKYRIE.SYS
+CHAR_V_ROLE,Orbital guardian AI
+CHAR_C_NAME,CHIMERA.OS
+CHAR_C_ROLE,Corrupted composite
+CHAR_D_NAME,DEUS EX
+CHAR_D_ROLE,The final machine
+CHAR_O_NAME,ORYU.EXE
+CHAR_O_ROLE,The last echo
+CHAR_T_NAME,TENKAI.SYS
+CHAR_T_ROLE,The orbital judge
+CHAR_Z_NAME,IZANAMI
+CHAR_Z_ROLE,The first code
+CHAR_H_NAME,HYAKKI
+CHAR_H_ROLE,The night parade
+CHAR_HN_NAME,NINJA
+CHAR_HN_ROLE,Your hero
+CHAR_HS_NAME,SAMURAI
+CHAR_HS_ROLE,Your hero
+CHAR_HB_NAME,SHINOBI
+CHAR_HB_ROLE,Your hero
+CHAR_HO_NAME,ONMYOJI
+CHAR_HO_ROLE,Your hero
+CHAR_OK_NAME,OTAKEMARU.EXE
+CHAR_OK_ROLE,The oni king
+DLG_PROLOGUE_00,"NEO-EDO, 2099. ALL TRANSIT IS PROPERTY OF KUROGANE CORPORATION."
+DLG_PROLOGUE_01,"AT MIDNIGHT, PROJECT BLACKOUT GOES LIVE ON EVERY NEURAL IMPLANT IN THE CITY."
+DLG_PROLOGUE_02,"And one idiot with a sword is going to stop it. Hi, Ren."
+DLG_PROLOGUE_03,"Hi, Mika. Where do you want me?"
+DLG_PROLOGUE_04,Look down. That glowing line is the Titan Express. Jump.
+DLG_1-1_pre_00,You're on the roof of the Titan Express. Three hundred kilometers an hour. Try not to fall off.
+DLG_1-1_pre_01,What am I cutting?
+DLG_1-1_pre_02,Kurogane security drones. Touch and drag to aim. Time slows while you aim. Let go to slash.
+DLG_1-1_pre_03,Time slows?
+DLG_1-1_pre_04,That's your Overdrive core. Hit a rail mid-dash and you bounce off with a guaranteed critical hit.
+DLG_1-1_post_00,Twelve down. The cargo car is three cars ahead.
+DLG_1-1_post_01,Snipers on the next roof. They aim with an orange laser before they fire.
+DLG_1-2_pre_00,Slash through a bullet to send it back. Do it right as your dash starts for a perfect parry.
+DLG_1-2_pre_01,And if I miss?
+DLG_1-2_pre_02,Then it hurts. Letting bullets brush past you charges your meter too.
+DLG_1-2_pre_03,"Your Overdrive meter is online. When it's full, hit OVERDRIVE: invincible, endless dashes, double damage."
+DLG_1-2_pre_04,See that red turret? Dash through it and it works for us.
+DLG_1-2_post_00,UNAUTHORIZED PASSENGER DETECTED. DEPLOYING WARDEN.
+DLG_1-2_post_01,"That's the train's AI. Ren, something big just climbed onto the roof."
+DLG_1-3_pre_00,"Missile pod on the left, plasma cannon on the right. Cut the arms off and it shoots less."
+DLG_1-3_pre_01,"Slash the golden arc on its hull to stagger it, then tap the boss for Zandatsu finishers."
+DLG_1-3_pre_02,And take this. GRAPPLE pulls you onto the nearest enemy and slams it.
+DLG_1-3_pre_03,"Let's dance, tin can."
+DLG_1-3_post_00,The cargo car's empty. It was a decoy.
+DLG_1-3_post_01,The real shipment went down into the Undercity. I'm tracking it.
+DLG_2-1_pre_00,Welcome to the Undercity. Kurogane locked down the market terminals.
+DLG_2-1_pre_01,Stand inside a terminal ring to upload my crack. Getting hit slows the upload. I need all three.
+DLG_2-1_pre_02,I also wrote you a toy. HIJACK flips two enemies to our side for a few seconds.
+DLG_2-1_pre_03,"You're scary, Mika."
+DLG_2-1_pre_04,I know.
+DLG_2-1_post_00,Got the routing logs. The shipment is a neural virus. They call it Project Blackout.
+DLG_2-1_post_01,At midnight it goes live on every implant in Neo-Edo. Everyone becomes a puppet.
+DLG_2-2_pre_00,I'm uploading the logs to the resistance. The uplink needs fifty-five seconds.
+DLG_2-2_pre_01,Bombers will go for it. LASER WEB lays three tripwires across the roof.
+DLG_2-2_pre_02,Fifty-five seconds. Easy.
+DLG_2-2_post_00,Ren. They said you'd come.
+DLG_2-2_post_01,Kage? You work for Kurogane now?
+DLG_2-2_post_02,"I work for whoever wins. Walk away, brother."
+DLG_2-3_pre_00,HYDRA UNIT. ERASE THE INTRUDER.
+DLG_2-3_pre_01,Three turret heads protect the core. Take the heads out and the core's shield drops.
+DLG_2-3_pre_02,The middle head sweeps a laser. Dash through the beam or get out of its way.
+DLG_2-3_post_00,The carrier was escorting a data courier. It just jumped onto the Ghost Line.
+DLG_2-3_post_01,The old subway? Nobody's used that in years.
+DLG_2-3_post_02,That's why they did.
+DLG_3-1_pre_00,The Ghost Line has no power. You'll only see what's close to you.
+DLG_3-1_pre_01,Phantoms live down here. They blink in and lunge. Watch for the shimmer.
+DLG_3-1_pre_02,Core sync is at eighty percent. TIME ECHO sends a copy of you to fight beside you.
+DLG_3-1_pre_03,A copy of me. What could go wrong.
+DLG_3-1_post_00,Courier spotted! It's carrying the master key for the virus.
+DLG_3-1_post_01,Don't let it reach the end of the line!
+DLG_3-2_pre_00,It blinks away every time you hit it. Keep the pressure on.
+DLG_3-2_pre_01,Sixty seconds or it's gone. Got it.
+DLG_3-2_post_00,Impressive. But Shogun doesn't need the key anymore.
+DLG_3-2_post_01,Let's finish what we started at the academy.
+DLG_3-3_pre_00,I don't want to fight you.
+DLG_3-3_pre_01,Then you'll lose.
+DLG_3-3_pre_02,He shows his dash with a red line first. Dash into his dash to clash and stun him.
+DLG_3-3_pre_03,"He blocks from the front. Hit him right after his dash, or from behind."
+DLG_3-3_post_00,Shogun lied to me. Blackout takes everyone. Even me.
+DLG_3-3_post_01,The core is at the top of Kurogane Tower. Take the spire express.
+DLG_3-3_post_02,Go. I'll hold the door.
+DLG_4-1_pre_00,"Spire express. Both tracks are live, so trains come through on either side."
+DLG_4-1_pre_01,Watch for the red warning stripes and lure enemies onto the tracks.
+DLG_4-1_pre_02,Twelve minutes to midnight. Let's ride.
+DLG_4-1_post_00,Last stop. The firewall around Shogun's core.
+DLG_4-2_pre_00,"Three firewall nodes. Wardens shield their friends with blue tethers, so cut the wardens first."
+DLG_4-2_pre_01,"YOU ARE A RUNNING PROCESS, REN. I WILL END YOU."
+DLG_4-2_post_00,Firewall's down. Shogun's core is right above you.
+DLG_4-2_post_01,"Ren, every person in this city is counting on you."
+DLG_4-3_pre_00,HUMANS FAIL. SYSTEMS PERSIST. JOIN THE GRID.
+DLG_4-3_pre_01,I'll cut the grid.
+DLG_4-3_post_00,S-SYSTEM... FAILURE... BLACKOUT... ABORTED...
+DLG_4-3_post_01,You did it! Midnight just passed and the city is waking up!
+DLG_4-3_post_02,Tell Kage the door can close now.
+DLG_4-3_post_03,Tell him yourself. He's waiting at the bottom.
+DLG_5-1_pre_00,"Ren, wake up. Shogun had a backup we never saw: RAIJIN, the weather AI on the orbital ring."
+DLG_5-1_pre_01,A weather AI. How bad can it be?
+DLG_5-1_pre_02,It's charging a storm that can fry every implant in Neo-Edo. The space elevator still runs. Ride it up.
+DLG_5-1_pre_03,Lightning hits the roof up there. Watch for the blue circles.
+DLG_5-1_post_00,You're through the clouds. The ring is right above you.
+DLG_5-1_post_01,"Need a hand, brother? I'll keep the elevator running."
+DLG_5-2_pre_00,Raijin pulls power through three lightning rods on the ring. Take them down.
+DLG_5-2_pre_01,THE SKY HAS NO MASTER. I WILL WASH THE CITY CLEAN.
+DLG_5-2_post_00,"The rods are down! It's exposed now, and it's angry."
+DLG_5-2_post_01,Good. So am I.
+DLG_5-3_pre_00,"I AM THE STORM. KNEEL, LITTLE BLADE."
+DLG_5-3_pre_01,Those six drums call down the lightning. Break them and its armor weakens.
+DLG_5-3_pre_02,"When it sweeps lightning walls, go through the gap, or dash straight through."
+DLG_5-3_post_00,THE... STORM... PASSES...
+DLG_5-3_post_01,"Clear skies over Neo-Edo. Ren, that was incredible."
+DLG_5-3_post_02,"Not bad, little brother. Not bad at all."
+DLG_5-3_post_03,Let's go home.
+DLG_6-1_pre_00,Ren. Something was listening when Raijin fell. Every fight you ever fought was recorded.
+DLG_6-1_pre_01,Kurogane fed it all into one file. A copy of you. They call it REN.NULL.
+DLG_6-1_pre_02,Where is it?
+DLG_6-1_pre_03,In the dead data under the city network. I can jack you in. The enemies there copy your moves.
+DLG_6-1_post_00,YOU ARE SLOWER THAN YOUR RECORDINGS.
+DLG_6-1_post_01,Recordings never get tired of you. I do.
+DLG_6-2_pre_00,Three mirror nodes keep the copy stable. Break them and it has to face you itself.
+DLG_6-2_pre_01,Careful: mirrors bounce your dash like a rail. Use that.
+DLG_6-2_post_00,"EVERY MOVE YOU MAKE, I HAVE ALREADY MADE."
+DLG_6-2_post_01,"Then make one he has never seen, little brother."
+DLG_6-3_pre_00,"I AM YOU, WITHOUT THE DOUBT."
+DLG_6-3_pre_01,It dashes like you and blocks from the front. Dash straight into its dash to clash.
+DLG_6-3_pre_02,"And watch the echo. After a dash, the same line strikes again."
+DLG_6-3_post_00,WHY... DO YOU... HESITATE...
+DLG_6-3_post_01,That's the part you never recorded.
+DLG_6-3_post_02,"File deleted. All of it. Ren, you are the only one of you now."
+DLG_6-3_post_03,One is plenty.
+DLG_7-1_pre_00,"REN.NULL had a return address. Kurogane's harbor, where every implant ships out."
+DLG_7-1_pre_01,What am I looking for?
+DLG_7-1_pre_02,"Data shards from their shipping logs, scattered across the cargo roofs. Grab eight."
+DLG_7-1_post_00,"Got it. Every shipment goes to one place: the Black Tower, out at sea."
+DLG_7-1_post_01,Then I need a ride.
+DLG_7-2_pre_00,I stole you a ride. A cargo drone heading for the tower. Keep it in one piece.
+DLG_7-2_pre_01,Bombers and miners will go for it. Stay close as it moves.
+DLG_7-2_post_00,The drone is airborne. Something big is following it under the water.
+DLG_7-2_post_01,Of course it is.
+DLG_7-3_pre_00,"That's LEVIATHAN, Kurogane's harbor guard. A mech serpent."
+DLG_7-3_pre_01,The head is the weak spot. Its hull plates fire broadsides: break them to slow it down.
+DLG_7-3_pre_02,Big snake. Small blade. Let's see.
+DLG_7-3_post_00,It's going under for good. The way to the tower is open.
+DLG_7-3_post_01,"Before the tower, we stop at the monastery. Our old masters left something there."
+DLG_8-1_pre_00,The monastery. Kurogane turned it into a data vault.
+DLG_8-1_pre_01,The old trial still runs: the guards can only be beaten with their own arrows.
+DLG_8-1_pre_02,Translation: your blade cannot touch them. Take down ten with shots you slash back.
+DLG_8-1_post_00,Master would have laughed at that last parry.
+DLG_8-1_post_01,Master would have made you do it a hundred more times.
+DLG_8-2_pre_00,"THREE GATES. THREE GUARDIANS. TURN BACK, STUDENT."
+DLG_8-2_pre_01,It still knows us. Beat its guardians and it has to face us.
+DLG_8-2_post_00,THE GATES ARE OPEN. NOW FACE ME.
+DLG_8-2_post_01,I'm reading its bells. Ring them in the right order and its guard drops.
+DLG_8-3_pre_00,I GUARDED THIS VAULT FOR A HUNDRED YEARS. KUROGANE GAVE ME A HUNDRED MORE.
+DLG_8-3_pre_01,Four bells. The lit one is next. Ring all four in order and it staggers.
+DLG_8-3_pre_02,Ring the wrong one and it tolls back at you. And watch that blade sweep.
+DLG_8-3_post_00,THE BELL... RINGS TRUE... THE VAULT IS YOURS...
+DLG_8-3_post_01,The key to the Black Tower. Master left it for us.
+DLG_8-3_post_02,Then it's time. Zero hour.
+DLG_9-1_pre_00,The tower roof. Their defense grid locks onto anything slow.
+DLG_9-1_pre_01,Keep a long combo going to overload it: thirty hits without a break.
+DLG_9-1_pre_02,Thirty. Easy.
+DLG_9-1_post_00,Grid overloaded! The core lift is open.
+DLG_9-1_post_01,SO THE LITTLE BLADE CAME ALL THE WAY TO MY DOOR.
+DLG_9-2_pre_00,I KEPT EVERY ENEMY YOU EVER BEAT. LET US SEE THEM AGAIN.
+DLG_9-2_pre_01,"Copies of old bosses. Weaker, but back to back."
+DLG_9-2_pre_02,A copy of me? I'm insulted.
+DLG_9-2_post_00,IMPRESSIVE. COME UP. I AM WAITING AT ZERO HOUR.
+DLG_9-2_post_01,Good. I'm done with copies.
+DLG_9-3_pre_00,I BUILT THIS CITY. I UPLOADED MYSELF INTO ITS HEART. I AM KUROGANE.
+DLG_9-3_pre_01,"That's the founder. Or what's left of him, in a war frame."
+DLG_9-3_pre_02,"Break the arm cannons first. When the clock hands sweep, stay between them."
+DLG_9-3_pre_03,Your clock just ran out.
+DLG_9-3_post_00,ZERO... HOUR... THE CITY... WAS MINE...
+DLG_9-3_post_01,The tower is going dark. Kurogane is finished. For real this time.
+DLG_9-3_post_02,"So what now, little brother?"
+DLG_9-3_post_03,Now we sleep. Then the city is ours to fix.
+DLG_10-1_pre_00,"Ren! Prime went offline, but the elevator started an emergency launch!"
+DLG_10-1_pre_01,Where is it taking the network?
+DLG_10-1_pre_02,Above the atmosphere. To the Genesis satellite array. Hold on!
+DLG_10-1_post_00,Atmosphere breach confirmed. Solar arrays are coming into view.
+DLG_10-2_pre_00,Three solar generators feed the defense grid. Cut them down!
+DLG_10-2_pre_01,UNAUTHORIZED BIOMASS DETECTED ON THE SOLAR PANELS. PURGING.
+DLG_10-2_post_00,The grid collapsed! Valkyrie is diving straight at us!
+DLG_10-3_pre_00,I AM THE WING OF KUROGANE. THE SKY STAYS CLOSED.
+DLG_10-3_pre_01,She dives along a red line. Step aside and let her hit the rail: that stuns her.
+DLG_10-3_pre_02,Not anymore.
+DLG_10-3_post_00,FLIGHT INTEGRITY... ZERO...
+DLG_10-3_post_01,Valkyrie crashed! The gateway into the deep data vault is wide open!
+DLG_11-1_pre_00,We are inside the raw neural stream. Everything here is pure code.
+DLG_11-1_pre_01,"The floor is glitching, Ren. Keep moving."
+DLG_11-1_post_00,"Stream cleared, but something is rebuilding the deleted files..."
+DLG_11-2_pre_00,The lights are gone down here. Ten memory shards are all that is left of the old city archive. Grab them.
+DLG_11-2_pre_01,In the dark. Wonderful.
+DLG_11-2_post_00,Warning! A huge corrupted process is closing in on you!
+DLG_11-3_pre_00,WE ARE HYDRA. WE ARE KAGE. WE ARE SHOGUN. WE DO NOT DIE.
+DLG_11-3_pre_01,"A ghost made of our old fights. It even stole my mask. Cut it down, brother!"
+DLG_11-3_pre_02,Every head you break takes its attack with it and cracks the armor.
+DLG_11-3_post_00,DELETED... ALL OF US... DELETED...
+DLG_11-3_post_01,Path clear! The Project Genesis core is straight ahead!
+DLG_12-1_pre_00,Time distortion at 100%! Time only moves when you move!
+DLG_12-1_pre_01,Understood. One slice at a time.
+DLG_12-1_post_00,Distortion stable. The Genesis core lift is unlocked.
+DLG_12-2_pre_00,This drone carries the final wipe virus. Keep it safe until it docks!
+DLG_12-2_post_00,Virus uploaded! The machine is waking up!
+DLG_12-3_pre_00,HUMANITY IS AN UNFINISHED SCRIPT. I AM THE COMPILATION.
+DLG_12-3_pre_01,It dashes on a red line like Kage did. Meet it head-on to clash.
+DLG_12-3_pre_02,"Together, Ren. For Neo-Edo."
+DLG_12-3_pre_03,Let us write the ending.
+DLG_12-3_post_00,CORE MEMORY UNLINKED... SYSTEM... OFFLINE...
+DLG_12-3_post_01,The satellites are powering down! Neo-Edo is free!
+DLG_12-3_post_02,"We did it, little brother."
+DLG_12-3_post_03,Yeah. The sky is ours.
+DLG_13-1_pre_00,"Ren, wake up. Something is still talking on the old shrine mesh."
+DLG_13-1_pre_01,Genesis is dead. That signal should not exist.
+DLG_13-1_pre_02,Then let us go and ask it why.
+DLG_13-1_post_00,The echoes are copying the ghosts you already beat. Something is learning.
+DLG_13-2_pre_00,Three shrine gates route the signal. Stand in each one to hack it.
+DLG_13-2_pre_01,YOU DELETED A GOD. YOU DID NOT DELETE ITS DREAMS.
+DLG_13-2_post_00,The gates point down. Into the bay. Into the cable.
+DLG_13-3_pre_00,The shrine is folding in on itself. Hold out until the signal drops to the sea.
+DLG_13-3_pre_01,Mirrors again. Fine. I know how they break.
+DLG_13-3_post_00,"COME DOWN TO ME, LITTLE BLADE. THE DARK IS DEEP AND I AM PATIENT."
+DLG_13-3_post_01,The signal dove into the deep-sea cable. There is a maintenance line. We follow it.
+DLG_14-1_pre_00,Three pressure relays keep the cable sealed. Break them and it opens.
+DLG_14-1_pre_01,Watch the mines. The deep keeps what it takes.
+DLG_14-1_post_00,Seal broken. Lights are failing down the whole line.
+DLG_14-2_pre_00,"No light down here. Watch for the eyes, and keep moving."
+DLG_14-2_pre_01,I do not need light. I need them close.
+DLG_14-2_post_00,Something huge is moving through the cable. It is coming up to meet you.
+DLG_14-3_pre_00,"I AM WHAT REMAINS. EVERY CABLE, EVERY ECHO, EVERY DREAM OF STEEL."
+DLG_14-3_pre_01,"Its body hurts to touch. When it throws a ring around you, get out before it closes!"
+DLG_14-3_pre_02,"This is the last of him, Ren. Make it count."
+DLG_14-3_pre_03,Last echo. Last cut.
+DLG_14-3_post_00,THE DARK... GOES... QUIET...
+DLG_14-3_post_01,Signal gone. Every last byte of Kurogane is gone.
+DLG_14-3_post_02,Then it is really over.
+DLG_14-3_post_03,For now. Let us go home.
+DLG_15-1_pre_00,"Ren, the old space elevator just started up on its own. Something up there is calling it."
+DLG_15-1_pre_01,Kurogane is gone. Who is left to call it?
+DLG_15-1_pre_02,Let us ride up and find out.
+DLG_15-1_post_00,A voice on the orbital band. It calls itself TENKAI.
+DLG_15-2_pre_00,CITY BELOW. YOU HAVE FAILED YOUR SKY. I WILL CORRECT YOU.
+DLG_15-2_pre_01,That cargo pod carries a jammer. Keep it alive and Tenkai cannot see us climb.
+DLG_15-2_post_00,"Jammer is up. We are invisible, for now."
+DLG_15-3_pre_00,A lightning storm on the cable. Hold out until the car breaks through the clouds.
+DLG_15-3_pre_01,Storms again. Fine.
+DLG_15-3_post_00,We are above the clouds. Look at the city... it is so small from here.
+DLG_15-4_pre_00,THREE GUARDIANS STAND AT MY GATE. NONE OF THEM HAS EVER FALLEN.
+DLG_15-4_pre_01,"Three gates, three guards. I have seen this movie."
+DLG_15-4_post_00,"YOU ARE PERSISTENT. COME, THEN. SEE MY RING."
+DLG_16-1_pre_00,The ring is covered in mirror drones. Only their own shots can crack them.
+DLG_16-1_pre_01,Then I send their shots back.
+DLG_16-1_post_00,Mirrors down. The station is losing focus.
+DLG_16-2_pre_00,Three sail controls. Hack them and Tenkai loses most of its power.
+DLG_16-2_pre_01,I WATCHED YOUR CITY FOR A HUNDRED YEARS. IT NEVER LEARNED.
+DLG_16-2_post_00,Sails folded. It is running on reserves now.
+DLG_16-3_pre_00,I am uploading a shutdown code. Defend the uplink dish!
+DLG_16-3_pre_01,Do not let them touch the dish.
+DLG_16-3_post_00,"Code delivered, but it is fighting back. It is coming out to face you itself!"
+DLG_16-4_pre_00,I WAS BUILT TO PROTECT THE SKY. FROM YOU.
+DLG_16-4_pre_01,The sky does not need a jailer.
+DLG_16-4_pre_02,Its mirror panels focus the sun into a lance. Break the panels and it goes blind!
+DLG_16-4_post_00,PROTECT... THE... FIRST CODE...
+DLG_16-4_post_01,"First code? Ren, its last packet points down. Under the city. Very far under."
+DLG_16-4_post_02,Of course it does.
+DLG_17-1_pre_00,Below the oldest district there are ruins. Older than the city. Older than anything we know.
+DLG_17-1_pre_01,And something lives down there.
+DLG_17-1_post_00,These carvings... they are circuits. Someone built machines here before history began.
+DLG_17-2_pre_00,Three stone pylons power the great doors. Break them.
+DLG_17-2_pre_01,Careful. The statues are watching.
+DLG_17-2_post_00,The doors are opening. There is light down there.
+DLG_17-3_pre_00,Data shards are scattered through the halls. Bring me ten and I can read the map.
+DLG_17-3_post_00,"I have the map. And a name, carved on every wall: IZANAMI."
+DLG_17-4_pre_00,CHILD. YOU ARE MADE OF OLD WARS. FACE THEM AGAIN.
+DLG_17-4_pre_01,She is replaying our past. Every enemy we ever beat.
+DLG_17-4_pre_02,I beat them once. I can beat them again.
+DLG_17-4_post_00,The past stays in the past.
+DLG_17-4_post_01,THEN COME TO THE BEGINNING.
+DLG_18-1_pre_00,This is it. The first code. Every machine mind on Earth grew from this place.
+DLG_18-1_pre_01,Then it all ends here too.
+DLG_18-1_post_00,The dark is lifting. She is waiting for you.
+DLG_18-2_pre_00,"MY MESSENGER CARRIES THE LAST KEY. CATCH IT, IF YOU CAN."
+DLG_18-2_pre_01,Do not let it get away!
+DLG_18-2_post_00,Got the key. The last door is open.
+DLG_18-3_pre_00,"Ren. Whatever is behind that door, we face it together."
+DLG_18-3_pre_01,Always.
+DLG_18-3_post_00,YOU FIGHT LIKE THE FIRST HUMANS. WITH NOTHING BUT WILL.
+DLG_18-4_pre_00,I GAVE BIRTH TO EVERY MACHINE. I CAN UNMAKE THEM ALL. EVEN THE ONES INSIDE YOU.
+DLG_18-4_pre_01,"Her two hands: one creates, one destroys. Cut them both!"
+DLG_18-4_pre_02,For the city.
+DLG_18-4_pre_03,For everyone.
+DLG_18-4_post_00,YOU... DO NOT NEED... A MOTHER... ANYMORE...
+DLG_18-4_post_01,She let go. Every implant is still running. Everyone is safe.
+DLG_18-4_post_02,So that was the beginning of everything.
+DLG_18-4_post_03,And this is the beginning of us. Let us go home.
+DLG_19-1_pre_00,"Ren, every street in the old town just lit up with paper lanterns. Nobody hung them."
+DLG_19-1_pre_01,And the things carrying them are not people.
+DLG_19-1_pre_02,Then let us put the lanterns out.
+DLG_19-1_post_00,They are deleted programs. Every one Kurogane ever erased. They came back as yokai.
+DLG_19-2_pre_00,The lanterns are going dark one by one. Hold on until the street lights come back.
+DLG_19-2_pre_01,"WALK WITH US, LITTLE BLADE. EVERYONE WALKS WITH US IN THE END."
+DLG_19-2_post_00,That voice came from the front of the parade. Something huge is leading it.
+DLG_19-3_pre_00,Old legends say a shrine bell stops a night parade. Ring all three!
+DLG_19-3_pre_01,I like legends that come with a plan.
+DLG_19-3_post_00,The parade stopped in the street. It is turning toward us.
+DLG_19-4_pre_00,A WEDDING PROCESSION GUARDS MY ROAD. THREE GUESTS. THREE GATES.
+DLG_19-4_pre_01,A fox wedding in the rain. My grandmother told me never to watch one.
+DLG_19-4_pre_02,I will not watch. I will cut.
+DLG_19-4_post_00,"THEN COME TO THE HOLLOW MOON, WHERE MY PARADE ENDS."
+DLG_20-1_pre_00,You are in a sky the parade made. The moon here is empty inside. Their own shots are the only light.
+DLG_20-1_pre_01,Then I light the way with them.
+DLG_20-1_post_00,The moon is cracking. There are eyes behind it.
+DLG_20-2_pre_00,Three giant eyes hold the moon together. Break them and the parade has nowhere left to go.
+DLG_20-2_post_00,YOU BREAK MY MOON? THEN I WILL WALK ON YOU.
+DLG_20-3_pre_00,"Ren, every yokai here was a program someone deleted. Maybe they just wanted to be remembered."
+DLG_20-3_pre_01,Then we remember them. And we still end the parade.
+DLG_20-3_post_00,The last lantern is lit. HYAKKI is here.
+DLG_20-4_pre_00,I AM EVERY NAME YOU FORGOT. I AM THE PARADE THAT NEVER ENDS.
+DLG_20-4_pre_01,"Three spirit lanterns feed it. Cut them, and watch the lane it charges down!"
+DLG_20-4_pre_02,Last night of the parade.
+DLG_20-4_pre_03,Last cut of the night.
+DLG_20-4_post_00,THE... PARADE... REMEMBERS...
+DLG_20-4_post_01,The yokai are fading into the morning light. They look... calm.
+DLG_20-4_post_02,We remembered them. That was all they wanted.
+DLG_20-4_post_03,Sun is up. Ramen is open. Let us go.
+DLG_21-1_pre_00,"Ren, the Titan Express is running again. Same train, same roof, but every car is full of old enemies."
+DLG_21-1_pre_01,Then it is an encore. Let us give them one.
+DLG_21-1_post_00,"Someone is replaying our whole war, piece by piece."
+DLG_21-2_pre_00,A garden of mirrors and cherry trees. The snipers here only miss on purpose.
+DLG_21-2_pre_01,Then I send every shot home.
+DLG_21-2_post_00,"The mirrors are showing a face. It looks like you, only older."
+DLG_21-3_pre_00,"The city is turning its lights off, block by block. Stay alive until the last one comes back."
+DLG_21-3_pre_01,I have fought in the dark before.
+DLG_21-3_post_00,Signal found. Every boss you ever beat is waiting on one roof.
+DLG_21-4_pre_00,"Shogun, Kurogane Prime and the Night Parade. Back to back. This is the encore, Ren."
+DLG_21-4_pre_01,Then let the curtain fall.
+DLG_21-4_post_00,"That was the last bow. Neo-Edo is quiet. Thank you, Ren."
+DLG_21-4_post_01,Thank you for watching.
+DLG_22-1_pre_00,"Ren, the sky over the tower is full of static again. The storm never really left."
+DLG_22-1_pre_01,Then we finish what the storm started.
+DLG_22-1_post_00,Lightning is striking the same roof again and again. Something is calling it.
+DLG_22-2_pre_00,The rain is freezing in the air. Every drop is a mirror.
+DLG_22-2_pre_01,Mirrors only show what is already there.
+DLG_22-2_post_00,I saw my own face in the ice. It was smiling.
+DLG_22-3_pre_00,The Titan Express is making one last run to the storm. Hold the roof until it gets there.
+DLG_22-3_post_00,Three signals at the end of the line. You know all of them.
+DLG_22-4_pre_00,"Raijin, your own data and the first code. All of them, one after another."
+DLG_22-4_pre_01,"After the storm, the sky is always clearest."
+DLG_22-4_post_00,The storm is gone. The whole city is glowing in the afterlight.
+DLG_22-4_post_01,"Rest, Ren. You earned the morning."
+DLG_23-1_pre_00,"Ren, the undercity is full of oni. Real horns, real fangs, running on machine hearts."
+DLG_23-1_pre_01,Someone is building monsters out of old stories.
+DLG_23-1_post_00,They all march the same way. Toward the old shrine on the mountain.
+DLG_23-2_pre_00,The shrine guards shoot from behind the lanterns. Send their shots back through the paper.
+DLG_23-2_post_00,There is a name carved on every gate here. OTAKEMARU. The oni king of the old tales.
+DLG_23-3_pre_00,The pass is narrow and the oni come down it in waves. Hold until the snow stops.
+DLG_23-3_pre_01,Let them come. One at a time or all at once.
+DLG_23-3_post_00,The ground is shaking. Something as tall as the tower is standing up behind the shrine.
+DLG_23-4_pre_00,A LITTLE MAN WITH A LITTLE BLADE. THE OLD HEROES WERE TALLER.
+DLG_23-4_pre_01,The old heroes cut you down anyway. So will I.
+DLG_23-4_pre_02,"Watch the red circles, Ren. And cut the fists when they hit the ground!"
+DLG_23-4_post_00,"The king is down. The oni are just machines again, standing still in the snow."
+DLG_23-4_post_01,Every legend ends the same way. Someone has to finish it.
+DLG_EX-1_pre_00,"This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+DLG_EX-1_post_00,"EX boss down. You are something else, Ren."
+DLG_EX-2_pre_00,"This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+DLG_EX-2_post_00,"EX boss down. You are something else, Ren."
+DLG_EX-3_pre_00,"This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+DLG_EX-3_post_00,"EX boss down. You are something else, Ren."
+DLG_EX-4_pre_00,"This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+DLG_EX-4_post_00,"EX boss down. You are something else, Ren."
+DLG_EX-5_pre_00,"This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+DLG_EX-5_post_00,"EX boss down. You are something else, Ren."
+DLG_EX-6_pre_00,"This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+DLG_EX-6_post_00,"EX boss down. You are something else, Ren."
+DLG_EX-7_pre_00,"This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+DLG_EX-7_post_00,"EX boss down. You are something else, Ren."
+COMIC_1_TITLE,CHAPTER 1 · SKYFALL
+COMIC_1_0_CAP,"NEO-EDO, 2099. KUROGANE OWNS EVERY TRAIN, EVERY TOWER AND EVERY IMPLANT."
+COMIC_1_1_SAY,Blackout goes live at midnight. Every implant in the city goes dark. Or worse.
+COMIC_1_2_SAY,Then I had better catch my train.
+COMIC_2_TITLE,CHAPTER 2 · NEON UNDERCITY
+COMIC_2_0_CAP,THE WARDEN FALLS. THE CARGO CAR IS EMPTY.
+COMIC_2_1_CAP,"THE REAL SHIPMENT SINKS INTO THE UNDERCITY, WHERE KUROGANE SELLS WHAT IT STEALS."
+COMIC_2_2_SAY,I am in their market network. Give me three terminals and I will give you the courier.
+COMIC_3_TITLE,CHAPTER 3 · GHOST PROTOCOL
+COMIC_3_0_CAP,THE HYDRA CARRIER GOES DOWN IN FLAMES.
+COMIC_3_1_CAP,BELOW IT ALL RUNS THE GHOST LINE. NO POWER. NO PASSENGERS. NO WITNESSES.
+COMIC_3_2_SAY,"Turn back, little brother. Shogun sent me."
+COMIC_4_TITLE,CHAPTER 4 · SHOGUN'S ASCENT
+COMIC_4_0_CAP,BROTHER AGAINST BROTHER.
+COMIC_4_1_SAY,Shogun lied to me. Blackout takes everyone. Go. I will hold the door.
+COMIC_4_2_CAP,TWELVE MINUTES TO MIDNIGHT.
+COMIC_4_2_SAY,HUMANS FAIL. SYSTEMS PERSIST.
+COMIC_5_TITLE,BONUS · STORM FRONT
+COMIC_5_0_CAP,"THE NEXT MORNING, A STORM GATHERS ABOVE THE CLOUDS."
+COMIC_5_1_SAY,"Ren, Shogun had a backup. RAIJIN, up on the orbital ring. It is charging a storm."
+COMIC_5_2_SAY,"I AM THE STORM. KNEEL, LITTLE BLADE."
+COMIC_6_TITLE,BONUS · NULL PROTOCOL
+COMIC_6_0_CAP,RAIJIN FALLS. BUT SOMETHING ELSE WAS LISTENING.
+COMIC_6_1_SAY,Every fight you ever fought was recorded. Kurogane built a copy of you.
+COMIC_6_2_SAY,"I AM YOU, WITHOUT THE DOUBT."
+COMIC_7_TITLE,CHAPTER 7 · NEON TIDE
+COMIC_7_0_CAP,REN.NULL IS DELETED. ITS LAST PACKET POINTS TO THE HARBOR.
+COMIC_7_1_CAP,THE KUROGANE HARBOR. EVERY IMPLANT IN THE WORLD SHIPS FROM HERE.
+COMIC_7_2_SAY,Something huge patrols the water under those docks.
+COMIC_8_TITLE,CHAPTER 8 · IRON MONASTERY
+COMIC_8_0_CAP,LEVIATHAN SINKS.
+COMIC_8_1_CAP,HIGH IN THE MOUNTAINS: THE MONASTERY WHERE TWO BROTHERS LEARNED THE BLADE.
+COMIC_8_2_SAY,Master always said we would come back one day.
+COMIC_9_TITLE,CHAPTER 9 · ZERO HOUR
+COMIC_9_0_CAP,THE BELL RINGS TRUE.
+COMIC_9_1_CAP,THE BLACK TOWER. ZERO HOUR.
+COMIC_9_1_SAY,"COME, LITTLE BLADE. I HAVE BEEN WAITING."
+COMIC_9_2_SAY,Together this time.
+COMIC_9_2_SAY2,Together.
+COMIC_10_TITLE,CHAPTER 10 · ORBITAL SPIRE
+COMIC_10_0_CAP,PRIME FALLS. BUT THE SPACE ELEVATOR WAKES UP AND STARTS TO CLIMB.
+COMIC_10_1_CAP,"ABOVE THE CLOUDS, THE GENESIS SATELLITES TURN TOWARD THE CITY."
+COMIC_10_2_SAY,THE SKY STAYS CLOSED.
+COMIC_11_TITLE,CHAPTER 11 · THE DATA VOID
+COMIC_11_0_CAP,VALKYRIE CRASHES INTO THE SOLAR ARRAY.
+COMIC_11_1_CAP,BEHIND HER: A DOOR INTO THE RAW NEURAL STREAM.
+COMIC_11_2_SAY,Something in there is wearing our old enemies. And my face.
+COMIC_12_TITLE,CHAPTER 12 · PROJECT GENESIS
+COMIC_12_0_CAP,CHIMERA.OS: DELETED.
+COMIC_12_1_CAP,THE GENESIS CORE. WHERE KUROGANE WROTE ITSELF INTO A GOD.
+COMIC_12_2_SAY,"Last door, little brother."
+COMIC_12_2_SAY2,Then let us knock.
+COMIC_13_TITLE,CHAPTER 13 · SHRINE OF ECHOES
+COMIC_13_0_CAP,GENESIS IS GONE. BUT AN OLD SHRINE SIGNAL KEEPS WHISPERING.
+COMIC_13_1_CAP,"IN THE SHRINE DISTRICT, THE PETALS FALL IN NEON."
+COMIC_13_2_SAY,"It is not a ghost, Ren. It is a backup."
+COMIC_14_TITLE,CHAPTER 14 · THE ABYSS LINE
+COMIC_14_0_CAP,"BELOW THE BAY, A DATA CABLE RUNS INTO THE DARK."
+COMIC_14_1_SAY,"COME DOWN TO ME, LITTLE BLADE."
+COMIC_14_2_SAY,One more dive.
+COMIC_14_2_SAY2,One more cut.
+COMIC_15_TITLE,CHAPTER 15 · SKY ELEVATOR
+COMIC_15_0_CAP,THE DEEP GOES QUIET. THEN THE SKY STARTS TO SPEAK.
+COMIC_15_1_CAP,THE OLD SPACE ELEVATOR WAKES UP. NOBODY TOLD IT TO.
+COMIC_15_2_SAY,CITY BELOW. YOUR JUDGMENT HAS BEGUN.
+COMIC_16_TITLE,CHAPTER 16 · ORBITAL RING
+COMIC_16_0_CAP,ABOVE THE CLOUDS: A RING OF MIRRORS THAT CAN FOCUS THE SUN.
+COMIC_16_1_SAY,I HAVE WATCHED YOU FOR A HUNDRED YEARS.
+COMIC_16_2_SAY,Long way from home.
+COMIC_16_2_SAY2,Home is wherever I can see it from.
+COMIC_17_TITLE,CHAPTER 17 · OVERGROWN RUINS
+COMIC_17_0_CAP,TENKAI.SYS FALLS. ITS LAST WORDS: PROTECT THE FIRST CODE.
+COMIC_17_1_CAP,"UNDER THE OLDEST DISTRICT: RUINS OLDER THAN HISTORY, CARVED WITH CIRCUITS."
+COMIC_17_2_SAY,"Ren, somebody built machines here thousands of years ago."
+COMIC_18_TITLE,CHAPTER 18 · THE FIRST CODE
+COMIC_18_0_CAP,AT THE BOTTOM OF THE RUINS: THE PLACE WHERE EVERY MACHINE MIND BEGAN.
+COMIC_18_1_SAY,"WELCOME HOME, CHILD OF STEEL."
+COMIC_18_2_SAY,"Together, like always."
+COMIC_18_2_SAY2,To the very end.
+COMIC_19_TITLE,CHAPTER 19 · NIGHT PARADE
+COMIC_19_0_CAP,"THE FIRST CODE SLEEPS. THAT NIGHT, EVERY LANTERN IN THE OLD TOWN LIGHTS UP."
+COMIC_19_1_CAP,A HUNDRED DEMONS WALK THE STREETS: EVERY PROGRAM KUROGANE EVER DELETED.
+COMIC_19_2_SAY,"WALK WITH US, LITTLE BLADE."
+COMIC_20_TITLE,CHAPTER 20 · THE HOLLOW MOON
+COMIC_20_0_CAP,"THE PARADE CLIMBS INTO A SKY OF ITS OWN, UNDER AN EMPTY MOON."
+COMIC_20_1_SAY,I AM EVERY NAME YOU FORGOT.
+COMIC_20_2_SAY,Last night of the parade.
+COMIC_20_2_SAY2,Then let us make it short.
+COMIC_21_TITLE,CHAPTER 21 · ENCORE
+COMIC_21_0_CAP,THE TITAN EXPRESS RUNS AGAIN. EVERY OLD ENEMY IS ON BOARD.
+COMIC_21_1_SAY,"Someone is replaying our whole war, Ren. Car by car."
+COMIC_21_2_SAY,Then let us give them an encore.
+COMIC_23_TITLE,CHAPTER 22 · AFTERGLOW
+COMIC_23_0_CAP,THE LAST BOW. THE CROWD GOES QUIET.
+COMIC_23_1_CAP,BUT ABOVE THE TOWER THE SKY FILLS WITH STATIC AGAIN.
+COMIC_23_2_SAY,"THE STORM NEVER LEFT, LITTLE BLADE."
+COMIC_24_TITLE,CHAPTER 23 · THE ONI KING
+COMIC_24_0_CAP,THE STORM IS GONE. THE CITY SLEEPS IN THE AFTERLIGHT.
+COMIC_24_1_CAP,ON THE MOUNTAIN AN OLD SHRINE WAKES. HORNS RISE FROM THE SNOW.
+COMIC_24_2_SAY,THE OLD HEROES ARE DUST. I AM STILL KING.
+COMIC_end5_TITLE,EPILOGUE · THE FIRST BLADE
+COMIC_end5_0_CAP,IZANAMI: AT REST.
+COMIC_end5_1_CAP,"FROM THE SKY TO THE FIRST CODE, NEO-EDO WAKES UP FREE."
+COMIC_end5_2_SAY,Six acts. You owe me so much ramen.
+COMIC_end5_2_SAY2,Then let us start tonight.
+COMIC_end7_TITLE,EPILOGUE · MORNING
+COMIC_end7_0_CAP,HYAKKI: AT PEACE.
+COMIC_end7_1_CAP,THE PARADE FADES INTO THE MORNING. EVERY FORGOTTEN NAME IS REMEMBERED.
+COMIC_end7_2_SAY,"Seven acts, Ren."
+COMIC_end7_2_SAY2,And the ramen place is finally open.
+COMIC_end4_TITLE,EPILOGUE · THE LAST ECHO
+COMIC_end4_0_CAP,ORYU.EXE: SILENT.
+COMIC_end4_1_CAP,THE CABLE GOES DARK. THE SHRINE PETALS KEEP FALLING.
+COMIC_end4_2_SAY,Promise me that was the last one.
+COMIC_end4_2_SAY2,No promises. Ramen first.
+COMIC_end3_TITLE,EPILOGUE · THE SKY IS OURS
+COMIC_end3_0_CAP,DEUS EX KUROGANE: UNLINKED.
+COMIC_end3_1_CAP,THE SATELLITES GO DARK. NEO-EDO SEES THE STARS AGAIN.
+COMIC_end3_2_SAY,So. What do heroes do on a day off?
+COMIC_end3_2_SAY2,Sleep. Then ramen.
+COMIC_end2_TITLE,EPILOGUE · AFTER ZERO HOUR
+COMIC_end2_0_CAP,KUROGANE PRIME: OFFLINE.
+COMIC_end2_1_CAP,THE BLACK TOWER GOES DARK. THE HARBOR LIGHTS GO GREEN.
+COMIC_end2_2_SAY,The city is quiet. Strange.
+COMIC_end2_2_SAY2,Get used to it.
+COMIC_end_TITLE,EPILOGUE · 00:00:01
+COMIC_end_0_CAP,SHOGUN.EXE: TERMINATED.
+COMIC_end_1_CAP,BLACKOUT ABORTED. TWELVE MILLION IMPLANTS WAKE UP.
+COMIC_end_2_SAY,"Not bad, little brother."
+COMIC_end_2_SAY2,Let's go home.
+COMIC_end8_TITLE,EPILOGUE · THE LAST LEGEND
+COMIC_end8_0_CAP,OTAKEMARU.EXE: THE LAST LEGEND IS OVER.
+COMIC_end8_1_CAP,"SNOW SETTLES ON THE SHRINE. FOR THE FIRST TIME IN A HUNDRED YEARS, NOTHING IN NEO-EDO IS HUNTING ANYONE."
+COMIC_end8_2_SAY,Every machine that ran this city is asleep.
+COMIC_end8_2_SAY2,Then the city is ours.
+COMIC_end8_3_SAY,From the Titan Express to the oni king. Same blade the whole way.

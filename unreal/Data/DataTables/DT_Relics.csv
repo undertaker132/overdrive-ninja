@@ -1,0 +1,13 @@
+﻿Name,DisplayName,Description,Color
+fang,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_VAMPIRE_FANG"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_EVERY_8_KILLS_REPAIRS_1_SHIELD"")","(B=92,G=59,R=255,A=255)"
+phoenix,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_PHOENIX_FEATHER"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_SURVIVE_A_FATAL_HIT_ONCE_WITH_FULL_SHIELDS"")","(B=61,G=154,R=255,A=255)"
+glass,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_GLASS_FANG"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_60_DAMAGE_1_MAX_SHIELD"")","(B=255,G=251,R=232,A=255)"
+hourglass,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_HOURGLASS"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_EVERY_FLOOR_STARTS_IN_SLOW_MOTION_WITH_FULL_CHAR"")","(B=255,G=249,R=125,A=255)"
+crown,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_GREED_CROWN"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_X2_CREDITS_AND_SCORE_ENEMIES_15_HEALTH"")","(B=0,G=215,R=255,A=255)"
+thunder,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_THUNDER_IDOL"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_EVERY_5TH_KILL_STRIKES_THE_3_NEAREST_ENEMIES"")","(B=255,G=139,R=155,A=255)"
+mask,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_ONI_MASK"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_OVERDRIVE_CHARGES_30_FASTER_AND_LASTS_2_5S_LONGE"")","(B=68,G=8,R=255,A=255)"
+heart,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_IRON_HEART"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_2_MAX_SHIELDS"")","(B=136,G=255,R=0,A=255)"
+storm,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_STORM_BLADE"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_1_DASH_CHARGE_AND_20_MORE_REACH"")","(B=255,G=249,R=125,A=255)"
+clover,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_LUCKY_CLOVER"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_15_CRIT_CHANCE"")","(B=106,G=255,R=125,A=255)"
+halo,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_GUARDIAN_HALO"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_EVERY_FLOOR_STARTS_WITH_3S_OF_INVULNERABILITY_AN"")","(B=196,G=243,R=255,A=255)"
+pact,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_BLOOD_PACT"")","LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RELIC_DESC_DOUBLE_DAMAGE_BUT_EVERY_BOSS_FLOOR_COSTS_A_SHIEL"")","(B=30,G=0,R=176,A=255)"

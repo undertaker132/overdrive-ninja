@@ -1,0 +1,122 @@
+// Story text -> Unreal: characters, every stage's pre/post dialogue, the prologue and the chapter comics.
+// usage: node tools/story_tables.js ue/story.json kit/Data/gamedata.json kit
+// Writes Data/Story/{ST_Story,DT_Characters,DT_Dialogue,DT_ComicPanels,strings_story}.csv,
+// Data/Localization/{he,ar,ru}/Story.po (also appended to Game.po - run Tools/ue_tables.js first) and
+// Source/Overdrive/Public/Data/OverdriveStoryRows.h.
+const REPO = process.env.OVERDRIVE_REPO || require('path').resolve(__dirname, '..', '..'); // the overdrive-ninja checkout (this folder is unreal/Tools inside it)
+const fs = require('fs'), path = require('path');
+const [, , STORY, DATA, KIT] = process.argv;
+const S = JSON.parse(fs.readFileSync(STORY, 'utf8')), D = JSON.parse(fs.readFileSync(DATA, 'utf8'));
+const langs = ['he', 'ar', 'ru'], dict = {};
+for (const L of langs) { dict[L] = new Map(); const src = (D.i18n || {})[L] || {}; if (Array.isArray(src)) src.forEach(([a, b]) => dict[L].set(a, b)); else for (const k in src) dict[L].set(k, src[k]); }
+for (const L of ['ar', 'ru']) { const src = fs.readFileSync(REPO + '/lang/' + L + '.js', 'utf8'), a = src.indexOf('{'), b = src.indexOf('};\n'); const o = JSON.parse(src.slice(a, b + 1)); for (const k in o) dict[L].set(k, o[k]); }
+const q = v => { const s = v == null ? '' : String(v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const ST = '/Game/Overdrive/Data/ST_Story.ST_Story';
+const STR = new Map(); // key -> {en, he}
+const loc = (key, en, he) => { if (!en) return ''; STR.set(key, { en, he: he || '' }); return `LOCTABLE("${ST}", "${key}")`; };
+const hex = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); if (!m) return '(B=255,G=255,R=255,A=255)'; const n = parseInt(m[1], 16); return `(B=${n & 255},G=${(n >> 8) & 255},R=${(n >> 16) & 255},A=255)`; };
+const OUT = path.join(KIT, 'Data', 'Story'); fs.mkdirSync(OUT, { recursive: true });
+const write = (f, rows) => fs.writeFileSync(path.join(OUT, f), '﻿' + rows.join('\r\n') + '\r\n');
+
+// characters
+const ch = ['Name,DisplayName,Role,Color'];
+for (const k in S.chars) { const c = S.chars[k]; ch.push([k, loc('CHAR_' + k + '_NAME', c.name, dict.he.get(c.name)), loc('CHAR_' + k + '_ROLE', c.role, dict.he.get(c.role)), hex(c.col)].map(q).join(',')); }
+write('DT_Characters.csv', ch);
+
+// dialogue (the web build stores the Hebrew next to each English line)
+const dl = ['Name,Scene,LineIndex,Speaker,Text'];
+for (const l of S.lines) { const id = `${l.scene}_${String(l.i).padStart(2, '0')}`; dl.push([id, l.scene, l.i, l.who, loc('DLG_' + id, l.en, l.he)].map(q).join(',')); }
+write('DT_Dialogue.csv', dl);
+
+// comics: one row per panel
+const cp = ['Name,Chapter,ChapterTitle,PanelIndex,Kind,Theme,BossId,bBossDown,Caption,Speaker,Line,Speaker2,Line2'];
+for (const id in S.comics) {
+  const c = S.comics[id], tk = 'COMIC_' + id + '_TITLE';
+  (c.p || []).forEach((p, i) => {
+    const b = `COMIC_${id}_${i}`;
+    cp.push([`C${id}_${i}`, id, loc(tk, c.t, dict.he.get(c.t)), i, p.k || '', p.th || '', p.id || '', p.down ? 'true' : 'false',
+      loc(b + '_CAP', p.cap, dict.he.get(p.cap)), p.who || '', loc(b + '_SAY', p.say, dict.he.get(p.say)), p.who2 || '', loc(b + '_SAY2', p.say2, dict.he.get(p.say2))].map(q).join(','));
+  });
+}
+write('DT_ComicPanels.csv', cp);
+
+// string table + side-by-side sheet + PO files
+const st = ['Key,SourceString'], all = ['Key,en,he,ar,ru'];
+const tr = (L, v) => L === 'he' ? v.he || dict.he.get(v.en) || '' : dict[L].get(v.en) || '';
+for (const [k, v] of STR) { st.push(q(k) + ',' + q(v.en)); all.push([k, v.en, tr('he', v), tr('ar', v), tr('ru', v)].map(q).join(',')); }
+write('ST_Story.csv', st); write('strings_story.csv', all);
+const po = s => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+const cover = {};
+for (const L of langs) {
+  const dir = path.join(KIT, 'Data', 'Localization', L); fs.mkdirSync(dir, { recursive: true });
+  let out = `msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n"Language: ${L}\\n"\n"Project-Id-Version: Overdrive\\n"\n\n`, n = 0;
+  for (const [k, v] of STR) { const t = tr(L, v); if (t) n++; out += `#. Key:\t${k}\n#: ST_Story\nmsgctxt ${po('ST_Story,' + k)}\nmsgid ${po(v.en)}\nmsgstr ${po(t)}\n\n`; }
+  fs.writeFileSync(path.join(dir, 'Story.po'), out); cover[L] = n;
+  // the Localization Dashboard imports one <culture>/Game.po per culture: append the story entries to it (replacing any from an earlier run)
+  const game = path.join(dir, 'Game.po');
+  if (fs.existsSync(game)) {
+    const keep = fs.readFileSync(game, 'utf8').split('\n\n').filter(b => !b.includes('\n#: ST_Story\n')).join('\n\n').replace(/\n*$/, '\n\n');
+    fs.writeFileSync(game, keep + out.slice(out.indexOf('\n\n') + 2));
+  }
+}
+
+// row structs
+const H = path.join(KIT, 'UnrealProject', 'Source', 'Overdrive', 'Public', 'Data', 'OverdriveStoryRows.h');
+fs.writeFileSync(H, `// GENERATED by Tools/story_tables.js from the web build's story (CHARS, STAGES pre/post, PROLOGUE, COMICS).
+// Import Data/Story/ST_Story.csv as a String Table at /Game/Overdrive/Data/ST_Story first, then the DT_*.csv files with these row structs.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DataTable.h"
+#include "OverdriveStoryRows.generated.h"
+
+/** A speaker. Row name = the one/two letter id the dialogue uses (R = REN, M = MIKA, K = KAGE...). */
+USTRUCT(BlueprintType)
+struct OVERDRIVE_API FOverdriveCharacterRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FText DisplayName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FText Role;
+	/** Name plate / portrait rim color. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FColor Color = FColor::White;
+};
+
+/** One line of a dialogue scene. Row name = <Scene>_<index>; scenes are PROLOGUE, <StageId>_pre and <StageId>_post. */
+USTRUCT(BlueprintType)
+struct OVERDRIVE_API FOverdriveDialogueRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName Scene;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") int32 LineIndex = 0;
+	/** A row of DT_Characters. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName Speaker;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FText Text;
+};
+
+/** One panel of a chapter comic (shown between chapters). Row name = C<chapter>_<panel>. */
+USTRUCT(BlueprintType)
+struct OVERDRIVE_API FOverdriveComicPanelRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName Chapter;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FText ChapterTitle;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") int32 PanelIndex = 0;
+	/** Layout: city, face, jump, boss, clash, tower, ring, mirror, duo, dawn. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName Kind;
+	/** A row of DT_Themes for the backdrop (city/jump panels). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName Theme;
+	/** A row of DT_Bosses for boss panels; bBossDown draws it defeated. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName BossId;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") bool bBossDown = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FText Caption;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName Speaker;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FText Line;
+	/** Second speaker of a duo panel. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName Speaker2;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FText Line2;
+};
+`);
+console.log('chars', ch.length - 1, 'lines', dl.length - 1, 'panels', cp.length - 1, 'strings', STR.size, 'translated', JSON.stringify(cover));

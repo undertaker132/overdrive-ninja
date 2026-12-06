@@ -1,0 +1,6 @@
+﻿Name,DisplayName,Color,Tier
+R0,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RARITY_COMMON"")","(B=255,G=240,R=232,A=255)",0
+R1,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RARITY_RARE"")","(B=255,G=180,R=0,A=255)",1
+R2,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RARITY_EPIC"")","(B=255,G=91,R=196,A=255)",2
+R3,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RARITY_LEGENDARY"")","(B=0,G=176,R=255,A=255)",3
+R4,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""RARITY_MYTHIC"")","(B=94,G=43,R=255,A=255)",4
