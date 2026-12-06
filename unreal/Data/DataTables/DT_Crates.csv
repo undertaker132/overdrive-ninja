@@ -1,0 +1,4 @@
+﻿Name,DisplayName,Price,Odds,PityLegendary,PityMythic,Color,PoolKey
+basic,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""CRATE_BASIC_CRATE"")",600,"(70.0,22.0,6.5,1.3,0.2)",60,300,"(B=217,G=179,R=159,A=255)",basic
+neon,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""CRATE_NEON_CRATE"")",1500,"(52.0,28.0,14.0,5.0,1.0)",30,100,"(B=254,G=242,R=0,A=255)",crates
+lim,"LOCTABLE(""/Game/Overdrive/Data/ST_Game.ST_Game"", ""CRATE_LIMITED_CRATE"")",3000,"(52.0,28.0,14.0,5.0,1.0)",30,100,"(B=0,G=176,R=255,A=255)",lim

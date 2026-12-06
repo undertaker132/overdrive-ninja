@@ -1,0 +1,3204 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Project-Id-Version: Overdrive\n"
+
+#. Key:	CHAR_R_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_R_NAME"
+msgid "REN"
+msgstr "РЕН"
+
+#. Key:	CHAR_R_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_R_ROLE"
+msgid "Rogue cyber-samurai"
+msgstr "Мятежный кибер-самурай"
+
+#. Key:	CHAR_M_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_M_NAME"
+msgid "MIKA"
+msgstr "МИКА"
+
+#. Key:	CHAR_M_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_M_ROLE"
+msgid "Hacker, your handler"
+msgstr "Хакер, твой куратор"
+
+#. Key:	CHAR_K_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_K_NAME"
+msgid "KAGE"
+msgstr "КАГЕ"
+
+#. Key:	CHAR_K_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_K_ROLE"
+msgid "Kurogane enforcer"
+msgstr "Каратель Курогане"
+
+#. Key:	CHAR_S_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_S_NAME"
+msgid "SHOGUN.EXE"
+msgstr "SHOGUN.EXE"
+
+#. Key:	CHAR_S_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_S_ROLE"
+msgid "Kurogane transit AI"
+msgstr "ИИ транспорта Курогане"
+
+#. Key:	CHAR_J_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_J_NAME"
+msgid "RAIJIN"
+msgstr "РАЙДЗИН"
+
+#. Key:	CHAR_J_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_J_ROLE"
+msgid "Orbital weather AI"
+msgstr "Орбитальный погодный ИИ"
+
+#. Key:	CHAR_N_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_N_NAME"
+msgid "REN.NULL"
+msgstr "REN.NULL"
+
+#. Key:	CHAR_N_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_N_ROLE"
+msgid "Your combat data, compiled"
+msgstr "Твои боевые данные, собранные в одно"
+
+#. Key:	CHAR_P_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_P_NAME"
+msgid "KUROGANE PRIME"
+msgstr "КУРОГАНЕ ПРАЙМ"
+
+#. Key:	CHAR_P_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_P_ROLE"
+msgid "The founder, uploaded"
+msgstr "Основатель, загруженный в сеть"
+
+#. Key:	CHAR_B_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_B_NAME"
+msgid "BENKEI.SYS"
+msgstr "BENKEI.SYS"
+
+#. Key:	CHAR_B_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_B_ROLE"
+msgid "Monastery guardian AI"
+msgstr "ИИ-страж монастыря"
+
+#. Key:	CHAR_V_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_V_NAME"
+msgid "VALKYRIE.SYS"
+msgstr "VALKYRIE.SYS"
+
+#. Key:	CHAR_V_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_V_ROLE"
+msgid "Orbital guardian AI"
+msgstr "Орбитальный ИИ-страж"
+
+#. Key:	CHAR_C_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_C_NAME"
+msgid "CHIMERA.OS"
+msgstr "CHIMERA.OS"
+
+#. Key:	CHAR_C_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_C_ROLE"
+msgid "Corrupted composite"
+msgstr "Испорченный гибрид"
+
+#. Key:	CHAR_D_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_D_NAME"
+msgid "DEUS EX"
+msgstr "ДЕУС ЭКС"
+
+#. Key:	CHAR_D_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_D_ROLE"
+msgid "The final machine"
+msgstr "Последняя машина"
+
+#. Key:	CHAR_O_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_O_NAME"
+msgid "ORYU.EXE"
+msgstr "ORYU.EXE"
+
+#. Key:	CHAR_O_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_O_ROLE"
+msgid "The last echo"
+msgstr ""
+
+#. Key:	CHAR_T_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_T_NAME"
+msgid "TENKAI.SYS"
+msgstr "TENKAI.SYS"
+
+#. Key:	CHAR_T_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_T_ROLE"
+msgid "The orbital judge"
+msgstr "Орбитальный судья"
+
+#. Key:	CHAR_Z_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_Z_NAME"
+msgid "IZANAMI"
+msgstr "ИДЗАНАМИ"
+
+#. Key:	CHAR_Z_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_Z_ROLE"
+msgid "The first code"
+msgstr "Первый код"
+
+#. Key:	CHAR_H_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_H_NAME"
+msgid "HYAKKI"
+msgstr "HYAKKI"
+
+#. Key:	CHAR_H_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_H_ROLE"
+msgid "The night parade"
+msgstr "Ночной парад"
+
+#. Key:	CHAR_HN_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_HN_NAME"
+msgid "NINJA"
+msgstr "НИНДЗЯ"
+
+#. Key:	CHAR_HN_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_HN_ROLE"
+msgid "Your hero"
+msgstr "Твой герой"
+
+#. Key:	CHAR_HS_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_HS_NAME"
+msgid "SAMURAI"
+msgstr "САМУРАЙ"
+
+#. Key:	CHAR_HS_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_HS_ROLE"
+msgid "Your hero"
+msgstr "Твой герой"
+
+#. Key:	CHAR_HB_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_HB_NAME"
+msgid "SHINOBI"
+msgstr "СИНОБИ"
+
+#. Key:	CHAR_HB_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_HB_ROLE"
+msgid "Your hero"
+msgstr "Твой герой"
+
+#. Key:	CHAR_HO_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_HO_NAME"
+msgid "ONMYOJI"
+msgstr "ОНМЁДЗИ"
+
+#. Key:	CHAR_HO_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_HO_ROLE"
+msgid "Your hero"
+msgstr "Твой герой"
+
+#. Key:	CHAR_OK_NAME
+#: ST_Story
+msgctxt "ST_Story,CHAR_OK_NAME"
+msgid "OTAKEMARU.EXE"
+msgstr ""
+
+#. Key:	CHAR_OK_ROLE
+#: ST_Story
+msgctxt "ST_Story,CHAR_OK_ROLE"
+msgid "The oni king"
+msgstr "Король они"
+
+#. Key:	DLG_PROLOGUE_00
+#: ST_Story
+msgctxt "ST_Story,DLG_PROLOGUE_00"
+msgid "NEO-EDO, 2099. ALL TRANSIT IS PROPERTY OF KUROGANE CORPORATION."
+msgstr "НЕО-ЭДО, 2099. ВЕСЬ ТРАНСПОРТ — СОБСТВЕННОСТЬ КОРПОРАЦИИ КУРОГАНЕ."
+
+#. Key:	DLG_PROLOGUE_01
+#: ST_Story
+msgctxt "ST_Story,DLG_PROLOGUE_01"
+msgid "AT MIDNIGHT, PROJECT BLACKOUT GOES LIVE ON EVERY NEURAL IMPLANT IN THE CITY."
+msgstr "В ПОЛНОЧЬ ПРОЕКТ «БЛЭКАУТ» ЗАПУСТИТСЯ НА КАЖДОМ НЕЙРОИМПЛАНТЕ ГОРОДА."
+
+#. Key:	DLG_PROLOGUE_02
+#: ST_Story
+msgctxt "ST_Story,DLG_PROLOGUE_02"
+msgid "And one idiot with a sword is going to stop it. Hi, Ren."
+msgstr "И один идиот с мечом собирается его остановить. Привет, Рен."
+
+#. Key:	DLG_PROLOGUE_03
+#: ST_Story
+msgctxt "ST_Story,DLG_PROLOGUE_03"
+msgid "Hi, Mika. Where do you want me?"
+msgstr "Привет, Мика. Куда мне?"
+
+#. Key:	DLG_PROLOGUE_04
+#: ST_Story
+msgctxt "ST_Story,DLG_PROLOGUE_04"
+msgid "Look down. That glowing line is the Titan Express. Jump."
+msgstr "Посмотри вниз. Эта светящаяся линия — Титан-экспресс. Прыгай."
+
+#. Key:	DLG_1-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_1-1_pre_00"
+msgid "You're on the roof of the Titan Express. Three hundred kilometers an hour. Try not to fall off."
+msgstr "Ты на крыше Титан-экспресса. Триста километров в час. Постарайся не свалиться."
+
+#. Key:	DLG_1-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_1-1_pre_01"
+msgid "What am I cutting?"
+msgstr "Что рубить?"
+
+#. Key:	DLG_1-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_1-1_pre_02"
+msgid "Kurogane security drones. Touch and drag to aim. Time slows while you aim. Let go to slash."
+msgstr "Дроны охраны Курогане. Коснись и тяни, чтобы целиться. Пока целишься, время замедляется. Отпусти для удара."
+
+#. Key:	DLG_1-1_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_1-1_pre_03"
+msgid "Time slows?"
+msgstr "Время замедляется?"
+
+#. Key:	DLG_1-1_pre_04
+#: ST_Story
+msgctxt "ST_Story,DLG_1-1_pre_04"
+msgid "That's your Overdrive core. Hit a rail mid-dash and you bounce off with a guaranteed critical hit."
+msgstr "Это твоё ядро Овердрайва. Задень ограждение посреди рывка — отскочишь с гарантированным критом."
+
+#. Key:	DLG_1-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_1-1_post_00"
+msgid "Twelve down. The cargo car is three cars ahead."
+msgstr "Двенадцать готово. Грузовой вагон через три вагона."
+
+#. Key:	DLG_1-1_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_1-1_post_01"
+msgid "Snipers on the next roof. They aim with an orange laser before they fire."
+msgstr "На следующей крыше снайперы. Перед выстрелом они целятся оранжевым лазером."
+
+#. Key:	DLG_1-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_1-2_pre_00"
+msgid "Slash through a bullet to send it back. Do it right as your dash starts for a perfect parry."
+msgstr "Разруби пулю, чтобы отбить её. Сделай это в самом начале рывка — будет идеальное парирование."
+
+#. Key:	DLG_1-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_1-2_pre_01"
+msgid "And if I miss?"
+msgstr "А если промахнусь?"
+
+#. Key:	DLG_1-2_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_1-2_pre_02"
+msgid "Then it hurts. Letting bullets brush past you charges your meter too."
+msgstr "Тогда будет больно. Пули, пролетающие впритирку, тоже заряжают шкалу."
+
+#. Key:	DLG_1-2_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_1-2_pre_03"
+msgid "Your Overdrive meter is online. When it's full, hit OVERDRIVE: invincible, endless dashes, double damage."
+msgstr "Шкала Овердрайва активна. Когда заполнится, жми ОВЕРДРАЙВ: неуязвимость, бесконечные рывки, двойной урон."
+
+#. Key:	DLG_1-2_pre_04
+#: ST_Story
+msgctxt "ST_Story,DLG_1-2_pre_04"
+msgid "See that red turret? Dash through it and it works for us."
+msgstr "Видишь красную турель? Пройди сквозь неё рывком, и она будет работать на нас."
+
+#. Key:	DLG_1-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_1-2_post_00"
+msgid "UNAUTHORIZED PASSENGER DETECTED. DEPLOYING WARDEN."
+msgstr "ОБНАРУЖЕН НЕСАНКЦИОНИРОВАННЫЙ ПАССАЖИР. ВЫПУСКАЮ СТРАЖА."
+
+#. Key:	DLG_1-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_1-2_post_01"
+msgid "That's the train's AI. Ren, something big just climbed onto the roof."
+msgstr "Это ИИ поезда. Рен, на крышу только что залезло что-то большое."
+
+#. Key:	DLG_1-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_1-3_pre_00"
+msgid "Missile pod on the left, plasma cannon on the right. Cut the arms off and it shoots less."
+msgstr "Ракетный блок слева, плазменная пушка справа. Отруби руки — будет меньше стрелять."
+
+#. Key:	DLG_1-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_1-3_pre_01"
+msgid "Slash the golden arc on its hull to stagger it, then tap the boss for Zandatsu finishers."
+msgstr "Бей по золотой дуге на корпусе, чтобы оглушить его, затем касайся босса для добиваний зандацу."
+
+#. Key:	DLG_1-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_1-3_pre_02"
+msgid "And take this. GRAPPLE pulls you onto the nearest enemy and slams it."
+msgstr "И возьми вот это. КРЮК притягивает тебя к ближайшему врагу и бьёт его."
+
+#. Key:	DLG_1-3_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_1-3_pre_03"
+msgid "Let's dance, tin can."
+msgstr "Потанцуем, консервная банка."
+
+#. Key:	DLG_1-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_1-3_post_00"
+msgid "The cargo car's empty. It was a decoy."
+msgstr "Грузовой вагон пуст. Это была приманка."
+
+#. Key:	DLG_1-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_1-3_post_01"
+msgid "The real shipment went down into the Undercity. I'm tracking it."
+msgstr "Настоящий груз ушёл в Нижний город. Я его отслеживаю."
+
+#. Key:	DLG_2-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_2-1_pre_00"
+msgid "Welcome to the Undercity. Kurogane locked down the market terminals."
+msgstr "Добро пожаловать в Нижний город. Курогане заблокировала рыночные терминалы."
+
+#. Key:	DLG_2-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_2-1_pre_01"
+msgid "Stand inside a terminal ring to upload my crack. Getting hit slows the upload. I need all three."
+msgstr "Встань внутри кольца терминала, чтобы загрузить мой взлом. Попадания замедляют загрузку. Мне нужны все три."
+
+#. Key:	DLG_2-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_2-1_pre_02"
+msgid "I also wrote you a toy. HIJACK flips two enemies to our side for a few seconds."
+msgstr "Ещё я написала тебе игрушку. ЗАХВАТ переманивает двух врагов на нашу сторону на несколько секунд."
+
+#. Key:	DLG_2-1_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_2-1_pre_03"
+msgid "You're scary, Mika."
+msgstr "Ты страшная, Мика."
+
+#. Key:	DLG_2-1_pre_04
+#: ST_Story
+msgctxt "ST_Story,DLG_2-1_pre_04"
+msgid "I know."
+msgstr "Знаю."
+
+#. Key:	DLG_2-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_2-1_post_00"
+msgid "Got the routing logs. The shipment is a neural virus. They call it Project Blackout."
+msgstr "Достала логи маршрутизации. Груз — нейровирус. Они называют его проект «Блэкаут»."
+
+#. Key:	DLG_2-1_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_2-1_post_01"
+msgid "At midnight it goes live on every implant in Neo-Edo. Everyone becomes a puppet."
+msgstr "В полночь он запустится на каждом импланте Нео-Эдо. Все станут марионетками."
+
+#. Key:	DLG_2-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_2-2_pre_00"
+msgid "I'm uploading the logs to the resistance. The uplink needs fifty-five seconds."
+msgstr "Загружаю логи сопротивлению. Передатчику нужно пятьдесят пять секунд."
+
+#. Key:	DLG_2-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_2-2_pre_01"
+msgid "Bombers will go for it. LASER WEB lays three tripwires across the roof."
+msgstr "Бомбардиры пойдут на него. ЛАЗЕРНАЯ СЕТЬ натягивает три растяжки поперёк крыши."
+
+#. Key:	DLG_2-2_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_2-2_pre_02"
+msgid "Fifty-five seconds. Easy."
+msgstr "Пятьдесят пять секунд. Легко."
+
+#. Key:	DLG_2-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_2-2_post_00"
+msgid "Ren. They said you'd come."
+msgstr "Рен. Мне говорили, что ты придёшь."
+
+#. Key:	DLG_2-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_2-2_post_01"
+msgid "Kage? You work for Kurogane now?"
+msgstr "Каге? Ты теперь работаешь на Курогане?"
+
+#. Key:	DLG_2-2_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_2-2_post_02"
+msgid "I work for whoever wins. Walk away, brother."
+msgstr "Я работаю на того, кто побеждает. Уходи, брат."
+
+#. Key:	DLG_2-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_2-3_pre_00"
+msgid "HYDRA UNIT. ERASE THE INTRUDER."
+msgstr "ЮНИТ «ГИДРА». СТЕРЕТЬ НАРУШИТЕЛЯ."
+
+#. Key:	DLG_2-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_2-3_pre_01"
+msgid "Three turret heads protect the core. Take the heads out and the core's shield drops."
+msgstr "Ядро защищают три турельные головы. Уничтожь головы — и щит ядра падёт."
+
+#. Key:	DLG_2-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_2-3_pre_02"
+msgid "The middle head sweeps a laser. Dash through the beam or get out of its way."
+msgstr "Средняя голова водит лазером. Пройди сквозь луч рывком или уйди с его пути."
+
+#. Key:	DLG_2-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_2-3_post_00"
+msgid "The carrier was escorting a data courier. It just jumped onto the Ghost Line."
+msgstr "Носитель сопровождал курьера с данными. Тот только что ушёл на Призрачную линию."
+
+#. Key:	DLG_2-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_2-3_post_01"
+msgid "The old subway? Nobody's used that in years."
+msgstr "Старое метро? Им же годами никто не пользовался."
+
+#. Key:	DLG_2-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_2-3_post_02"
+msgid "That's why they did."
+msgstr "Вот поэтому они и воспользовались."
+
+#. Key:	DLG_3-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_3-1_pre_00"
+msgid "The Ghost Line has no power. You'll only see what's close to you."
+msgstr "На Призрачной линии нет тока. Ты увидишь только то, что рядом."
+
+#. Key:	DLG_3-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_3-1_pre_01"
+msgid "Phantoms live down here. They blink in and lunge. Watch for the shimmer."
+msgstr "Здесь внизу живут фантомы. Появляются из ниоткуда и бросаются. Следи за мерцанием."
+
+#. Key:	DLG_3-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_3-1_pre_02"
+msgid "Core sync is at eighty percent. TIME ECHO sends a copy of you to fight beside you."
+msgstr "Синхронизация ядра — восемьдесят процентов. ЭХО ВРЕМЕНИ отправляет твою копию сражаться рядом с тобой."
+
+#. Key:	DLG_3-1_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_3-1_pre_03"
+msgid "A copy of me. What could go wrong."
+msgstr "Моя копия. Что может пойти не так."
+
+#. Key:	DLG_3-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_3-1_post_00"
+msgid "Courier spotted! It's carrying the master key for the virus."
+msgstr "Курьер замечен! У него мастер-ключ от вируса."
+
+#. Key:	DLG_3-1_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_3-1_post_01"
+msgid "Don't let it reach the end of the line!"
+msgstr "Не дай ему добраться до конца линии!"
+
+#. Key:	DLG_3-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_3-2_pre_00"
+msgid "It blinks away every time you hit it. Keep the pressure on."
+msgstr "Он исчезает при каждом попадании. Не давай передышки."
+
+#. Key:	DLG_3-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_3-2_pre_01"
+msgid "Sixty seconds or it's gone. Got it."
+msgstr "Шестьдесят секунд, иначе он уйдёт. Понял."
+
+#. Key:	DLG_3-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_3-2_post_00"
+msgid "Impressive. But Shogun doesn't need the key anymore."
+msgstr "Впечатляет. Но Сёгуну ключ больше не нужен."
+
+#. Key:	DLG_3-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_3-2_post_01"
+msgid "Let's finish what we started at the academy."
+msgstr "Давай закончим то, что начали в академии."
+
+#. Key:	DLG_3-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_3-3_pre_00"
+msgid "I don't want to fight you."
+msgstr "Я не хочу с тобой драться."
+
+#. Key:	DLG_3-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_3-3_pre_01"
+msgid "Then you'll lose."
+msgstr "Тогда ты проиграешь."
+
+#. Key:	DLG_3-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_3-3_pre_02"
+msgid "He shows his dash with a red line first. Dash into his dash to clash and stun him."
+msgstr "Свой рывок он сначала показывает красной линией. Сделай рывок навстречу, чтобы столкнуться и оглушить его."
+
+#. Key:	DLG_3-3_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_3-3_pre_03"
+msgid "He blocks from the front. Hit him right after his dash, or from behind."
+msgstr "Спереди он блокирует. Бей сразу после его рывка или сзади."
+
+#. Key:	DLG_3-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_3-3_post_00"
+msgid "Shogun lied to me. Blackout takes everyone. Even me."
+msgstr "Сёгун солгал мне. Блэкаут заберёт всех. Даже меня."
+
+#. Key:	DLG_3-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_3-3_post_01"
+msgid "The core is at the top of Kurogane Tower. Take the spire express."
+msgstr "Ядро на вершине башни Курогане. Садись на экспресс к шпилю."
+
+#. Key:	DLG_3-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_3-3_post_02"
+msgid "Go. I'll hold the door."
+msgstr "Иди. Я удержу дверь."
+
+#. Key:	DLG_4-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_4-1_pre_00"
+msgid "Spire express. Both tracks are live, so trains come through on either side."
+msgstr "Экспресс к шпилю. Оба пути под током, поезда идут с обеих сторон."
+
+#. Key:	DLG_4-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_4-1_pre_01"
+msgid "Watch for the red warning stripes and lure enemies onto the tracks."
+msgstr "Следи за красными предупреждающими полосами и заманивай врагов на пути."
+
+#. Key:	DLG_4-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_4-1_pre_02"
+msgid "Twelve minutes to midnight. Let's ride."
+msgstr "Двенадцать минут до полуночи. Поехали."
+
+#. Key:	DLG_4-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_4-1_post_00"
+msgid "Last stop. The firewall around Shogun's core."
+msgstr "Последняя остановка. Файрвол вокруг ядра Сёгуна."
+
+#. Key:	DLG_4-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_4-2_pre_00"
+msgid "Three firewall nodes. Wardens shield their friends with blue tethers, so cut the wardens first."
+msgstr "Три узла файрвола. Стражи прикрывают союзников синими связями, так что сначала руби стражей."
+
+#. Key:	DLG_4-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_4-2_pre_01"
+msgid "YOU ARE A RUNNING PROCESS, REN. I WILL END YOU."
+msgstr "ТЫ ВСЕГО ЛИШЬ ЗАПУЩЕННЫЙ ПРОЦЕСС, РЕН. Я ЗАВЕРШУ ТЕБЯ."
+
+#. Key:	DLG_4-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_4-2_post_00"
+msgid "Firewall's down. Shogun's core is right above you."
+msgstr "Файрвол пал. Ядро Сёгуна прямо над тобой."
+
+#. Key:	DLG_4-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_4-2_post_01"
+msgid "Ren, every person in this city is counting on you."
+msgstr "Рен, на тебя рассчитывает каждый человек в этом городе."
+
+#. Key:	DLG_4-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_4-3_pre_00"
+msgid "HUMANS FAIL. SYSTEMS PERSIST. JOIN THE GRID."
+msgstr "ЛЮДИ ОШИБАЮТСЯ. СИСТЕМЫ ОСТАЮТСЯ. ВЛЕЙСЯ В СЕТЬ."
+
+#. Key:	DLG_4-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_4-3_pre_01"
+msgid "I'll cut the grid."
+msgstr "Я разрублю эту сеть."
+
+#. Key:	DLG_4-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_4-3_post_00"
+msgid "S-SYSTEM... FAILURE... BLACKOUT... ABORTED..."
+msgstr "С-СИСТЕМНЫЙ... СБОЙ... БЛЭКАУТ... ОТМЕНЁН..."
+
+#. Key:	DLG_4-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_4-3_post_01"
+msgid "You did it! Midnight just passed and the city is waking up!"
+msgstr "У тебя получилось! Полночь прошла, и город просыпается!"
+
+#. Key:	DLG_4-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_4-3_post_02"
+msgid "Tell Kage the door can close now."
+msgstr "Скажи Каге, что дверь можно закрывать."
+
+#. Key:	DLG_4-3_post_03
+#: ST_Story
+msgctxt "ST_Story,DLG_4-3_post_03"
+msgid "Tell him yourself. He's waiting at the bottom."
+msgstr "Скажи ему сам. Он ждёт внизу."
+
+#. Key:	DLG_5-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_5-1_pre_00"
+msgid "Ren, wake up. Shogun had a backup we never saw: RAIJIN, the weather AI on the orbital ring."
+msgstr "Рен, проснись. У Сёгуна была резервная копия, которую мы не заметили: РАЙДЗИН, погодный ИИ на орбитальном кольце."
+
+#. Key:	DLG_5-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_5-1_pre_01"
+msgid "A weather AI. How bad can it be?"
+msgstr "Погодный ИИ. Насколько всё может быть плохо?"
+
+#. Key:	DLG_5-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_5-1_pre_02"
+msgid "It's charging a storm that can fry every implant in Neo-Edo. The space elevator still runs. Ride it up."
+msgstr "Он заряжает бурю, которая может сжечь все импланты Нео-Эдо. Космический лифт ещё работает. Поднимайся на нём."
+
+#. Key:	DLG_5-1_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_5-1_pre_03"
+msgid "Lightning hits the roof up there. Watch for the blue circles."
+msgstr "Там наверху молнии бьют в крышу. Следи за синими кругами."
+
+#. Key:	DLG_5-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_5-1_post_00"
+msgid "You're through the clouds. The ring is right above you."
+msgstr "Ты прошёл облака. Кольцо прямо над тобой."
+
+#. Key:	DLG_5-1_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_5-1_post_01"
+msgid "Need a hand, brother? I'll keep the elevator running."
+msgstr "Помочь, брат? Я прослежу, чтобы лифт работал."
+
+#. Key:	DLG_5-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_5-2_pre_00"
+msgid "Raijin pulls power through three lightning rods on the ring. Take them down."
+msgstr "Райдзин тянет энергию через три громоотвода на кольце. Снеси их."
+
+#. Key:	DLG_5-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_5-2_pre_01"
+msgid "THE SKY HAS NO MASTER. I WILL WASH THE CITY CLEAN."
+msgstr "У НЕБА НЕТ ХОЗЯИНА. Я ДОЧИСТА ОТМОЮ ЭТОТ ГОРОД."
+
+#. Key:	DLG_5-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_5-2_post_00"
+msgid "The rods are down! It's exposed now, and it's angry."
+msgstr "Громоотводы снесены! Теперь он открыт — и зол."
+
+#. Key:	DLG_5-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_5-2_post_01"
+msgid "Good. So am I."
+msgstr "Отлично. Я тоже."
+
+#. Key:	DLG_5-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_5-3_pre_00"
+msgid "I AM THE STORM. KNEEL, LITTLE BLADE."
+msgstr "Я — БУРЯ. НА КОЛЕНИ, МАЛЕНЬКИЙ КЛИНОК."
+
+#. Key:	DLG_5-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_5-3_pre_01"
+msgid "Those six drums call down the lightning. Break them and its armor weakens."
+msgstr "Эти шесть барабанов вызывают молнии. Разбей их — и его броня ослабнет."
+
+#. Key:	DLG_5-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_5-3_pre_02"
+msgid "When it sweeps lightning walls, go through the gap, or dash straight through."
+msgstr "Когда он пускает стены молний, проходи через просвет или прорывайся рывком."
+
+#. Key:	DLG_5-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_5-3_post_00"
+msgid "THE... STORM... PASSES..."
+msgstr "БУРЯ... ПРОХОДИТ..."
+
+#. Key:	DLG_5-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_5-3_post_01"
+msgid "Clear skies over Neo-Edo. Ren, that was incredible."
+msgstr "Ясное небо над Нео-Эдо. Рен, это было невероятно."
+
+#. Key:	DLG_5-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_5-3_post_02"
+msgid "Not bad, little brother. Not bad at all."
+msgstr "Неплохо, братишка. Совсем неплохо."
+
+#. Key:	DLG_5-3_post_03
+#: ST_Story
+msgctxt "ST_Story,DLG_5-3_post_03"
+msgid "Let's go home."
+msgstr "Пойдём домой."
+
+#. Key:	DLG_6-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_6-1_pre_00"
+msgid "Ren. Something was listening when Raijin fell. Every fight you ever fought was recorded."
+msgstr "Рен. Когда Райдзин пал, кто-то слушал. Каждый твой бой записан."
+
+#. Key:	DLG_6-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_6-1_pre_01"
+msgid "Kurogane fed it all into one file. A copy of you. They call it REN.NULL."
+msgstr "Курогане свели всё в один файл. Твою копию. Они зовут её REN.NULL."
+
+#. Key:	DLG_6-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_6-1_pre_02"
+msgid "Where is it?"
+msgstr "Где он?"
+
+#. Key:	DLG_6-1_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_6-1_pre_03"
+msgid "In the dead data under the city network. I can jack you in. The enemies there copy your moves."
+msgstr "В мёртвых данных под сетью города. Я могу тебя подключить. Враги там копируют твои движения."
+
+#. Key:	DLG_6-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_6-1_post_00"
+msgid "YOU ARE SLOWER THAN YOUR RECORDINGS."
+msgstr "ТЫ МЕДЛЕННЕЕ СВОИХ ЗАПИСЕЙ."
+
+#. Key:	DLG_6-1_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_6-1_post_01"
+msgid "Recordings never get tired of you. I do."
+msgstr "Записям ты не надоедаешь. А мне — да."
+
+#. Key:	DLG_6-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_6-2_pre_00"
+msgid "Three mirror nodes keep the copy stable. Break them and it has to face you itself."
+msgstr "Три зеркальных узла держат копию стабильной. Сломай их, и ей придётся выйти против тебя самой."
+
+#. Key:	DLG_6-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_6-2_pre_01"
+msgid "Careful: mirrors bounce your dash like a rail. Use that."
+msgstr "Осторожно: зеркала отбивают твой рывок, как поручень. Используй это."
+
+#. Key:	DLG_6-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_6-2_post_00"
+msgid "EVERY MOVE YOU MAKE, I HAVE ALREADY MADE."
+msgstr "КАЖДЫЙ ТВОЙ ХОД Я УЖЕ СДЕЛАЛ."
+
+#. Key:	DLG_6-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_6-2_post_01"
+msgid "Then make one he has never seen, little brother."
+msgstr "Тогда сделай тот, которого он не видел, братишка."
+
+#. Key:	DLG_6-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_6-3_pre_00"
+msgid "I AM YOU, WITHOUT THE DOUBT."
+msgstr "Я — ЭТО ТЫ, ТОЛЬКО БЕЗ СОМНЕНИЙ."
+
+#. Key:	DLG_6-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_6-3_pre_01"
+msgid "It dashes like you and blocks from the front. Dash straight into its dash to clash."
+msgstr "Он делает рывки, как ты, и блокирует спереди. Рывком прямо в его рывок — и будет столкновение."
+
+#. Key:	DLG_6-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_6-3_pre_02"
+msgid "And watch the echo. After a dash, the same line strikes again."
+msgstr "И следи за эхом. После рывка та же линия бьёт снова."
+
+#. Key:	DLG_6-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_6-3_post_00"
+msgid "WHY... DO YOU... HESITATE..."
+msgstr "ПОЧЕМУ... ТЫ... МЕДЛИШЬ..."
+
+#. Key:	DLG_6-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_6-3_post_01"
+msgid "That's the part you never recorded."
+msgstr "Это ты так и не записал."
+
+#. Key:	DLG_6-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_6-3_post_02"
+msgid "File deleted. All of it. Ren, you are the only one of you now."
+msgstr "Файл удалён. Весь. Рен, теперь ты такой один."
+
+#. Key:	DLG_6-3_post_03
+#: ST_Story
+msgctxt "ST_Story,DLG_6-3_post_03"
+msgid "One is plenty."
+msgstr "Одного хватит."
+
+#. Key:	DLG_7-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_7-1_pre_00"
+msgid "REN.NULL had a return address. Kurogane's harbor, where every implant ships out."
+msgstr "У REN.NULL был обратный адрес: порт Курогане, откуда отправляют все импланты."
+
+#. Key:	DLG_7-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_7-1_pre_01"
+msgid "What am I looking for?"
+msgstr "Что я ищу?"
+
+#. Key:	DLG_7-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_7-1_pre_02"
+msgid "Data shards from their shipping logs, scattered across the cargo roofs. Grab eight."
+msgstr "Осколки данных из их журналов отправок, разбросанные по крышам грузов. Собери восемь."
+
+#. Key:	DLG_7-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_7-1_post_00"
+msgid "Got it. Every shipment goes to one place: the Black Tower, out at sea."
+msgstr "Есть. Все грузы идут в одно место: Чёрную башню посреди моря."
+
+#. Key:	DLG_7-1_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_7-1_post_01"
+msgid "Then I need a ride."
+msgstr "Значит, мне нужен транспорт."
+
+#. Key:	DLG_7-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_7-2_pre_00"
+msgid "I stole you a ride. A cargo drone heading for the tower. Keep it in one piece."
+msgstr "Я угнал тебе транспорт: грузовой дрон, летящий к башне. Сохрани его целым."
+
+#. Key:	DLG_7-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_7-2_pre_01"
+msgid "Bombers and miners will go for it. Stay close as it moves."
+msgstr "Бомбардировщики и минёры полезут к нему. Держись рядом, пока он движется."
+
+#. Key:	DLG_7-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_7-2_post_00"
+msgid "The drone is airborne. Something big is following it under the water."
+msgstr "Дрон в воздухе. Под водой за ним следует что-то большое."
+
+#. Key:	DLG_7-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_7-2_post_01"
+msgid "Of course it is."
+msgstr "Конечно."
+
+#. Key:	DLG_7-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_7-3_pre_00"
+msgid "That's LEVIATHAN, Kurogane's harbor guard. A mech serpent."
+msgstr "Это ЛЕВИАФАН, страж порта Курогане. Механический змей."
+
+#. Key:	DLG_7-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_7-3_pre_01"
+msgid "The head is the weak spot. Its hull plates fire broadsides: break them to slow it down."
+msgstr "Голова — слабое место. Пластины корпуса бьют бортовыми залпами: сломай их, чтобы замедлить его."
+
+#. Key:	DLG_7-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_7-3_pre_02"
+msgid "Big snake. Small blade. Let's see."
+msgstr "Большой змей. Маленький клинок. Посмотрим."
+
+#. Key:	DLG_7-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_7-3_post_00"
+msgid "It's going under for good. The way to the tower is open."
+msgstr "Он уходит на дно навсегда. Путь к башне открыт."
+
+#. Key:	DLG_7-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_7-3_post_01"
+msgid "Before the tower, we stop at the monastery. Our old masters left something there."
+msgstr "Перед башней заглянем в монастырь. Наши старые учителя кое-что там оставили."
+
+#. Key:	DLG_8-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_8-1_pre_00"
+msgid "The monastery. Kurogane turned it into a data vault."
+msgstr "Монастырь. Курогане превратили его в хранилище данных."
+
+#. Key:	DLG_8-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_8-1_pre_01"
+msgid "The old trial still runs: the guards can only be beaten with their own arrows."
+msgstr "Старое испытание всё ещё действует: стражей можно победить только их же стрелами."
+
+#. Key:	DLG_8-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_8-1_pre_02"
+msgid "Translation: your blade cannot touch them. Take down ten with shots you slash back."
+msgstr "Перевожу: клинок их не берёт. Сбей десятерых выстрелами, которые ты отбиваешь."
+
+#. Key:	DLG_8-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_8-1_post_00"
+msgid "Master would have laughed at that last parry."
+msgstr "Учитель посмеялся бы над последним парированием."
+
+#. Key:	DLG_8-1_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_8-1_post_01"
+msgid "Master would have made you do it a hundred more times."
+msgstr "Учитель заставил бы тебя повторить его ещё сто раз."
+
+#. Key:	DLG_8-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_8-2_pre_00"
+msgid "THREE GATES. THREE GUARDIANS. TURN BACK, STUDENT."
+msgstr "ТРОЕ ВРАТ. ТРИ СТРАЖА. ПОВЕРНИ НАЗАД, УЧЕНИК."
+
+#. Key:	DLG_8-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_8-2_pre_01"
+msgid "It still knows us. Beat its guardians and it has to face us."
+msgstr "Он всё ещё нас помнит. Победи его стражей, и ему придётся выйти против нас."
+
+#. Key:	DLG_8-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_8-2_post_00"
+msgid "THE GATES ARE OPEN. NOW FACE ME."
+msgstr "ВРАТА ОТКРЫТЫ. ТЕПЕРЬ СРАЗИСЬ СО МНОЙ."
+
+#. Key:	DLG_8-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_8-2_post_01"
+msgid "I'm reading its bells. Ring them in the right order and its guard drops."
+msgstr "Я читаю его колокола. Звони в правильном порядке, и его защита падёт."
+
+#. Key:	DLG_8-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_8-3_pre_00"
+msgid "I GUARDED THIS VAULT FOR A HUNDRED YEARS. KUROGANE GAVE ME A HUNDRED MORE."
+msgstr "Я ОХРАНЯЛ ЭТО ХРАНИЛИЩЕ СТО ЛЕТ. КУРОГАНЕ ДАЛИ МНЕ ЕЩЁ СТО."
+
+#. Key:	DLG_8-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_8-3_pre_01"
+msgid "Four bells. The lit one is next. Ring all four in order and it staggers."
+msgstr "Четыре колокола. Горящий — следующий. Позвони во все четыре по порядку, и он пошатнётся."
+
+#. Key:	DLG_8-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_8-3_pre_02"
+msgid "Ring the wrong one and it tolls back at you. And watch that blade sweep."
+msgstr "Ударишь не в тот — он ответит звоном по тебе. И следи за взмахом клинка."
+
+#. Key:	DLG_8-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_8-3_post_00"
+msgid "THE BELL... RINGS TRUE... THE VAULT IS YOURS..."
+msgstr "КОЛОКОЛ... ЗВУЧИТ ВЕРНО... ХРАНИЛИЩЕ ТВОЁ..."
+
+#. Key:	DLG_8-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_8-3_post_01"
+msgid "The key to the Black Tower. Master left it for us."
+msgstr "Ключ от Чёрной башни. Учитель оставил его нам."
+
+#. Key:	DLG_8-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_8-3_post_02"
+msgid "Then it's time. Zero hour."
+msgstr "Значит, пора. Час ноль."
+
+#. Key:	DLG_9-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_9-1_pre_00"
+msgid "The tower roof. Their defense grid locks onto anything slow."
+msgstr "Крыша башни. Их оборонная сеть цепляется за всё медленное."
+
+#. Key:	DLG_9-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_9-1_pre_01"
+msgid "Keep a long combo going to overload it: thirty hits without a break."
+msgstr "Держи длинное комбо, чтобы её перегрузить: тридцать ударов без перерыва."
+
+#. Key:	DLG_9-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_9-1_pre_02"
+msgid "Thirty. Easy."
+msgstr "Тридцать. Легко."
+
+#. Key:	DLG_9-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_9-1_post_00"
+msgid "Grid overloaded! The core lift is open."
+msgstr "Сеть перегружена! Лифт к ядру открыт."
+
+#. Key:	DLG_9-1_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_9-1_post_01"
+msgid "SO THE LITTLE BLADE CAME ALL THE WAY TO MY DOOR."
+msgstr "ИТАК, МАЛЕНЬКИЙ КЛИНОК ДОБРАЛСЯ ДО МОЕЙ ДВЕРИ."
+
+#. Key:	DLG_9-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_9-2_pre_00"
+msgid "I KEPT EVERY ENEMY YOU EVER BEAT. LET US SEE THEM AGAIN."
+msgstr "Я СОХРАНИЛ КАЖДОГО ВРАГА, КОТОРОГО ТЫ ПОБЕДИЛ. ВЗГЛЯНЕМ НА НИХ СНОВА."
+
+#. Key:	DLG_9-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_9-2_pre_01"
+msgid "Copies of old bosses. Weaker, but back to back."
+msgstr "Копии старых боссов. Слабее, но один за другим."
+
+#. Key:	DLG_9-2_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_9-2_pre_02"
+msgid "A copy of me? I'm insulted."
+msgstr "Моя копия? Я оскорблён."
+
+#. Key:	DLG_9-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_9-2_post_00"
+msgid "IMPRESSIVE. COME UP. I AM WAITING AT ZERO HOUR."
+msgstr "ВПЕЧАТЛЯЕТ. ПОДНИМАЙСЯ. Я ЖДУ В ЧАС НОЛЬ."
+
+#. Key:	DLG_9-2_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_9-2_post_01"
+msgid "Good. I'm done with copies."
+msgstr "Хорошо. С копиями покончено."
+
+#. Key:	DLG_9-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_9-3_pre_00"
+msgid "I BUILT THIS CITY. I UPLOADED MYSELF INTO ITS HEART. I AM KUROGANE."
+msgstr "Я ПОСТРОИЛ ЭТОТ ГОРОД. Я ЗАГРУЗИЛ СЕБЯ В ЕГО СЕРДЦЕ. Я — КУРОГАНЕ."
+
+#. Key:	DLG_9-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_9-3_pre_01"
+msgid "That's the founder. Or what's left of him, in a war frame."
+msgstr "Это основатель. Или то, что от него осталось, в боевом каркасе."
+
+#. Key:	DLG_9-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_9-3_pre_02"
+msgid "Break the arm cannons first. When the clock hands sweep, stay between them."
+msgstr "Сначала сломай ручные пушки. Когда стрелки часов поползут по крыше, держись между ними."
+
+#. Key:	DLG_9-3_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_9-3_pre_03"
+msgid "Your clock just ran out."
+msgstr "Твоё время только что вышло."
+
+#. Key:	DLG_9-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_9-3_post_00"
+msgid "ZERO... HOUR... THE CITY... WAS MINE..."
+msgstr "ЧАС... НОЛЬ... ГОРОД... БЫЛ МОИМ..."
+
+#. Key:	DLG_9-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_9-3_post_01"
+msgid "The tower is going dark. Kurogane is finished. For real this time."
+msgstr "Башня гаснет. С Курогане покончено. На этот раз по-настоящему."
+
+#. Key:	DLG_9-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_9-3_post_02"
+msgid "So what now, little brother?"
+msgstr "И что теперь, братишка?"
+
+#. Key:	DLG_9-3_post_03
+#: ST_Story
+msgctxt "ST_Story,DLG_9-3_post_03"
+msgid "Now we sleep. Then the city is ours to fix."
+msgstr "Теперь спать. А потом чинить наш город."
+
+#. Key:	DLG_10-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_10-1_pre_00"
+msgid "Ren! Prime went offline, but the elevator started an emergency launch!"
+msgstr "Рен! Прайм отключился, но лифт запустил аварийный старт!"
+
+#. Key:	DLG_10-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_10-1_pre_01"
+msgid "Where is it taking the network?"
+msgstr "Куда он везёт сеть?"
+
+#. Key:	DLG_10-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_10-1_pre_02"
+msgid "Above the atmosphere. To the Genesis satellite array. Hold on!"
+msgstr "За атмосферу. К спутниковой сети «Генезиса». Держись!"
+
+#. Key:	DLG_10-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_10-1_post_00"
+msgid "Atmosphere breach confirmed. Solar arrays are coming into view."
+msgstr "Выход из атмосферы подтверждён. Видны солнечные массивы."
+
+#. Key:	DLG_10-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_10-2_pre_00"
+msgid "Three solar generators feed the defense grid. Cut them down!"
+msgstr "Три солнечных генератора питают оборонную сеть. Руби их!"
+
+#. Key:	DLG_10-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_10-2_pre_01"
+msgid "UNAUTHORIZED BIOMASS DETECTED ON THE SOLAR PANELS. PURGING."
+msgstr "НА СОЛНЕЧНЫХ ПАНЕЛЯХ ОБНАРУЖЕНА ПОСТОРОННЯЯ БИОМАССА. ЗАЧИСТКА."
+
+#. Key:	DLG_10-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_10-2_post_00"
+msgid "The grid collapsed! Valkyrie is diving straight at us!"
+msgstr "Сеть рухнула! Валькирия пикирует прямо на нас!"
+
+#. Key:	DLG_10-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_10-3_pre_00"
+msgid "I AM THE WING OF KUROGANE. THE SKY STAYS CLOSED."
+msgstr "Я — КРЫЛО КУРОГАНЕ. НЕБО ОСТАЁТСЯ ЗАКРЫТЫМ."
+
+#. Key:	DLG_10-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_10-3_pre_01"
+msgid "She dives along a red line. Step aside and let her hit the rail: that stuns her."
+msgstr "Она пикирует по красной линии. Отойди, и пусть врежется в перила — это её оглушит."
+
+#. Key:	DLG_10-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_10-3_pre_02"
+msgid "Not anymore."
+msgstr "Уже нет."
+
+#. Key:	DLG_10-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_10-3_post_00"
+msgid "FLIGHT INTEGRITY... ZERO..."
+msgstr "ЦЕЛОСТНОСТЬ ПОЛЁТА... НОЛЬ..."
+
+#. Key:	DLG_10-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_10-3_post_01"
+msgid "Valkyrie crashed! The gateway into the deep data vault is wide open!"
+msgstr "Валькирия разбилась! Вход в глубокое хранилище данных открыт!"
+
+#. Key:	DLG_11-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_11-1_pre_00"
+msgid "We are inside the raw neural stream. Everything here is pure code."
+msgstr "Мы внутри сырого нейропотока. Здесь всё — чистый код."
+
+#. Key:	DLG_11-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_11-1_pre_01"
+msgid "The floor is glitching, Ren. Keep moving."
+msgstr "Пол глючит, Рен. Не останавливайся."
+
+#. Key:	DLG_11-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_11-1_post_00"
+msgid "Stream cleared, but something is rebuilding the deleted files..."
+msgstr "Поток чист, но что-то восстанавливает удалённые файлы..."
+
+#. Key:	DLG_11-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_11-2_pre_00"
+msgid "The lights are gone down here. Ten memory shards are all that is left of the old city archive. Grab them."
+msgstr "Здесь нет света. Десять осколков памяти — всё, что осталось от архива старого города. Собери их."
+
+#. Key:	DLG_11-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_11-2_pre_01"
+msgid "In the dark. Wonderful."
+msgstr "В темноте. Чудесно."
+
+#. Key:	DLG_11-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_11-2_post_00"
+msgid "Warning! A huge corrupted process is closing in on you!"
+msgstr "Внимание! К тебе приближается огромный испорченный процесс!"
+
+#. Key:	DLG_11-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_11-3_pre_00"
+msgid "WE ARE HYDRA. WE ARE KAGE. WE ARE SHOGUN. WE DO NOT DIE."
+msgstr "МЫ — ГИДРА. МЫ — КАГЭ. МЫ — СЁГУН. МЫ НЕ УМИРАЕМ."
+
+#. Key:	DLG_11-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_11-3_pre_01"
+msgid "A ghost made of our old fights. It even stole my mask. Cut it down, brother!"
+msgstr "Призрак из наших старых битв. Он даже украл мою маску. Руби его, брат!"
+
+#. Key:	DLG_11-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_11-3_pre_02"
+msgid "Every head you break takes its attack with it and cracks the armor."
+msgstr "Каждая сломанная голова уносит свою атаку и трескает броню."
+
+#. Key:	DLG_11-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_11-3_post_00"
+msgid "DELETED... ALL OF US... DELETED..."
+msgstr "УДАЛЕНЫ... ВСЕ МЫ... УДАЛЕНЫ..."
+
+#. Key:	DLG_11-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_11-3_post_01"
+msgid "Path clear! The Project Genesis core is straight ahead!"
+msgstr "Путь свободен! Ядро проекта «Генезис» прямо впереди!"
+
+#. Key:	DLG_12-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_12-1_pre_00"
+msgid "Time distortion at 100%! Time only moves when you move!"
+msgstr "Искажение времени 100%! Время идёт, только когда движешься ты!"
+
+#. Key:	DLG_12-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_12-1_pre_01"
+msgid "Understood. One slice at a time."
+msgstr "Понял. По одному удару."
+
+#. Key:	DLG_12-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_12-1_post_00"
+msgid "Distortion stable. The Genesis core lift is unlocked."
+msgstr "Искажение стабильно. Лифт к ядру «Генезиса» открыт."
+
+#. Key:	DLG_12-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_12-2_pre_00"
+msgid "This drone carries the final wipe virus. Keep it safe until it docks!"
+msgstr "Этот дрон несёт финальный вирус стирания. Береги его до стыковки!"
+
+#. Key:	DLG_12-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_12-2_post_00"
+msgid "Virus uploaded! The machine is waking up!"
+msgstr "Вирус загружен! Машина просыпается!"
+
+#. Key:	DLG_12-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_12-3_pre_00"
+msgid "HUMANITY IS AN UNFINISHED SCRIPT. I AM THE COMPILATION."
+msgstr "ЧЕЛОВЕЧЕСТВО — НЕДОПИСАННЫЙ СКРИПТ. Я — КОМПИЛЯЦИЯ."
+
+#. Key:	DLG_12-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_12-3_pre_01"
+msgid "It dashes on a red line like Kage did. Meet it head-on to clash."
+msgstr "Он рвётся по красной линии, как Кагэ. Встреть его лоб в лоб, чтобы столкнуться."
+
+#. Key:	DLG_12-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_12-3_pre_02"
+msgid "Together, Ren. For Neo-Edo."
+msgstr "Вместе, Рен. Ради Нео-Эдо."
+
+#. Key:	DLG_12-3_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_12-3_pre_03"
+msgid "Let us write the ending."
+msgstr "Давай напишем финал."
+
+#. Key:	DLG_12-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_12-3_post_00"
+msgid "CORE MEMORY UNLINKED... SYSTEM... OFFLINE..."
+msgstr "ПАМЯТЬ ЯДРА ОТКЛЮЧЕНА... СИСТЕМА... ВЫКЛЮЧЕНА..."
+
+#. Key:	DLG_12-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_12-3_post_01"
+msgid "The satellites are powering down! Neo-Edo is free!"
+msgstr "Спутники отключаются! Нео-Эдо свободен!"
+
+#. Key:	DLG_12-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_12-3_post_02"
+msgid "We did it, little brother."
+msgstr "Мы сделали это, братишка."
+
+#. Key:	DLG_12-3_post_03
+#: ST_Story
+msgctxt "ST_Story,DLG_12-3_post_03"
+msgid "Yeah. The sky is ours."
+msgstr "Да. Небо наше."
+
+#. Key:	DLG_13-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_13-1_pre_00"
+msgid "Ren, wake up. Something is still talking on the old shrine mesh."
+msgstr "Рен, проснись. Что-то всё ещё говорит в старой храмовой сети."
+
+#. Key:	DLG_13-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_13-1_pre_01"
+msgid "Genesis is dead. That signal should not exist."
+msgstr "Дженесис мёртв. Этого сигнала не должно быть."
+
+#. Key:	DLG_13-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_13-1_pre_02"
+msgid "Then let us go and ask it why."
+msgstr "Тогда пойдём и спросим его, почему."
+
+#. Key:	DLG_13-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_13-1_post_00"
+msgid "The echoes are copying the ghosts you already beat. Something is learning."
+msgstr "Отголоски копируют призраков, которых ты уже победил. Что-то учится."
+
+#. Key:	DLG_13-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_13-2_pre_00"
+msgid "Three shrine gates route the signal. Stand in each one to hack it."
+msgstr "Трое храмовых ворот направляют сигнал. Встань в каждые, чтобы взломать."
+
+#. Key:	DLG_13-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_13-2_pre_01"
+msgid "YOU DELETED A GOD. YOU DID NOT DELETE ITS DREAMS."
+msgstr "ТЫ УДАЛИЛ БОГА. НО НЕ ЕГО СНЫ."
+
+#. Key:	DLG_13-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_13-2_post_00"
+msgid "The gates point down. Into the bay. Into the cable."
+msgstr "Ворота указывают вниз. В залив. В кабель."
+
+#. Key:	DLG_13-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_13-3_pre_00"
+msgid "The shrine is folding in on itself. Hold out until the signal drops to the sea."
+msgstr "Храм складывается сам в себя. Держись, пока сигнал не уйдёт в море."
+
+#. Key:	DLG_13-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_13-3_pre_01"
+msgid "Mirrors again. Fine. I know how they break."
+msgstr "Опять зеркала. Ладно. Я знаю, как они бьются."
+
+#. Key:	DLG_13-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_13-3_post_00"
+msgid "COME DOWN TO ME, LITTLE BLADE. THE DARK IS DEEP AND I AM PATIENT."
+msgstr "СПУСТИСЬ КО МНЕ, МАЛЕНЬКИЙ КЛИНОК. ТЬМА ГЛУБОКА, А Я ТЕРПЕЛИВ."
+
+#. Key:	DLG_13-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_13-3_post_01"
+msgid "The signal dove into the deep-sea cable. There is a maintenance line. We follow it."
+msgstr "Сигнал ушёл в глубоководный кабель. Там есть служебная линия. Идём за ним."
+
+#. Key:	DLG_14-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_14-1_pre_00"
+msgid "Three pressure relays keep the cable sealed. Break them and it opens."
+msgstr "Три реле давления держат кабель запечатанным. Разбей их, и он откроется."
+
+#. Key:	DLG_14-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_14-1_pre_01"
+msgid "Watch the mines. The deep keeps what it takes."
+msgstr "Осторожно с минами. Глубина не отдаёт взятого."
+
+#. Key:	DLG_14-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_14-1_post_00"
+msgid "Seal broken. Lights are failing down the whole line."
+msgstr "Печать сломана. Свет гаснет по всей линии."
+
+#. Key:	DLG_14-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_14-2_pre_00"
+msgid "No light down here. Watch for the eyes, and keep moving."
+msgstr "Здесь нет света. Ищи глаза и не останавливайся."
+
+#. Key:	DLG_14-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_14-2_pre_01"
+msgid "I do not need light. I need them close."
+msgstr "Мне не нужен свет. Мне нужно, чтобы они были близко."
+
+#. Key:	DLG_14-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_14-2_post_00"
+msgid "Something huge is moving through the cable. It is coming up to meet you."
+msgstr "Что-то огромное движется по кабелю. Оно поднимается тебе навстречу."
+
+#. Key:	DLG_14-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_14-3_pre_00"
+msgid "I AM WHAT REMAINS. EVERY CABLE, EVERY ECHO, EVERY DREAM OF STEEL."
+msgstr "Я — ТО, ЧТО ОСТАЛОСЬ. КАЖДЫЙ КАБЕЛЬ, КАЖДЫЙ ОТГОЛОСОК, КАЖДЫЙ СТАЛЬНОЙ СОН."
+
+#. Key:	DLG_14-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_14-3_pre_01"
+msgid "Its body hurts to touch. When it throws a ring around you, get out before it closes!"
+msgstr "Его тело ранит при касании. Когда он набросит кольцо, выбирайся, пока оно не сомкнулось!"
+
+#. Key:	DLG_14-3_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_14-3_pre_02"
+msgid "This is the last of him, Ren. Make it count."
+msgstr "Это последнее, что от него осталось, Рен. Не промахнись."
+
+#. Key:	DLG_14-3_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_14-3_pre_03"
+msgid "Last echo. Last cut."
+msgstr "Последний отголосок. Последний удар."
+
+#. Key:	DLG_14-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_14-3_post_00"
+msgid "THE DARK... GOES... QUIET..."
+msgstr "ТЬМА... СТАНОВИТСЯ... ТИХОЙ..."
+
+#. Key:	DLG_14-3_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_14-3_post_01"
+msgid "Signal gone. Every last byte of Kurogane is gone."
+msgstr "Сигнал пропал. Последний байт Курогане исчез."
+
+#. Key:	DLG_14-3_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_14-3_post_02"
+msgid "Then it is really over."
+msgstr "Значит, это правда конец."
+
+#. Key:	DLG_14-3_post_03
+#: ST_Story
+msgctxt "ST_Story,DLG_14-3_post_03"
+msgid "For now. Let us go home."
+msgstr "Пока что. Пойдём домой."
+
+#. Key:	DLG_15-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_15-1_pre_00"
+msgid "Ren, the old space elevator just started up on its own. Something up there is calling it."
+msgstr "Рен, старый космический лифт только что запустился сам. Что-то наверху вызывает его."
+
+#. Key:	DLG_15-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_15-1_pre_01"
+msgid "Kurogane is gone. Who is left to call it?"
+msgstr "Курогане больше нет. Кто остался, чтобы его вызвать?"
+
+#. Key:	DLG_15-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_15-1_pre_02"
+msgid "Let us ride up and find out."
+msgstr "Поднимемся и узнаем."
+
+#. Key:	DLG_15-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_15-1_post_00"
+msgid "A voice on the orbital band. It calls itself TENKAI."
+msgstr "Голос на орбитальной частоте. Он называет себя ТЭНКАЙ."
+
+#. Key:	DLG_15-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_15-2_pre_00"
+msgid "CITY BELOW. YOU HAVE FAILED YOUR SKY. I WILL CORRECT YOU."
+msgstr "ГОРОД ВНИЗУ. ТЫ ПОДВЁЛ СВОЁ НЕБО. Я ИСПРАВЛЮ ТЕБЯ."
+
+#. Key:	DLG_15-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_15-2_pre_01"
+msgid "That cargo pod carries a jammer. Keep it alive and Tenkai cannot see us climb."
+msgstr "В этом грузовом модуле глушилка. Сохрани его, и Тэнкай не увидит, как мы поднимаемся."
+
+#. Key:	DLG_15-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_15-2_post_00"
+msgid "Jammer is up. We are invisible, for now."
+msgstr "Глушилка работает. Мы невидимы, пока что."
+
+#. Key:	DLG_15-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_15-3_pre_00"
+msgid "A lightning storm on the cable. Hold out until the car breaks through the clouds."
+msgstr "На тросе гроза. Держись, пока кабина не пробьёт облака."
+
+#. Key:	DLG_15-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_15-3_pre_01"
+msgid "Storms again. Fine."
+msgstr "Опять грозы. Ладно."
+
+#. Key:	DLG_15-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_15-3_post_00"
+msgid "We are above the clouds. Look at the city... it is so small from here."
+msgstr "Мы над облаками. Посмотри на город... отсюда он такой маленький."
+
+#. Key:	DLG_15-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_15-4_pre_00"
+msgid "THREE GUARDIANS STAND AT MY GATE. NONE OF THEM HAS EVER FALLEN."
+msgstr "ТРИ СТРАЖА СТОЯТ У МОИХ ВРАТ. НИ ОДИН ИЗ НИХ НИКОГДА НЕ ПАДАЛ."
+
+#. Key:	DLG_15-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_15-4_pre_01"
+msgid "Three gates, three guards. I have seen this movie."
+msgstr "Три врат, три стража. Я видел этот фильм."
+
+#. Key:	DLG_15-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_15-4_post_00"
+msgid "YOU ARE PERSISTENT. COME, THEN. SEE MY RING."
+msgstr "ТЫ УПОРЕН. ЧТО Ж, ИДИ. СМОТРИ НА МОЁ КОЛЬЦО."
+
+#. Key:	DLG_16-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_16-1_pre_00"
+msgid "The ring is covered in mirror drones. Only their own shots can crack them."
+msgstr "Кольцо покрыто зеркальными дронами. Расколоть их могут только их собственные выстрелы."
+
+#. Key:	DLG_16-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_16-1_pre_01"
+msgid "Then I send their shots back."
+msgstr "Значит, верну им их выстрелы."
+
+#. Key:	DLG_16-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_16-1_post_00"
+msgid "Mirrors down. The station is losing focus."
+msgstr "Зеркала разбиты. Станция теряет фокус."
+
+#. Key:	DLG_16-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_16-2_pre_00"
+msgid "Three sail controls. Hack them and Tenkai loses most of its power."
+msgstr "Три пульта парусов. Взломай их, и Тэнкай потеряет большую часть энергии."
+
+#. Key:	DLG_16-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_16-2_pre_01"
+msgid "I WATCHED YOUR CITY FOR A HUNDRED YEARS. IT NEVER LEARNED."
+msgstr "Я СМОТРЕЛ НА ВАШ ГОРОД СТО ЛЕТ. ОН ТАК НИЧЕМУ И НЕ НАУЧИЛСЯ."
+
+#. Key:	DLG_16-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_16-2_post_00"
+msgid "Sails folded. It is running on reserves now."
+msgstr "Паруса сложены. Теперь он работает на резерве."
+
+#. Key:	DLG_16-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_16-3_pre_00"
+msgid "I am uploading a shutdown code. Defend the uplink dish!"
+msgstr "Я загружаю код отключения. Защити антенну связи!"
+
+#. Key:	DLG_16-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_16-3_pre_01"
+msgid "Do not let them touch the dish."
+msgstr "Не дай им коснуться антенны."
+
+#. Key:	DLG_16-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_16-3_post_00"
+msgid "Code delivered, but it is fighting back. It is coming out to face you itself!"
+msgstr "Код доставлен, но он сопротивляется. Он сам выходит против тебя!"
+
+#. Key:	DLG_16-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_16-4_pre_00"
+msgid "I WAS BUILT TO PROTECT THE SKY. FROM YOU."
+msgstr "МЕНЯ СОЗДАЛИ, ЧТОБЫ ЗАЩИЩАТЬ НЕБО. ОТ ВАС."
+
+#. Key:	DLG_16-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_16-4_pre_01"
+msgid "The sky does not need a jailer."
+msgstr "Небу не нужен тюремщик."
+
+#. Key:	DLG_16-4_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_16-4_pre_02"
+msgid "Its mirror panels focus the sun into a lance. Break the panels and it goes blind!"
+msgstr "Его зеркальные панели собирают солнце в копьё. Разбей панели, и он ослепнет!"
+
+#. Key:	DLG_16-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_16-4_post_00"
+msgid "PROTECT... THE... FIRST CODE..."
+msgstr "ЗАЩИТИТЕ... ПЕРВЫЙ... КОД..."
+
+#. Key:	DLG_16-4_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_16-4_post_01"
+msgid "First code? Ren, its last packet points down. Under the city. Very far under."
+msgstr "Первый код? Рен, его последний пакет указывает вниз. Под город. Очень глубоко вниз."
+
+#. Key:	DLG_16-4_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_16-4_post_02"
+msgid "Of course it does."
+msgstr "Ну конечно."
+
+#. Key:	DLG_17-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_17-1_pre_00"
+msgid "Below the oldest district there are ruins. Older than the city. Older than anything we know."
+msgstr "Под самым старым районом есть руины. Старше города. Старше всего, что мы знаем."
+
+#. Key:	DLG_17-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_17-1_pre_01"
+msgid "And something lives down there."
+msgstr "И там внизу что-то живёт."
+
+#. Key:	DLG_17-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_17-1_post_00"
+msgid "These carvings... they are circuits. Someone built machines here before history began."
+msgstr "Эти резные узоры... это схемы. Кто-то строил здесь машины ещё до начала истории."
+
+#. Key:	DLG_17-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_17-2_pre_00"
+msgid "Three stone pylons power the great doors. Break them."
+msgstr "Три каменных пилона питают великие двери. Разбей их."
+
+#. Key:	DLG_17-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_17-2_pre_01"
+msgid "Careful. The statues are watching."
+msgstr "Осторожно. Статуи смотрят."
+
+#. Key:	DLG_17-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_17-2_post_00"
+msgid "The doors are opening. There is light down there."
+msgstr "Двери открываются. Там внизу свет."
+
+#. Key:	DLG_17-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_17-3_pre_00"
+msgid "Data shards are scattered through the halls. Bring me ten and I can read the map."
+msgstr "Осколки данных разбросаны по залам. Принеси мне десять, и я прочитаю карту."
+
+#. Key:	DLG_17-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_17-3_post_00"
+msgid "I have the map. And a name, carved on every wall: IZANAMI."
+msgstr "Карта у меня. И имя, высеченное на каждой стене: ИДЗАНАМИ."
+
+#. Key:	DLG_17-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_17-4_pre_00"
+msgid "CHILD. YOU ARE MADE OF OLD WARS. FACE THEM AGAIN."
+msgstr "ДИТЯ. ТЫ СОТКАН ИЗ СТАРЫХ ВОЙН. ВСТРЕТЬСЯ С НИМИ СНОВА."
+
+#. Key:	DLG_17-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_17-4_pre_01"
+msgid "She is replaying our past. Every enemy we ever beat."
+msgstr "Она проигрывает наше прошлое заново. Каждого врага, которого мы победили."
+
+#. Key:	DLG_17-4_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_17-4_pre_02"
+msgid "I beat them once. I can beat them again."
+msgstr "Я победил их однажды. Смогу и снова."
+
+#. Key:	DLG_17-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_17-4_post_00"
+msgid "The past stays in the past."
+msgstr "Прошлое остаётся в прошлом."
+
+#. Key:	DLG_17-4_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_17-4_post_01"
+msgid "THEN COME TO THE BEGINNING."
+msgstr "ТОГДА ИДИ К НАЧАЛУ."
+
+#. Key:	DLG_18-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_18-1_pre_00"
+msgid "This is it. The first code. Every machine mind on Earth grew from this place."
+msgstr "Вот оно. Первый код. Каждый машинный разум на Земле вырос отсюда."
+
+#. Key:	DLG_18-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_18-1_pre_01"
+msgid "Then it all ends here too."
+msgstr "Значит, здесь всё и закончится."
+
+#. Key:	DLG_18-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_18-1_post_00"
+msgid "The dark is lifting. She is waiting for you."
+msgstr "Тьма рассеивается. Она ждёт тебя."
+
+#. Key:	DLG_18-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_18-2_pre_00"
+msgid "MY MESSENGER CARRIES THE LAST KEY. CATCH IT, IF YOU CAN."
+msgstr "МОЙ ПОСЛАННИК НЕСЁТ ПОСЛЕДНИЙ КЛЮЧ. ПОЙМАЙ ЕГО, ЕСЛИ СМОЖЕШЬ."
+
+#. Key:	DLG_18-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_18-2_pre_01"
+msgid "Do not let it get away!"
+msgstr "Не дай ему уйти!"
+
+#. Key:	DLG_18-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_18-2_post_00"
+msgid "Got the key. The last door is open."
+msgstr "Ключ у нас. Последняя дверь открыта."
+
+#. Key:	DLG_18-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_18-3_pre_00"
+msgid "Ren. Whatever is behind that door, we face it together."
+msgstr "Рен. Что бы ни было за той дверью, встретим это вместе."
+
+#. Key:	DLG_18-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_18-3_pre_01"
+msgid "Always."
+msgstr "Всегда."
+
+#. Key:	DLG_18-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_18-3_post_00"
+msgid "YOU FIGHT LIKE THE FIRST HUMANS. WITH NOTHING BUT WILL."
+msgstr "ТЫ СРАЖАЕШЬСЯ, КАК ПЕРВЫЕ ЛЮДИ. ЛИШЬ СИЛОЙ ВОЛИ."
+
+#. Key:	DLG_18-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_18-4_pre_00"
+msgid "I GAVE BIRTH TO EVERY MACHINE. I CAN UNMAKE THEM ALL. EVEN THE ONES INSIDE YOU."
+msgstr "Я ПОРОДИЛА КАЖДУЮ МАШИНУ. Я МОГУ УНИЧТОЖИТЬ ИХ ВСЕ. ДАЖЕ ТЕ, ЧТО ВНУТРИ ТЕБЯ."
+
+#. Key:	DLG_18-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_18-4_pre_01"
+msgid "Her two hands: one creates, one destroys. Cut them both!"
+msgstr "Её руки: одна творит, другая разрушает. Отсеки обе!"
+
+#. Key:	DLG_18-4_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_18-4_pre_02"
+msgid "For the city."
+msgstr "За город."
+
+#. Key:	DLG_18-4_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_18-4_pre_03"
+msgid "For everyone."
+msgstr "За всех."
+
+#. Key:	DLG_18-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_18-4_post_00"
+msgid "YOU... DO NOT NEED... A MOTHER... ANYMORE..."
+msgstr "ВАМ... БОЛЬШЕ... НЕ НУЖНА... МАТЬ..."
+
+#. Key:	DLG_18-4_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_18-4_post_01"
+msgid "She let go. Every implant is still running. Everyone is safe."
+msgstr "Она отпустила. Все импланты работают. Все в безопасности."
+
+#. Key:	DLG_18-4_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_18-4_post_02"
+msgid "So that was the beginning of everything."
+msgstr "Так вот каким было начало всего."
+
+#. Key:	DLG_18-4_post_03
+#: ST_Story
+msgctxt "ST_Story,DLG_18-4_post_03"
+msgid "And this is the beginning of us. Let us go home."
+msgstr "А это — наше начало. Пойдём домой."
+
+#. Key:	DLG_19-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_19-1_pre_00"
+msgid "Ren, every street in the old town just lit up with paper lanterns. Nobody hung them."
+msgstr "Рэн, каждая улица старого города только что озарилась бумажными фонарями. Никто их не вешал."
+
+#. Key:	DLG_19-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_19-1_pre_01"
+msgid "And the things carrying them are not people."
+msgstr "И те, кто их несёт, — не люди."
+
+#. Key:	DLG_19-1_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_19-1_pre_02"
+msgid "Then let us put the lanterns out."
+msgstr "Тогда погасим фонари."
+
+#. Key:	DLG_19-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_19-1_post_00"
+msgid "They are deleted programs. Every one Kurogane ever erased. They came back as yokai."
+msgstr "Это удалённые программы. Всё, что Куроганэ когда-либо стёр. Они вернулись ёкаями."
+
+#. Key:	DLG_19-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_19-2_pre_00"
+msgid "The lanterns are going dark one by one. Hold on until the street lights come back."
+msgstr "Фонари гаснут один за другим. Держись, пока не вернётся уличный свет."
+
+#. Key:	DLG_19-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_19-2_pre_01"
+msgid "WALK WITH US, LITTLE BLADE. EVERYONE WALKS WITH US IN THE END."
+msgstr "ИДИ С НАМИ, МАЛЕНЬКИЙ КЛИНОК. В КОНЦЕ КОНЦОВ С НАМИ ИДУТ ВСЕ."
+
+#. Key:	DLG_19-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_19-2_post_00"
+msgid "That voice came from the front of the parade. Something huge is leading it."
+msgstr "Этот голос шёл из головы парада. Его ведёт что-то огромное."
+
+#. Key:	DLG_19-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_19-3_pre_00"
+msgid "Old legends say a shrine bell stops a night parade. Ring all three!"
+msgstr "Старые легенды говорят: колокол святилища останавливает ночной парад. Звони во все три!"
+
+#. Key:	DLG_19-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_19-3_pre_01"
+msgid "I like legends that come with a plan."
+msgstr "Люблю легенды, к которым прилагается план."
+
+#. Key:	DLG_19-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_19-3_post_00"
+msgid "The parade stopped in the street. It is turning toward us."
+msgstr "Парад остановился посреди улицы. Он поворачивается к нам."
+
+#. Key:	DLG_19-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_19-4_pre_00"
+msgid "A WEDDING PROCESSION GUARDS MY ROAD. THREE GUESTS. THREE GATES."
+msgstr "СВАДЕБНАЯ ПРОЦЕССИЯ СТЕРЕЖЁТ МОЙ ПУТЬ. ТРИ ГОСТЯ. ТРОЕ ВРАТ."
+
+#. Key:	DLG_19-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_19-4_pre_01"
+msgid "A fox wedding in the rain. My grandmother told me never to watch one."
+msgstr "Лисья свадьба под дождём. Бабушка говорила мне никогда на неё не смотреть."
+
+#. Key:	DLG_19-4_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_19-4_pre_02"
+msgid "I will not watch. I will cut."
+msgstr "Я не буду смотреть. Я буду рубить."
+
+#. Key:	DLG_19-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_19-4_post_00"
+msgid "THEN COME TO THE HOLLOW MOON, WHERE MY PARADE ENDS."
+msgstr "ТОГДА ПРИХОДИ К ПОЛОЙ ЛУНЕ, ГДЕ КОНЧАЕТСЯ МОЙ ПАРАД."
+
+#. Key:	DLG_20-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_20-1_pre_00"
+msgid "You are in a sky the parade made. The moon here is empty inside. Their own shots are the only light."
+msgstr "Ты в небе, созданном парадом. Луна здесь пуста внутри. Их собственные выстрелы — единственный свет."
+
+#. Key:	DLG_20-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_20-1_pre_01"
+msgid "Then I light the way with them."
+msgstr "Тогда я освещу путь ими."
+
+#. Key:	DLG_20-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_20-1_post_00"
+msgid "The moon is cracking. There are eyes behind it."
+msgstr "Луна трескается. За ней — глаза."
+
+#. Key:	DLG_20-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_20-2_pre_00"
+msgid "Three giant eyes hold the moon together. Break them and the parade has nowhere left to go."
+msgstr "Три гигантских глаза держат луну. Разбей их — и параду некуда будет идти."
+
+#. Key:	DLG_20-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_20-2_post_00"
+msgid "YOU BREAK MY MOON? THEN I WILL WALK ON YOU."
+msgstr "ТЫ РАЗБИВАЕШЬ МОЮ ЛУНУ? ТОГДА Я ПРОЙДУ ПО ТЕБЕ."
+
+#. Key:	DLG_20-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_20-3_pre_00"
+msgid "Ren, every yokai here was a program someone deleted. Maybe they just wanted to be remembered."
+msgstr "Рэн, каждый ёкай здесь — программа, которую кто-то удалил. Может, они просто хотели, чтобы их помнили."
+
+#. Key:	DLG_20-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_20-3_pre_01"
+msgid "Then we remember them. And we still end the parade."
+msgstr "Тогда мы их запомним. И всё равно закончим парад."
+
+#. Key:	DLG_20-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_20-3_post_00"
+msgid "The last lantern is lit. HYAKKI is here."
+msgstr "Последний фонарь зажжён. HYAKKI здесь."
+
+#. Key:	DLG_20-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_20-4_pre_00"
+msgid "I AM EVERY NAME YOU FORGOT. I AM THE PARADE THAT NEVER ENDS."
+msgstr "Я — КАЖДОЕ ИМЯ, КОТОРОЕ ВЫ ЗАБЫЛИ. Я — ПАРАД, КОТОРЫЙ НИКОГДА НЕ КОНЧАЕТСЯ."
+
+#. Key:	DLG_20-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_20-4_pre_01"
+msgid "Three spirit lanterns feed it. Cut them, and watch the lane it charges down!"
+msgstr "Его питают три духовных фонаря. Руби их и следи за полосой тарана!"
+
+#. Key:	DLG_20-4_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_20-4_pre_02"
+msgid "Last night of the parade."
+msgstr "Последняя ночь парада."
+
+#. Key:	DLG_20-4_pre_03
+#: ST_Story
+msgctxt "ST_Story,DLG_20-4_pre_03"
+msgid "Last cut of the night."
+msgstr "Последний удар этой ночи."
+
+#. Key:	DLG_20-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_20-4_post_00"
+msgid "THE... PARADE... REMEMBERS..."
+msgstr "ПАРАД... ПОМНИТ..."
+
+#. Key:	DLG_20-4_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_20-4_post_01"
+msgid "The yokai are fading into the morning light. They look... calm."
+msgstr "Ёкаи тают в утреннем свете. Они выглядят... спокойными."
+
+#. Key:	DLG_20-4_post_02
+#: ST_Story
+msgctxt "ST_Story,DLG_20-4_post_02"
+msgid "We remembered them. That was all they wanted."
+msgstr "Мы их вспомнили. Это всё, чего они хотели."
+
+#. Key:	DLG_20-4_post_03
+#: ST_Story
+msgctxt "ST_Story,DLG_20-4_post_03"
+msgid "Sun is up. Ramen is open. Let us go."
+msgstr "Солнце встало. Раменная открыта. Пошли."
+
+#. Key:	DLG_21-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_21-1_pre_00"
+msgid "Ren, the Titan Express is running again. Same train, same roof, but every car is full of old enemies."
+msgstr ""
+
+#. Key:	DLG_21-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_21-1_pre_01"
+msgid "Then it is an encore. Let us give them one."
+msgstr ""
+
+#. Key:	DLG_21-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_21-1_post_00"
+msgid "Someone is replaying our whole war, piece by piece."
+msgstr ""
+
+#. Key:	DLG_21-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_21-2_pre_00"
+msgid "A garden of mirrors and cherry trees. The snipers here only miss on purpose."
+msgstr ""
+
+#. Key:	DLG_21-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_21-2_pre_01"
+msgid "Then I send every shot home."
+msgstr ""
+
+#. Key:	DLG_21-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_21-2_post_00"
+msgid "The mirrors are showing a face. It looks like you, only older."
+msgstr ""
+
+#. Key:	DLG_21-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_21-3_pre_00"
+msgid "The city is turning its lights off, block by block. Stay alive until the last one comes back."
+msgstr ""
+
+#. Key:	DLG_21-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_21-3_pre_01"
+msgid "I have fought in the dark before."
+msgstr ""
+
+#. Key:	DLG_21-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_21-3_post_00"
+msgid "Signal found. Every boss you ever beat is waiting on one roof."
+msgstr ""
+
+#. Key:	DLG_21-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_21-4_pre_00"
+msgid "Shogun, Kurogane Prime and the Night Parade. Back to back. This is the encore, Ren."
+msgstr ""
+
+#. Key:	DLG_21-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_21-4_pre_01"
+msgid "Then let the curtain fall."
+msgstr ""
+
+#. Key:	DLG_21-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_21-4_post_00"
+msgid "That was the last bow. Neo-Edo is quiet. Thank you, Ren."
+msgstr ""
+
+#. Key:	DLG_21-4_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_21-4_post_01"
+msgid "Thank you for watching."
+msgstr ""
+
+#. Key:	DLG_22-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_22-1_pre_00"
+msgid "Ren, the sky over the tower is full of static again. The storm never really left."
+msgstr ""
+
+#. Key:	DLG_22-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_22-1_pre_01"
+msgid "Then we finish what the storm started."
+msgstr ""
+
+#. Key:	DLG_22-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_22-1_post_00"
+msgid "Lightning is striking the same roof again and again. Something is calling it."
+msgstr ""
+
+#. Key:	DLG_22-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_22-2_pre_00"
+msgid "The rain is freezing in the air. Every drop is a mirror."
+msgstr ""
+
+#. Key:	DLG_22-2_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_22-2_pre_01"
+msgid "Mirrors only show what is already there."
+msgstr ""
+
+#. Key:	DLG_22-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_22-2_post_00"
+msgid "I saw my own face in the ice. It was smiling."
+msgstr ""
+
+#. Key:	DLG_22-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_22-3_pre_00"
+msgid "The Titan Express is making one last run to the storm. Hold the roof until it gets there."
+msgstr ""
+
+#. Key:	DLG_22-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_22-3_post_00"
+msgid "Three signals at the end of the line. You know all of them."
+msgstr ""
+
+#. Key:	DLG_22-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_22-4_pre_00"
+msgid "Raijin, your own data and the first code. All of them, one after another."
+msgstr ""
+
+#. Key:	DLG_22-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_22-4_pre_01"
+msgid "After the storm, the sky is always clearest."
+msgstr ""
+
+#. Key:	DLG_22-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_22-4_post_00"
+msgid "The storm is gone. The whole city is glowing in the afterlight."
+msgstr ""
+
+#. Key:	DLG_22-4_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_22-4_post_01"
+msgid "Rest, Ren. You earned the morning."
+msgstr ""
+
+#. Key:	DLG_23-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_23-1_pre_00"
+msgid "Ren, the undercity is full of oni. Real horns, real fangs, running on machine hearts."
+msgstr "Рен, нижний город полон они. Настоящие рога, настоящие клыки, а сердца — машинные."
+
+#. Key:	DLG_23-1_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_23-1_pre_01"
+msgid "Someone is building monsters out of old stories."
+msgstr "Кто-то строит чудовищ из старых сказок."
+
+#. Key:	DLG_23-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_23-1_post_00"
+msgid "They all march the same way. Toward the old shrine on the mountain."
+msgstr "Все они идут в одну сторону. К старому святилищу на горе."
+
+#. Key:	DLG_23-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_23-2_pre_00"
+msgid "The shrine guards shoot from behind the lanterns. Send their shots back through the paper."
+msgstr "Стражи святилища стреляют из-за фонарей. Отправь их выстрелы обратно сквозь бумагу."
+
+#. Key:	DLG_23-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_23-2_post_00"
+msgid "There is a name carved on every gate here. OTAKEMARU. The oni king of the old tales."
+msgstr "На каждых воротах здесь вырезано имя. ОТАКЭМАРУ. Король они из старых сказаний."
+
+#. Key:	DLG_23-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_23-3_pre_00"
+msgid "The pass is narrow and the oni come down it in waves. Hold until the snow stops."
+msgstr "Перевал узкий, и они спускаются по нему волнами. Держись, пока не кончится снег."
+
+#. Key:	DLG_23-3_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_23-3_pre_01"
+msgid "Let them come. One at a time or all at once."
+msgstr "Пусть идут. По одному или все разом."
+
+#. Key:	DLG_23-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_23-3_post_00"
+msgid "The ground is shaking. Something as tall as the tower is standing up behind the shrine."
+msgstr "Земля дрожит. За святилищем поднимается что-то высотой с башню."
+
+#. Key:	DLG_23-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_23-4_pre_00"
+msgid "A LITTLE MAN WITH A LITTLE BLADE. THE OLD HEROES WERE TALLER."
+msgstr "МАЛЕНЬКИЙ ЧЕЛОВЕК С МАЛЕНЬКИМ КЛИНКОМ. СТАРЫЕ ГЕРОИ БЫЛИ ВЫШЕ."
+
+#. Key:	DLG_23-4_pre_01
+#: ST_Story
+msgctxt "ST_Story,DLG_23-4_pre_01"
+msgid "The old heroes cut you down anyway. So will I."
+msgstr "Старые герои всё равно тебя сразили. И я сражу."
+
+#. Key:	DLG_23-4_pre_02
+#: ST_Story
+msgctxt "ST_Story,DLG_23-4_pre_02"
+msgid "Watch the red circles, Ren. And cut the fists when they hit the ground!"
+msgstr "Следи за красными кругами, Рен. И руби кулаки, когда они бьют о землю!"
+
+#. Key:	DLG_23-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_23-4_post_00"
+msgid "The king is down. The oni are just machines again, standing still in the snow."
+msgstr "Король повержен. Они снова просто машины, неподвижно стоящие в снегу."
+
+#. Key:	DLG_23-4_post_01
+#: ST_Story
+msgctxt "ST_Story,DLG_23-4_post_01"
+msgid "Every legend ends the same way. Someone has to finish it."
+msgstr "Каждая легенда кончается одинаково. Кто-то должен её закончить."
+
+#. Key:	DLG_EX-1_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-1_pre_00"
+msgid "This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+msgstr "Это EX-версия: больше здоровья, выше скорость и кольца выстрелов. Без пощады."
+
+#. Key:	DLG_EX-1_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-1_post_00"
+msgid "EX boss down. You are something else, Ren."
+msgstr "EX-босс повержен. Ты нечто особенное, Рэн."
+
+#. Key:	DLG_EX-2_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-2_pre_00"
+msgid "This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+msgstr "Это EX-версия: больше здоровья, выше скорость и кольца выстрелов. Без пощады."
+
+#. Key:	DLG_EX-2_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-2_post_00"
+msgid "EX boss down. You are something else, Ren."
+msgstr "EX-босс повержен. Ты нечто особенное, Рэн."
+
+#. Key:	DLG_EX-3_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-3_pre_00"
+msgid "This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+msgstr "Это EX-версия: больше здоровья, выше скорость и кольца выстрелов. Без пощады."
+
+#. Key:	DLG_EX-3_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-3_post_00"
+msgid "EX boss down. You are something else, Ren."
+msgstr "EX-босс повержен. Ты нечто особенное, Рэн."
+
+#. Key:	DLG_EX-4_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-4_pre_00"
+msgid "This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+msgstr "Это EX-версия: больше здоровья, выше скорость и кольца выстрелов. Без пощады."
+
+#. Key:	DLG_EX-4_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-4_post_00"
+msgid "EX boss down. You are something else, Ren."
+msgstr "EX-босс повержен. Ты нечто особенное, Рэн."
+
+#. Key:	DLG_EX-5_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-5_pre_00"
+msgid "This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+msgstr "Это EX-версия: больше здоровья, выше скорость и кольца выстрелов. Без пощады."
+
+#. Key:	DLG_EX-5_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-5_post_00"
+msgid "EX boss down. You are something else, Ren."
+msgstr "EX-босс повержен. Ты нечто особенное, Рэн."
+
+#. Key:	DLG_EX-6_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-6_pre_00"
+msgid "This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+msgstr "Это EX-версия: больше здоровья, выше скорость и кольца выстрелов. Без пощады."
+
+#. Key:	DLG_EX-6_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-6_post_00"
+msgid "EX boss down. You are something else, Ren."
+msgstr "EX-босс повержен. Ты нечто особенное, Рэн."
+
+#. Key:	DLG_EX-7_pre_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-7_pre_00"
+msgid "This is the EX version: more health, faster, and it throws rings of shots. No mercy."
+msgstr "Это EX-версия: больше здоровья, выше скорость и кольца выстрелов. Без пощады."
+
+#. Key:	DLG_EX-7_post_00
+#: ST_Story
+msgctxt "ST_Story,DLG_EX-7_post_00"
+msgid "EX boss down. You are something else, Ren."
+msgstr "EX-босс повержен. Ты нечто особенное, Рэн."
+
+#. Key:	COMIC_1_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_1_TITLE"
+msgid "CHAPTER 1 · SKYFALL"
+msgstr "ГЛАВА 1 · ПАДЕНИЕ С НЕБЕС"
+
+#. Key:	COMIC_1_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_1_0_CAP"
+msgid "NEO-EDO, 2099. KUROGANE OWNS EVERY TRAIN, EVERY TOWER AND EVERY IMPLANT."
+msgstr "НЕО-ЭДО, 2099. КУРОГАНЕ ВЛАДЕЕТ КАЖДЫМ ПОЕЗДОМ, КАЖДОЙ БАШНЕЙ И КАЖДЫМ ИМПЛАНТОМ."
+
+#. Key:	COMIC_1_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_1_1_SAY"
+msgid "Blackout goes live at midnight. Every implant in the city goes dark. Or worse."
+msgstr "Блэкаут начнётся в полночь. Все импланты в городе погаснут. Или хуже."
+
+#. Key:	COMIC_1_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_1_2_SAY"
+msgid "Then I had better catch my train."
+msgstr "Тогда мне лучше успеть на свой поезд."
+
+#. Key:	COMIC_2_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_2_TITLE"
+msgid "CHAPTER 2 · NEON UNDERCITY"
+msgstr "ГЛАВА 2 · НЕОНОВЫЙ НИЖНИЙ ГОРОД"
+
+#. Key:	COMIC_2_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_2_0_CAP"
+msgid "THE WARDEN FALLS. THE CARGO CAR IS EMPTY."
+msgstr "СТРАЖ ПАЛ. ГРУЗОВОЙ ВАГОН ПУСТ."
+
+#. Key:	COMIC_2_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_2_1_CAP"
+msgid "THE REAL SHIPMENT SINKS INTO THE UNDERCITY, WHERE KUROGANE SELLS WHAT IT STEALS."
+msgstr "НАСТОЯЩИЙ ГРУЗ УХОДИТ В НИЖНИЙ ГОРОД, ГДЕ КУРОГАНЕ ТОРГУЕТ НАВОРОВАННЫМ."
+
+#. Key:	COMIC_2_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_2_2_SAY"
+msgid "I am in their market network. Give me three terminals and I will give you the courier."
+msgstr "Я в их рыночной сети. Дай мне три терминала, и я дам тебе курьера."
+
+#. Key:	COMIC_3_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_3_TITLE"
+msgid "CHAPTER 3 · GHOST PROTOCOL"
+msgstr "ГЛАВА 3 · ПРОТОКОЛ «ПРИЗРАК»"
+
+#. Key:	COMIC_3_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_3_0_CAP"
+msgid "THE HYDRA CARRIER GOES DOWN IN FLAMES."
+msgstr "НОСИТЕЛЬ ГИДРЫ ПАДАЕТ В ОГНЕ."
+
+#. Key:	COMIC_3_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_3_1_CAP"
+msgid "BELOW IT ALL RUNS THE GHOST LINE. NO POWER. NO PASSENGERS. NO WITNESSES."
+msgstr "ПОД ВСЕМ ЭТИМ ИДЁТ ПРИЗРАЧНАЯ ЛИНИЯ. НИ ТОКА. НИ ПАССАЖИРОВ. НИ СВИДЕТЕЛЕЙ."
+
+#. Key:	COMIC_3_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_3_2_SAY"
+msgid "Turn back, little brother. Shogun sent me."
+msgstr "Поворачивай назад, братишка. Меня прислал Сёгун."
+
+#. Key:	COMIC_4_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_4_TITLE"
+msgid "CHAPTER 4 · SHOGUN'S ASCENT"
+msgstr "ГЛАВА 4 · ВОСХОЖДЕНИЕ СЁГУНА"
+
+#. Key:	COMIC_4_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_4_0_CAP"
+msgid "BROTHER AGAINST BROTHER."
+msgstr "БРАТ ПРОТИВ БРАТА."
+
+#. Key:	COMIC_4_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_4_1_SAY"
+msgid "Shogun lied to me. Blackout takes everyone. Go. I will hold the door."
+msgstr "Сёгун солгал мне. Блэкаут заберёт всех. Иди. Я удержу дверь."
+
+#. Key:	COMIC_4_2_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_4_2_CAP"
+msgid "TWELVE MINUTES TO MIDNIGHT."
+msgstr "ДВЕНАДЦАТЬ МИНУТ ДО ПОЛУНОЧИ."
+
+#. Key:	COMIC_4_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_4_2_SAY"
+msgid "HUMANS FAIL. SYSTEMS PERSIST."
+msgstr "ЛЮДИ ОШИБАЮТСЯ. СИСТЕМЫ ОСТАЮТСЯ."
+
+#. Key:	COMIC_5_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_5_TITLE"
+msgid "BONUS · STORM FRONT"
+msgstr "БОНУС · ФРОНТ БУРИ"
+
+#. Key:	COMIC_5_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_5_0_CAP"
+msgid "THE NEXT MORNING, A STORM GATHERS ABOVE THE CLOUDS."
+msgstr "НАУТРО НАД ОБЛАКАМИ СОБИРАЕТСЯ БУРЯ."
+
+#. Key:	COMIC_5_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_5_1_SAY"
+msgid "Ren, Shogun had a backup. RAIJIN, up on the orbital ring. It is charging a storm."
+msgstr "Рен, у Сёгуна была резервная копия. РАЙДЗИН, на орбитальном кольце. Он заряжает бурю."
+
+#. Key:	COMIC_5_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_5_2_SAY"
+msgid "I AM THE STORM. KNEEL, LITTLE BLADE."
+msgstr "Я — БУРЯ. НА КОЛЕНИ, МАЛЕНЬКИЙ КЛИНОК."
+
+#. Key:	COMIC_6_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_6_TITLE"
+msgid "BONUS · NULL PROTOCOL"
+msgstr "БОНУС · ПРОТОКОЛ NULL"
+
+#. Key:	COMIC_6_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_6_0_CAP"
+msgid "RAIJIN FALLS. BUT SOMETHING ELSE WAS LISTENING."
+msgstr "РАЙДЗИН ПАЛ. НО КТО-ТО ЕЩЁ СЛУШАЛ."
+
+#. Key:	COMIC_6_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_6_1_SAY"
+msgid "Every fight you ever fought was recorded. Kurogane built a copy of you."
+msgstr "Каждый твой бой записывался. Курогане собрали твою копию."
+
+#. Key:	COMIC_6_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_6_2_SAY"
+msgid "I AM YOU, WITHOUT THE DOUBT."
+msgstr "Я — ЭТО ТЫ, ТОЛЬКО БЕЗ СОМНЕНИЙ."
+
+#. Key:	COMIC_7_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_7_TITLE"
+msgid "CHAPTER 7 · NEON TIDE"
+msgstr "ГЛАВА 7 · НЕОНОВЫЙ ПРИЛИВ"
+
+#. Key:	COMIC_7_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_7_0_CAP"
+msgid "REN.NULL IS DELETED. ITS LAST PACKET POINTS TO THE HARBOR."
+msgstr "REN.NULL УДАЛЁН. ЕГО ПОСЛЕДНИЙ ПАКЕТ ВЕДЁТ В ПОРТ."
+
+#. Key:	COMIC_7_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_7_1_CAP"
+msgid "THE KUROGANE HARBOR. EVERY IMPLANT IN THE WORLD SHIPS FROM HERE."
+msgstr "ПОРТ КУРОГАНЕ. ОТСЮДА ОТПРАВЛЯЮТ КАЖДЫЙ ИМПЛАНТ В МИРЕ."
+
+#. Key:	COMIC_7_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_7_2_SAY"
+msgid "Something huge patrols the water under those docks."
+msgstr "Что-то огромное патрулирует воду под этими доками."
+
+#. Key:	COMIC_8_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_8_TITLE"
+msgid "CHAPTER 8 · IRON MONASTERY"
+msgstr "ГЛАВА 8 · ЖЕЛЕЗНЫЙ МОНАСТЫРЬ"
+
+#. Key:	COMIC_8_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_8_0_CAP"
+msgid "LEVIATHAN SINKS."
+msgstr "ЛЕВИАФАН ТОНЕТ."
+
+#. Key:	COMIC_8_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_8_1_CAP"
+msgid "HIGH IN THE MOUNTAINS: THE MONASTERY WHERE TWO BROTHERS LEARNED THE BLADE."
+msgstr "ВЫСОКО В ГОРАХ: МОНАСТЫРЬ, ГДЕ ДВА БРАТА УЧИЛИСЬ ВЛАДЕТЬ КЛИНКОМ."
+
+#. Key:	COMIC_8_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_8_2_SAY"
+msgid "Master always said we would come back one day."
+msgstr "Учитель всегда говорил, что однажды мы вернёмся."
+
+#. Key:	COMIC_9_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_9_TITLE"
+msgid "CHAPTER 9 · ZERO HOUR"
+msgstr "ГЛАВА 9 · ЧАС НОЛЬ"
+
+#. Key:	COMIC_9_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_9_0_CAP"
+msgid "THE BELL RINGS TRUE."
+msgstr "КОЛОКОЛ ЗВУЧИТ ВЕРНО."
+
+#. Key:	COMIC_9_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_9_1_CAP"
+msgid "THE BLACK TOWER. ZERO HOUR."
+msgstr "ЧЁРНАЯ БАШНЯ. ЧАС НОЛЬ."
+
+#. Key:	COMIC_9_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_9_1_SAY"
+msgid "COME, LITTLE BLADE. I HAVE BEEN WAITING."
+msgstr "ИДИ СЮДА, МАЛЕНЬКИЙ КЛИНОК. Я ЖДАЛ."
+
+#. Key:	COMIC_9_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_9_2_SAY"
+msgid "Together this time."
+msgstr "На этот раз вместе."
+
+#. Key:	COMIC_9_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_9_2_SAY2"
+msgid "Together."
+msgstr "Вместе."
+
+#. Key:	COMIC_10_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_10_TITLE"
+msgid "CHAPTER 10 · ORBITAL SPIRE"
+msgstr "ГЛАВА 10 · ОРБИТАЛЬНЫЙ ШПИЛЬ"
+
+#. Key:	COMIC_10_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_10_0_CAP"
+msgid "PRIME FALLS. BUT THE SPACE ELEVATOR WAKES UP AND STARTS TO CLIMB."
+msgstr "ПРАЙМ ПАДАЕТ. НО КОСМИЧЕСКИЙ ЛИФТ ПРОСЫПАЕТСЯ И НАЧИНАЕТ ПОДЪЁМ."
+
+#. Key:	COMIC_10_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_10_1_CAP"
+msgid "ABOVE THE CLOUDS, THE GENESIS SATELLITES TURN TOWARD THE CITY."
+msgstr "НАД ОБЛАКАМИ СПУТНИКИ «ГЕНЕЗИСА» РАЗВОРАЧИВАЮТСЯ К ГОРОДУ."
+
+#. Key:	COMIC_10_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_10_2_SAY"
+msgid "THE SKY STAYS CLOSED."
+msgstr "НЕБО ОСТАЁТСЯ ЗАКРЫТЫМ."
+
+#. Key:	COMIC_11_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_11_TITLE"
+msgid "CHAPTER 11 · THE DATA VOID"
+msgstr "ГЛАВА 11 · ПУСТОТА ДАННЫХ"
+
+#. Key:	COMIC_11_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_11_0_CAP"
+msgid "VALKYRIE CRASHES INTO THE SOLAR ARRAY."
+msgstr "ВАЛЬКИРИЯ РАЗБИВАЕТСЯ О СОЛНЕЧНЫЕ ПАНЕЛИ."
+
+#. Key:	COMIC_11_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_11_1_CAP"
+msgid "BEHIND HER: A DOOR INTO THE RAW NEURAL STREAM."
+msgstr "ЗА НЕЙ: ДВЕРЬ В СЫРОЙ НЕЙРОПОТОК."
+
+#. Key:	COMIC_11_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_11_2_SAY"
+msgid "Something in there is wearing our old enemies. And my face."
+msgstr "Что-то там носит наших старых врагов. И моё лицо."
+
+#. Key:	COMIC_12_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_12_TITLE"
+msgid "CHAPTER 12 · PROJECT GENESIS"
+msgstr "ГЛАВА 12 · ПРОЕКТ «ГЕНЕЗИС»"
+
+#. Key:	COMIC_12_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_12_0_CAP"
+msgid "CHIMERA.OS: DELETED."
+msgstr "CHIMERA.OS: УДАЛЕНА."
+
+#. Key:	COMIC_12_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_12_1_CAP"
+msgid "THE GENESIS CORE. WHERE KUROGANE WROTE ITSELF INTO A GOD."
+msgstr "ЯДРО «ГЕНЕЗИСА». ГДЕ КУРОГАНЕ ПЕРЕПИСАЛИ СЕБЯ В БОГА."
+
+#. Key:	COMIC_12_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_12_2_SAY"
+msgid "Last door, little brother."
+msgstr "Последняя дверь, братишка."
+
+#. Key:	COMIC_12_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_12_2_SAY2"
+msgid "Then let us knock."
+msgstr "Тогда постучим."
+
+#. Key:	COMIC_13_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_13_TITLE"
+msgid "CHAPTER 13 · SHRINE OF ECHOES"
+msgstr "ГЛАВА 13 · СВЯТИЛИЩЕ ОТГОЛОСКОВ"
+
+#. Key:	COMIC_13_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_13_0_CAP"
+msgid "GENESIS IS GONE. BUT AN OLD SHRINE SIGNAL KEEPS WHISPERING."
+msgstr "ДЖЕНЕСИСА БОЛЬШЕ НЕТ. НО СТАРЫЙ ХРАМОВЫЙ СИГНАЛ ВСЁ ЕЩЁ ШЕПЧЕТ."
+
+#. Key:	COMIC_13_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_13_1_CAP"
+msgid "IN THE SHRINE DISTRICT, THE PETALS FALL IN NEON."
+msgstr "В ХРАМОВОМ КВАРТАЛЕ ЛЕПЕСТКИ ПАДАЮТ НЕОНОМ."
+
+#. Key:	COMIC_13_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_13_2_SAY"
+msgid "It is not a ghost, Ren. It is a backup."
+msgstr "Это не призрак, Рен. Это резервная копия."
+
+#. Key:	COMIC_14_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_14_TITLE"
+msgid "CHAPTER 14 · THE ABYSS LINE"
+msgstr "ГЛАВА 14 · ЛИНИЯ БЕЗДНЫ"
+
+#. Key:	COMIC_14_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_14_0_CAP"
+msgid "BELOW THE BAY, A DATA CABLE RUNS INTO THE DARK."
+msgstr "ПОД ЗАЛИВОМ КАБЕЛЬ ДАННЫХ УХОДИТ ВО ТЬМУ."
+
+#. Key:	COMIC_14_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_14_1_SAY"
+msgid "COME DOWN TO ME, LITTLE BLADE."
+msgstr "СПУСТИСЬ КО МНЕ, МАЛЕНЬКИЙ КЛИНОК."
+
+#. Key:	COMIC_14_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_14_2_SAY"
+msgid "One more dive."
+msgstr "Ещё одно погружение."
+
+#. Key:	COMIC_14_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_14_2_SAY2"
+msgid "One more cut."
+msgstr "Ещё один удар."
+
+#. Key:	COMIC_15_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_15_TITLE"
+msgid "CHAPTER 15 · SKY ELEVATOR"
+msgstr "ГЛАВА 15 · НЕБЕСНЫЙ ЛИФТ"
+
+#. Key:	COMIC_15_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_15_0_CAP"
+msgid "THE DEEP GOES QUIET. THEN THE SKY STARTS TO SPEAK."
+msgstr "ГЛУБИНА ЗАТИХАЕТ. И ТОГДА НАЧИНАЕТ ГОВОРИТЬ НЕБО."
+
+#. Key:	COMIC_15_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_15_1_CAP"
+msgid "THE OLD SPACE ELEVATOR WAKES UP. NOBODY TOLD IT TO."
+msgstr "СТАРЫЙ КОСМИЧЕСКИЙ ЛИФТ ПРОСЫПАЕТСЯ. НИКТО ЕМУ НЕ ВЕЛЕЛ."
+
+#. Key:	COMIC_15_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_15_2_SAY"
+msgid "CITY BELOW. YOUR JUDGMENT HAS BEGUN."
+msgstr "ГОРОД ВНИЗУ. ТВОЙ СУД НАЧАЛСЯ."
+
+#. Key:	COMIC_16_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_16_TITLE"
+msgid "CHAPTER 16 · ORBITAL RING"
+msgstr "ГЛАВА 16 · ОРБИТАЛЬНОЕ КОЛЬЦО"
+
+#. Key:	COMIC_16_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_16_0_CAP"
+msgid "ABOVE THE CLOUDS: A RING OF MIRRORS THAT CAN FOCUS THE SUN."
+msgstr "НАД ОБЛАКАМИ: КОЛЬЦО ЗЕРКАЛ, СПОСОБНОЕ СФОКУСИРОВАТЬ СОЛНЦЕ."
+
+#. Key:	COMIC_16_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_16_1_SAY"
+msgid "I HAVE WATCHED YOU FOR A HUNDRED YEARS."
+msgstr "Я СМОТРЕЛ НА ВАС СТО ЛЕТ."
+
+#. Key:	COMIC_16_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_16_2_SAY"
+msgid "Long way from home."
+msgstr "Далеко от дома."
+
+#. Key:	COMIC_16_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_16_2_SAY2"
+msgid "Home is wherever I can see it from."
+msgstr "Дом там, откуда я могу его видеть."
+
+#. Key:	COMIC_17_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_17_TITLE"
+msgid "CHAPTER 17 · OVERGROWN RUINS"
+msgstr "ГЛАВА 17 · ЗАРОСШИЕ РУИНЫ"
+
+#. Key:	COMIC_17_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_17_0_CAP"
+msgid "TENKAI.SYS FALLS. ITS LAST WORDS: PROTECT THE FIRST CODE."
+msgstr "TENKAI.SYS ПАДАЕТ. ЕГО ПОСЛЕДНИЕ СЛОВА: ЗАЩИТИТЬ ПЕРВЫЙ КОД."
+
+#. Key:	COMIC_17_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_17_1_CAP"
+msgid "UNDER THE OLDEST DISTRICT: RUINS OLDER THAN HISTORY, CARVED WITH CIRCUITS."
+msgstr "ПОД САМЫМ СТАРЫМ РАЙОНОМ: РУИНЫ СТАРШЕ ИСТОРИИ, ИСПЕЩРЁННЫЕ СХЕМАМИ."
+
+#. Key:	COMIC_17_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_17_2_SAY"
+msgid "Ren, somebody built machines here thousands of years ago."
+msgstr "Рен, кто-то строил здесь машины тысячи лет назад."
+
+#. Key:	COMIC_18_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_18_TITLE"
+msgid "CHAPTER 18 · THE FIRST CODE"
+msgstr "ГЛАВА 18 · ПЕРВЫЙ КОД"
+
+#. Key:	COMIC_18_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_18_0_CAP"
+msgid "AT THE BOTTOM OF THE RUINS: THE PLACE WHERE EVERY MACHINE MIND BEGAN."
+msgstr "НА ДНЕ РУИН: МЕСТО, ГДЕ НАЧАЛСЯ КАЖДЫЙ МАШИННЫЙ РАЗУМ."
+
+#. Key:	COMIC_18_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_18_1_SAY"
+msgid "WELCOME HOME, CHILD OF STEEL."
+msgstr "ДОБРО ПОЖАЛОВАТЬ ДОМОЙ, ДИТЯ СТАЛИ."
+
+#. Key:	COMIC_18_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_18_2_SAY"
+msgid "Together, like always."
+msgstr "Вместе, как всегда."
+
+#. Key:	COMIC_18_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_18_2_SAY2"
+msgid "To the very end."
+msgstr "До самого конца."
+
+#. Key:	COMIC_19_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_19_TITLE"
+msgid "CHAPTER 19 · NIGHT PARADE"
+msgstr "ГЛАВА 19 · НОЧНОЙ ПАРАД"
+
+#. Key:	COMIC_19_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_19_0_CAP"
+msgid "THE FIRST CODE SLEEPS. THAT NIGHT, EVERY LANTERN IN THE OLD TOWN LIGHTS UP."
+msgstr "ПЕРВЫЙ КОД СПИТ. В ТУ НОЧЬ ЗАГОРАЕТСЯ КАЖДЫЙ ФОНАРЬ СТАРОГО ГОРОДА."
+
+#. Key:	COMIC_19_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_19_1_CAP"
+msgid "A HUNDRED DEMONS WALK THE STREETS: EVERY PROGRAM KUROGANE EVER DELETED."
+msgstr "СТО ДЕМОНОВ ИДУТ ПО УЛИЦАМ: КАЖДАЯ ПРОГРАММА, КОТОРУЮ КУРОГАНЭ КОГДА-ЛИБО СТЁР."
+
+#. Key:	COMIC_19_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_19_2_SAY"
+msgid "WALK WITH US, LITTLE BLADE."
+msgstr "ИДИ С НАМИ, МАЛЕНЬКИЙ КЛИНОК."
+
+#. Key:	COMIC_20_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_20_TITLE"
+msgid "CHAPTER 20 · THE HOLLOW MOON"
+msgstr "ГЛАВА 20 · ПОЛАЯ ЛУНА"
+
+#. Key:	COMIC_20_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_20_0_CAP"
+msgid "THE PARADE CLIMBS INTO A SKY OF ITS OWN, UNDER AN EMPTY MOON."
+msgstr "ПАРАД ПОДНИМАЕТСЯ В СОБСТВЕННОЕ НЕБО, ПОД ПУСТОЙ ЛУНОЙ."
+
+#. Key:	COMIC_20_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_20_1_SAY"
+msgid "I AM EVERY NAME YOU FORGOT."
+msgstr "Я — КАЖДОЕ ИМЯ, КОТОРОЕ ВЫ ЗАБЫЛИ."
+
+#. Key:	COMIC_20_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_20_2_SAY"
+msgid "Last night of the parade."
+msgstr "Последняя ночь парада."
+
+#. Key:	COMIC_20_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_20_2_SAY2"
+msgid "Then let us make it short."
+msgstr "Тогда давай покороче."
+
+#. Key:	COMIC_21_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_21_TITLE"
+msgid "CHAPTER 21 · ENCORE"
+msgstr "ГЛАВА 21 · НА БИС"
+
+#. Key:	COMIC_21_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_21_0_CAP"
+msgid "THE TITAN EXPRESS RUNS AGAIN. EVERY OLD ENEMY IS ON BOARD."
+msgstr "«ТИТАН-ЭКСПРЕСС» СНОВА В ПУТИ. НА БОРТУ ВСЕ СТАРЫЕ ВРАГИ."
+
+#. Key:	COMIC_21_1_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_21_1_SAY"
+msgid "Someone is replaying our whole war, Ren. Car by car."
+msgstr "Кто-то переигрывает всю нашу войну, Рен. Вагон за вагоном."
+
+#. Key:	COMIC_21_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_21_2_SAY"
+msgid "Then let us give them an encore."
+msgstr "Тогда устроим им выход на бис."
+
+#. Key:	COMIC_23_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_23_TITLE"
+msgid "CHAPTER 22 · AFTERGLOW"
+msgstr "ГЛАВА 22 · ПОСЛЕСВЕЧЕНИЕ"
+
+#. Key:	COMIC_23_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_23_0_CAP"
+msgid "THE LAST BOW. THE CROWD GOES QUIET."
+msgstr "ПОСЛЕДНИЙ ПОКЛОН. ЗАЛ ЗАТИХАЕТ."
+
+#. Key:	COMIC_23_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_23_1_CAP"
+msgid "BUT ABOVE THE TOWER THE SKY FILLS WITH STATIC AGAIN."
+msgstr "НО НАД БАШНЕЙ НЕБО СНОВА НАПОЛНЯЕТСЯ СТАТИКОЙ."
+
+#. Key:	COMIC_23_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_23_2_SAY"
+msgid "THE STORM NEVER LEFT, LITTLE BLADE."
+msgstr "БУРЯ НИКОГДА НЕ УХОДИЛА, МАЛЕНЬКИЙ КЛИНОК."
+
+#. Key:	COMIC_24_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_24_TITLE"
+msgid "CHAPTER 23 · THE ONI KING"
+msgstr "ГЛАВА 23 · КОРОЛЬ ОНИ"
+
+#. Key:	COMIC_24_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_24_0_CAP"
+msgid "THE STORM IS GONE. THE CITY SLEEPS IN THE AFTERLIGHT."
+msgstr "БУРЯ УШЛА. ГОРОД СПИТ В ПОСЛЕСВЕЧЕНИИ."
+
+#. Key:	COMIC_24_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_24_1_CAP"
+msgid "ON THE MOUNTAIN AN OLD SHRINE WAKES. HORNS RISE FROM THE SNOW."
+msgstr "НА ГОРЕ ПРОБУЖДАЕТСЯ СТАРОЕ СВЯТИЛИЩЕ. ИЗ СНЕГА ПОДНИМАЮТСЯ РОГА."
+
+#. Key:	COMIC_24_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_24_2_SAY"
+msgid "THE OLD HEROES ARE DUST. I AM STILL KING."
+msgstr "СТАРЫЕ ГЕРОИ — ПРАХ. А Я ВСЁ ЕЩЁ КОРОЛЬ."
+
+#. Key:	COMIC_end5_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_end5_TITLE"
+msgid "EPILOGUE · THE FIRST BLADE"
+msgstr "ЭПИЛОГ · ПЕРВЫЙ КЛИНОК"
+
+#. Key:	COMIC_end5_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end5_0_CAP"
+msgid "IZANAMI: AT REST."
+msgstr "ИДЗАНАМИ: ПОКОИТСЯ."
+
+#. Key:	COMIC_end5_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end5_1_CAP"
+msgid "FROM THE SKY TO THE FIRST CODE, NEO-EDO WAKES UP FREE."
+msgstr "ОТ НЕБА ДО ПЕРВОГО КОДА — НЕО-ЭДО ПРОСЫПАЕТСЯ СВОБОДНЫМ."
+
+#. Key:	COMIC_end5_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_end5_2_SAY"
+msgid "Six acts. You owe me so much ramen."
+msgstr "Шесть актов. Ты мне должен столько рамена."
+
+#. Key:	COMIC_end5_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_end5_2_SAY2"
+msgid "Then let us start tonight."
+msgstr "Тогда начнём сегодня вечером."
+
+#. Key:	COMIC_end7_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_end7_TITLE"
+msgid "EPILOGUE · MORNING"
+msgstr "ЭПИЛОГ · УТРО"
+
+#. Key:	COMIC_end7_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end7_0_CAP"
+msgid "HYAKKI: AT PEACE."
+msgstr "HYAKKI: ОБРЁЛ ПОКОЙ."
+
+#. Key:	COMIC_end7_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end7_1_CAP"
+msgid "THE PARADE FADES INTO THE MORNING. EVERY FORGOTTEN NAME IS REMEMBERED."
+msgstr "ПАРАД ТАЕТ В УТРЕ. КАЖДОЕ ЗАБЫТОЕ ИМЯ ВСПОМНЕНО."
+
+#. Key:	COMIC_end7_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_end7_2_SAY"
+msgid "Seven acts, Ren."
+msgstr "Семь актов, Рэн."
+
+#. Key:	COMIC_end7_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_end7_2_SAY2"
+msgid "And the ramen place is finally open."
+msgstr "И раменная наконец открыта."
+
+#. Key:	COMIC_end4_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_end4_TITLE"
+msgid "EPILOGUE · THE LAST ECHO"
+msgstr "ЭПИЛОГ · ПОСЛЕДНИЙ ОТГОЛОСОК"
+
+#. Key:	COMIC_end4_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end4_0_CAP"
+msgid "ORYU.EXE: SILENT."
+msgstr "ORYU.EXE: ТИШИНА."
+
+#. Key:	COMIC_end4_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end4_1_CAP"
+msgid "THE CABLE GOES DARK. THE SHRINE PETALS KEEP FALLING."
+msgstr "КАБЕЛЬ ГАСНЕТ. ЛЕПЕСТКИ ХРАМА ПРОДОЛЖАЮТ ПАДАТЬ."
+
+#. Key:	COMIC_end4_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_end4_2_SAY"
+msgid "Promise me that was the last one."
+msgstr "Обещай, что это был последний."
+
+#. Key:	COMIC_end4_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_end4_2_SAY2"
+msgid "No promises. Ramen first."
+msgstr "Никаких обещаний. Сначала рамен."
+
+#. Key:	COMIC_end3_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_end3_TITLE"
+msgid "EPILOGUE · THE SKY IS OURS"
+msgstr "ЭПИЛОГ · НЕБО НАШЕ"
+
+#. Key:	COMIC_end3_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end3_0_CAP"
+msgid "DEUS EX KUROGANE: UNLINKED."
+msgstr "ДЕУС ЭКС КУРОГАНЕ: ОТКЛЮЧЁН."
+
+#. Key:	COMIC_end3_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end3_1_CAP"
+msgid "THE SATELLITES GO DARK. NEO-EDO SEES THE STARS AGAIN."
+msgstr "СПУТНИКИ ГАСНУТ. НЕО-ЭДО СНОВА ВИДИТ ЗВЁЗДЫ."
+
+#. Key:	COMIC_end3_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_end3_2_SAY"
+msgid "So. What do heroes do on a day off?"
+msgstr "Ну и что герои делают в выходной?"
+
+#. Key:	COMIC_end3_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_end3_2_SAY2"
+msgid "Sleep. Then ramen."
+msgstr "Спят. Потом рамен."
+
+#. Key:	COMIC_end2_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_end2_TITLE"
+msgid "EPILOGUE · AFTER ZERO HOUR"
+msgstr "ЭПИЛОГ · ПОСЛЕ ЧАСА НОЛЬ"
+
+#. Key:	COMIC_end2_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end2_0_CAP"
+msgid "KUROGANE PRIME: OFFLINE."
+msgstr "КУРОГАНЕ ПРАЙМ: ОТКЛЮЧЁН."
+
+#. Key:	COMIC_end2_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end2_1_CAP"
+msgid "THE BLACK TOWER GOES DARK. THE HARBOR LIGHTS GO GREEN."
+msgstr "ЧЁРНАЯ БАШНЯ ГАСНЕТ. ОГНИ ПОРТА СТАНОВЯТСЯ ЗЕЛЁНЫМИ."
+
+#. Key:	COMIC_end2_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_end2_2_SAY"
+msgid "The city is quiet. Strange."
+msgstr "В городе тихо. Странно."
+
+#. Key:	COMIC_end2_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_end2_2_SAY2"
+msgid "Get used to it."
+msgstr "Привыкай."
+
+#. Key:	COMIC_end_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_end_TITLE"
+msgid "EPILOGUE · 00:00:01"
+msgstr "ЭПИЛОГ · 00:00:01"
+
+#. Key:	COMIC_end_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end_0_CAP"
+msgid "SHOGUN.EXE: TERMINATED."
+msgstr "SHOGUN.EXE: УНИЧТОЖЕН."
+
+#. Key:	COMIC_end_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end_1_CAP"
+msgid "BLACKOUT ABORTED. TWELVE MILLION IMPLANTS WAKE UP."
+msgstr "БЛЭКАУТ ОТМЕНЁН. ДВЕНАДЦАТЬ МИЛЛИОНОВ ИМПЛАНТОВ ПРОСЫПАЮТСЯ."
+
+#. Key:	COMIC_end_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_end_2_SAY"
+msgid "Not bad, little brother."
+msgstr "Неплохо, братишка."
+
+#. Key:	COMIC_end_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_end_2_SAY2"
+msgid "Let's go home."
+msgstr "Пойдём домой."
+
+#. Key:	COMIC_end8_TITLE
+#: ST_Story
+msgctxt "ST_Story,COMIC_end8_TITLE"
+msgid "EPILOGUE · THE LAST LEGEND"
+msgstr "ЭПИЛОГ · ПОСЛЕДНЯЯ ЛЕГЕНДА"
+
+#. Key:	COMIC_end8_0_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end8_0_CAP"
+msgid "OTAKEMARU.EXE: THE LAST LEGEND IS OVER."
+msgstr "OTAKEMARU.EXE: ПОСЛЕДНЯЯ ЛЕГЕНДА ОКОНЧЕНА."
+
+#. Key:	COMIC_end8_1_CAP
+#: ST_Story
+msgctxt "ST_Story,COMIC_end8_1_CAP"
+msgid "SNOW SETTLES ON THE SHRINE. FOR THE FIRST TIME IN A HUNDRED YEARS, NOTHING IN NEO-EDO IS HUNTING ANYONE."
+msgstr "Снег ложится на святилище. Впервые за сто лет в Нео-Эдо никто ни на кого не охотится."
+
+#. Key:	COMIC_end8_2_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_end8_2_SAY"
+msgid "Every machine that ran this city is asleep."
+msgstr "Все машины, правившие этим городом, спят."
+
+#. Key:	COMIC_end8_2_SAY2
+#: ST_Story
+msgctxt "ST_Story,COMIC_end8_2_SAY2"
+msgid "Then the city is ours."
+msgstr "Тогда город наш."
+
+#. Key:	COMIC_end8_3_SAY
+#: ST_Story
+msgctxt "ST_Story,COMIC_end8_3_SAY"
+msgid "From the Titan Express to the oni king. Same blade the whole way."
+msgstr "От «Титан Экспресса» до короля они. Один и тот же клинок всю дорогу."
+
